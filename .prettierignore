@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.data/
+apps/api/src/generated/
+coverage/
+playwright-report/
+test-results/
+MASTER_PROMPT.md
+AGENTS.md
+CODEX_START.md
+CODEX_TASK_WEB_COMPANY_PROFILE.md
+
+packages/database/generated/
+docs/branding/brand-kit-v1/NEXARIS_brand_assets_v1/
+docs/website/COMPANY_PROFILE_CONTENT.md

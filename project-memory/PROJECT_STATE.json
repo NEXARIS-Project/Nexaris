@@ -1,231 +1,261 @@
-﻿{
-    "project":  "NEXARIS",
-    "version":  "1.0.0",
-    "status":  "implementation_in_progress",
-    "current_phase":  "phase_1_architecture_and_foundation",
-    "last_updated":  "2026-11-30T21:27:01-05:00",
-    "brand":  {
-                  "approved":  true,
-                  "name":  "NEXARIS",
-                  "slogan":  "WE ARE NEXT.",
-                  "visual_direction":  "premium minimalist technology",
-                  "color_mode":  "strictly neutral monochrome",
-                  "colors":  {
-                                 "black":  "#000000",
-                                 "white":  "#FFFFFF",
-                                 "charcoal":  "#333333",
-                                 "medium_gray":  "#777777",
-                                 "light_gray":  "#BBBBBB"
-                             },
-                  "logo_concept":  "Recovered approved NEXARIS artwork: angular ribbon N, NEXARIS wordmark with registered mark, and exact WE ARE NEXT. slogan",
-                  "original_vector_source":  "No editable vector master supplied; recovered canonical source is a raster PNG retained in the user Library",
-                  "provisional_svg":  "deprecated historical drafts; do not use as canonical production logo",
-                  "provisional_svg_assets":  [
-                                                 "docs/branding/assets/nexaris-symbol-provisional.svg",
-                                                 "docs/branding/assets/nexaris-lockup-horizontal-provisional.svg",
-                                                 "docs/branding/assets/nexaris-lockup-stacked-provisional.svg"
-                                             ],
-                  "canonical_logo_asset":  "docs/branding/assets/nexaris-logo-avatar.webp",
-                  "logo_source_chat":  "Logo de Nexaris",
-                  "logo_source_library_file":  "Logo minimalista NEXARIS en blanco.png",
-                  "logo_source_library_file_id":  "file_00000000978c81f5b1460c7cf7352be2",
-                  "logo_source_original_dimensions":  "1254x1254 PNG",
-                  "logo_repository_export":  "420x420 WebP, optimized from the exact recovered image; actual file size 8884 bytes"
-              },
-    "company":  {
-                    "type":  "independent technology and digital-solutions company",
-                    "founding_team_size":  2,
-                    "independent_from_other_projects":  true,
-                    "services":  [
-                                     "websites",
-                                     "landing pages",
-                                     "e-commerce",
-                                     "custom software",
-                                     "web applications",
-                                     "automation",
-                                     "AI integration",
-                                     "UI/UX",
-                                     "technical consulting",
-                                     "maintenance and support"
-                                 ]
-                },
-    "repository":  {
-                       "remote":  "https://github.com/THEJOTA04/Nexaris.git",
-                       "default_branch":  "main",
-                       "local_path":  "C:\\Users\\mjack\\Documents\\nexaris",
-                       "clone_verified":  true,
-                       "branch":  "docs/project-foundation",
-                       "initial_working_tree":  "clean",
-                       "initial_files":  [
-                                             "README.md"
-                                         ],
-                       "github_api_write":  "blocked by integration (403 Resource not accessible); local git push must be tested",
-                       "foundation_commit":  "d7941e55d47015a6378985fd7a425a8d4e9b805d",
-                       "branch_pushed_and_verified":  true,
-                       "write_auth":  "Authenticated local Git push succeeded; remote branch head verified with ls-remote",
-                       "latest_logo_commit":  "4541c3b0a0bd4d5f80ce74c9328348d893aefa4e",
-                       "latest_logo_branch_published":  true,
-                       "latest_logo_remote_verified":  true,
-                       "latest_logo_update_pending_commit":  false
-                   },
-    "environment":  {
-                        "os_family":  "Windows",
-                        "architecture":  "x64",
-                        "os_version":  "Windows 11 Home Single Language build 26200",
-                        "node_version":  "26.13.1",
-                        "python_version":  "3.13.17",
-                        "shell":  "PowerShell",
-                        "docker":  "not installed/detected; Compose unavailable",
-                        "package_manager":  "npm 12.2.3",
-                        "git_version":  "2.56.1.windows.1",
-                        "browser_testing":  "Playwright not installed; no Chrome/Edge/Firefox executable discovered",
-                        "web_url":  "http://localhost:3000",
-                        "api_url":  "http://localhost:4000",
-                        "api_docs_url":  "http://localhost:4000/api/docs"
-                    },
-    "architecture":  {
-                         "status":  "approved for implementation; Next.js 16 + NestJS 12 + Prisma 7 + PostgreSQL",
-                         "frontend":  "Next.js App Router, React, strict TypeScript",
-                         "backend":  "NestJS, TypeScript, REST, OpenAPI/Swagger",
-                         "database":  "PostgreSQL",
-                         "orm":  "Prisma",
-                         "local_services":  "Docker Compose if installed and compatible",
-                         "approach":  "modular monorepo, avoid premature microservices"
-                     },
-    "completed_tasks":  [
-                            "Confirmed NEXARIS identity direction with founders",
-                            "Confirmed exact official slogan WE ARE NEXT.",
-                            "Confirmed monochrome-only visual system",
-                            "Inspected GitHub repository and confirmed main branch and push permission metadata",
-                            "Cloned repository locally to C:\\Users\\mjack\\Documents\\nexaris",
-                            "Verified initial local branch main and clean working tree",
-                            "Created MASTER_PROMPT.md locally",
-                            "Created AGENTS.md locally",
-                            "Created README.md locally",
-                            "Created architecture, branding, decisions, and development documentation",
-                            "Created GitHub pull request and issue templates locally",
-                            "Inspected connected Windows environment: Node.js 26.13.1 and Python 3.13.17",
-                            "Created persistent project-memory/PROJECT_STATE.json and verified JSON parsing",
-                            "Created single-step Codex handoff in CODEX_START.md",
-                            "Created design-system and asset-register documentation",
-                            "Created .gitignore and GitHub issue/pull-request templates",
-                            "Created persistent project-memory/PROJECT_STATE.json and verified JSON parsing",
-                            "Created single-step Codex handoff in CODEX_START.md",
-                            "Created design-system and asset-register documentation",
-                            "Created .gitignore and GitHub issue/pull-request templates",
-                            "Published foundation commit d7941e55d47015a6378985fd7a425a8d4e9b805d to origin/docs/project-foundation",
-                            "Verified branch head on remote with git ls-remote",
-                            "Verified MASTER_PROMPT.md, AGENTS.md and valid JSON memory through GitHub file fetch",
-                            "Created provisional editable monochrome SVG logo symbol and lockups",
-                            "Published foundation commit d7941e55d47015a6378985fd7a425a8d4e9b805d to origin/docs/project-foundation",
-                            "Verified branch head on remote with git ls-remote",
-                            "Verified MASTER_PROMPT.md, AGENTS.md and valid JSON memory through GitHub file fetch",
-                            "Created provisional editable monochrome SVG logo symbol and lockups",
-                            "Inspected instructions, project memory, complete initial repository, branch/worktree, approved SVG assets, local runtime, package registry, local services, queried ports and installed browsers",
-                            "Recorded host findings in docs/development/ENVIRONMENT_ASSESSMENT.md",
-                            "Created actionable phased implementation plan and accepted ADR-004/ADR-005",
-                            "Inspected instructions, project memory, complete initial repository, branch/worktree, approved SVG assets, local runtime, package registry, local services, queried ports and installed browsers",
-                            "Recorded host findings in docs/development/ENVIRONMENT_ASSESSMENT.md",
-                            "Created actionable phased implementation plan and accepted ADR-004/ADR-005",
-                            "Recovered exact NEXARIS logo artwork from the separate Logo de Nexaris chat",
-                            "Added optimized 420x420 WebP logo asset to docs/branding/assets/nexaris-logo-avatar.webp",
-                            "Updated brand register and agent instructions to use recovered artwork; deprecated provisional SVGs"
-                        ],
-    "active_tasks":  [
-                         "Implement npm workspace foundation, CI, design system, public website and PostgreSQL-backed enquiry API",
-                         "Verify database path, critical journey, local run and quality checks",
-                         "Integrate recovered logo into website implementation"
-                     ],
-    "pending_tasks":  [
-                          "Founders to provide approved names/bios, legal business details, contact channels, domain/social URLs and real portfolio work",
-                          "Choose standard Docker/PostgreSQL or embedded local database when Docker becomes available",
-                          "Use recovered logo asset in the frontend header, home hero, and footer; derive additional variants only from the recovered artwork"
-                      ],
-    "blocked_tasks":  [
-
-                      ],
-    "decisions":  [
-                      {
-                          "id":  "ADR-001",
-                          "title":  "Strict monochrome identity",
-                          "status":  "accepted",
-                          "decision":  "Black, white, and neutral grays only; no chromatic accents or colored gradients."
-                      },
-                      {
-                          "id":  "ADR-002",
-                          "title":  "Official slogan",
-                          "status":  "accepted",
-                          "decision":  "The exact official brand slogan is WE ARE NEXT."
-                      },
-                      {
-                          "id":  "ADR-003",
-                          "title":  "Local-first",
-                          "status":  "accepted",
-                          "decision":  "Develop and verify on localhost before production or paid infrastructure."
-                      },
-                      {
-                          "id":  "ADR-004",
-                          "title":  "Persistent agent memory",
-                          "status":  "accepted",
-                          "decision":  "Use AGENTS.md and project-memory/PROJECT_STATE.json; actual repository state wins."
-                      }
-                  ],
-    "verified_commands":  [
-
-                          ],
-    "checks":  {
-                   "lint":  {
-                                "status":  "not_run"
-                            },
-                   "typecheck":  {
-                                     "status":  "not_run"
-                                 },
-                   "unit_tests":  {
-                                      "status":  "not_run"
-                                  },
-                   "integration_tests":  {
-                                             "status":  "not_run"
-                                         },
-                   "e2e_tests":  {
-                                     "status":  "not_run"
-                                 },
-                   "build":  {
-                                 "status":  "not_run"
-                             },
-                   "accessibility":  {
-                                         "status":  "not_run"
-                                     },
-                   "security_audit":  {
-                                          "status":  "not_run"
-                                      },
-                   "project_state_json":  "passed: ConvertFrom-Json",
-                   "git_diff_check":  "passed: git diff --check on foundation files",
-                   "git_push":  "passed: branch docs/project-foundation published and remote head verified",
-                   "logo_asset":  "passed: WebP RIFF/WEBP header verified on local Windows device; size 8884 bytes",
-                   "logo_remote_fetch":  "passed: GitHub fetch_file returned docs/branding/assets/nexaris-logo-avatar.webp from docs/project-foundation (base64)"
-               },
-    "known_issues":  [
-                         "Docker and PostgreSQL are not installed/detected; standard Compose DB cannot yet be run on this host. An embedded PostgreSQL-wire local option is planned and must be validated with Prisma before the contact journey can be claimed complete.",
-                         "Founder names, bios, legal company details, contact channels, domain, social URLs and real portfolio items have not been provided.",
-                         "No editable vector master has been supplied; the canonical recovered artwork is raster. Do not substitute the deprecated SVG drafts."
-                     ],
-    "next_actions":  [
-                         "Build workspaces and API/Web fundamentals",
-                         "Implement and migrate enquiry persistence; exercise locally without paid resources",
-                         "Run lint, strict typechecks, unit/integration/E2E, build and security checks; update memory with exact outcomes",
-                         "Document local setup, routes and content founders need to supply",
-                         "Use docs/branding/assets/nexaris-logo-avatar.webp for the site and social brand references",
-                         "Use docs/branding/assets/nexaris-logo-avatar.webp in the website and avoid deprecated provisional SVGs"
-                     ],
-    "security":  {
-                     "secrets_committed":  false,
-                     "customer_data_in_memory":  false,
-                     "production_deployment_authorized":  false,
-                     "paid_resources_authorized":  false
-                 },
-    "observed_ports":  {
-                           "3000":  "free at inspection",
-                           "5432":  "free at inspection",
-                           "4000":  "free at inspection"
-                       }
+{
+  "project": "NEXARIS",
+  "version": "1.0.0",
+  "status": "implementation_complete_local",
+  "current_phase": "company_profile_content_phase_complete",
+  "last_updated": "2026-11-30T23:35:47.1439650-05:00",
+  "brand": {
+    "approved": true,
+    "name": "NEXARIS",
+    "slogan": "WE ARE NEXT.",
+    "visual_direction": "premium minimalist technology",
+    "color_mode": "strictly neutral monochrome",
+    "colors": {
+      "black": "#000000",
+      "white": "#FFFFFF",
+      "charcoal": "#333333",
+      "medium_gray": "#777777",
+      "light_gray": "#BBBBBB"
+    },
+    "logo_concept": "Recovered approved NEXARIS artwork: angular ribbon N, NEXARIS wordmark with registered mark, and exact WE ARE NEXT. slogan",
+    "original_vector_source": "No editable vector master supplied; recovered canonical source is a raster PNG retained in the user Library",
+    "provisional_svg": "deprecated historical drafts; do not use as canonical production logo",
+    "provisional_svg_assets": [
+      "docs/branding/assets/nexaris-symbol-provisional.svg",
+      "docs/branding/assets/nexaris-lockup-horizontal-provisional.svg",
+      "docs/branding/assets/nexaris-lockup-stacked-provisional.svg"
+    ],
+    "canonical_logo_asset": "docs/branding/assets/nexaris-logo-avatar.webp",
+    "logo_source_chat": "Logo de Nexaris",
+    "logo_source_library_file": "Logo minimalista NEXARIS en blanco.png",
+    "logo_source_library_file_id": "file_00000000978c81f5b1460c7cf7352be2",
+    "logo_source_original_dimensions": "1254x1254 PNG",
+    "logo_repository_export": "420x420 WebP, optimized from the exact recovered image; actual file size 8884 bytes",
+    "logo_site_placements": [
+      "header: brand-kit black horizontal 1400w lockup",
+      "home hero: brand-kit black transparent symbol-only crop",
+      "about: brand-kit white transparent symbol-only crop on charcoal",
+      "footer: brand-kit white horizontal 1400w lockup on charcoal",
+      "404: brand-kit black standalone symbol",
+      "browser: kit favicon.ico and 48px mark icon",
+      "Apple device: kit light 180px app icon",
+      "PWA: kit dark 192px and 512px app icons",
+      "Open Graph/Twitter: kit 1200x630 social image"
+    ]
+  },
+  "company": {
+    "type": "independent technology and digital-solutions company",
+    "founding_team_size": 2,
+    "independent_from_other_projects": true,
+    "services": [
+      "websites",
+      "landing pages",
+      "e-commerce",
+      "custom software",
+      "web applications",
+      "automation",
+      "AI integration",
+      "UI/UX",
+      "technical consulting",
+      "maintenance and support"
+    ]
+  },
+  "repository": {
+    "remote": "https://github.com/THEJOTA04/Nexaris.git",
+    "default_branch": "main",
+    "local_path": "C:\\Users\\mjack\\Documents\\nexaris",
+    "clone_verified": true,
+    "branch": "feat/full-stack-nexaris",
+    "initial_working_tree": "clean",
+    "initial_files": ["README.md"],
+    "github_api_write": "blocked by integration (403 Resource not accessible); local git push must be tested",
+    "foundation_commit": "d7941e55d47015a6378985fd7a425a8d4e9b805d",
+    "branch_pushed_and_verified": true,
+    "write_auth": "Authenticated local Git push succeeded; remote branch head verified with ls-remote",
+    "latest_logo_commit": "4541c3b0a0bd4d5f80ce74c9328348d893aefa4e",
+    "latest_logo_branch_published": true,
+    "latest_logo_remote_verified": true,
+    "latest_logo_update_pending_commit": false
+  },
+  "environment": {
+    "os_family": "Windows",
+    "architecture": "x64",
+    "os_version": "Windows 11 Home Single Language build 26200",
+    "node_version": "26.13.1",
+    "python_version": "3.13.17",
+    "shell": "PowerShell",
+    "docker": "not installed/detected; Compose unavailable",
+    "package_manager": "npm 12.2.3",
+    "git_version": "2.56.1.windows.1",
+    "browser_testing": "Playwright 1.65.1 with Chromium installed; 7 browser tests passed",
+    "web_url": "http://localhost:3000",
+    "api_url": "http://localhost:4000",
+    "api_docs_url": "http://localhost:4000/api/docs"
+  },
+  "architecture": {
+    "status": "approved for implementation; Next.js 16 + NestJS 12 + Prisma 7 + PostgreSQL",
+    "frontend": "Next.js App Router, React, strict TypeScript",
+    "backend": "NestJS, TypeScript, REST, OpenAPI/Swagger",
+    "database": "PostgreSQL",
+    "orm": "Prisma",
+    "local_services": "PGlite PostgreSQL-wire server for this host; Docker Compose PostgreSQL alternative documented but Docker unavailable",
+    "approach": "modular monorepo, avoid premature microservices"
+  },
+  "completed_tasks": [
+    "Confirmed NEXARIS identity direction with founders",
+    "Confirmed exact official slogan WE ARE NEXT.",
+    "Confirmed monochrome-only visual system",
+    "Inspected GitHub repository and confirmed main branch and push permission metadata",
+    "Cloned repository locally to C:\\Users\\mjack\\Documents\\nexaris",
+    "Verified initial local branch main and clean working tree",
+    "Created MASTER_PROMPT.md locally",
+    "Created AGENTS.md locally",
+    "Created README.md locally",
+    "Created architecture, branding, decisions, and development documentation",
+    "Created GitHub pull request and issue templates locally",
+    "Inspected connected Windows environment: Node.js 26.13.1 and Python 3.13.17",
+    "Created persistent project-memory/PROJECT_STATE.json and verified JSON parsing",
+    "Created single-step Codex handoff in CODEX_START.md",
+    "Created design-system and asset-register documentation",
+    "Created .gitignore and GitHub issue/pull-request templates",
+    "Published foundation commit d7941e55d47015a6378985fd7a425a8d4e9b805d to origin/docs/project-foundation",
+    "Verified branch head on remote with git ls-remote",
+    "Verified MASTER_PROMPT.md, AGENTS.md and valid JSON memory through GitHub file fetch",
+    "Created provisional editable monochrome SVG logo symbol and lockups",
+    "Inspected instructions, project memory, complete initial repository, branch/worktree, approved SVG assets, local runtime, package registry, local services, queried ports and installed browsers",
+    "Recorded host findings in docs/development/ENVIRONMENT_ASSESSMENT.md",
+    "Created actionable phased implementation plan and accepted ADR-004/ADR-005",
+    "Recovered exact NEXARIS logo artwork from the separate Logo de Nexaris chat",
+    "Added optimized 420x420 WebP logo asset to docs/branding/assets/nexaris-logo-avatar.webp",
+    "Updated brand register and agent instructions to use recovered artwork; deprecated provisional SVGs",
+    "Completed all implementation phases 0–8 and updated docs/architecture/IMPLEMENTATION_PLAN.md with evidence-based statuses",
+    "Built Spanish Next.js website routes for home, services, conceptual projects, about, contact and privacy; integrated recovered canonical NEXARIS logo asset",
+    "Built NestJS API with validated enquiry flow, Swagger/OpenAPI, database-backed health, throttling and safe errors",
+    "Applied Prisma migration to local persistent PGlite PostgreSQL-wire database; verified synthetic enquiry persistence",
+    "Completed unit, browser, keyboard, responsive navigation and automated axe accessibility checks",
+    "Added npm workspace scripts, CI workflow, Docker Compose PostgreSQL option, local runbook and environment assessment",
+    "Passed final lint, strict typecheck, unit tests, API/web production builds, 7 Playwright E2E tests, axe scans, format check and npm audit",
+    "Integrated the canonical recovered WebP byte-for-byte into the site header, hero, about section, footer, 404 page, app icon and social metadata",
+    "Removed duplicate provisional SVGs from public production asset locations while retaining archived drafts in docs/branding/assets",
+    "Ran browser visual review and confirmed no production references to provisional SVG/logo components",
+    "Completed NEXARIS company profile phase: refined homepage claims, clarified local-only contact behavior, validated contact link inputs, and added responsive/accessibility E2E coverage"
+  ],
+  "active_tasks": [],
+  "pending_tasks": [
+    "Founders to provide approved names/bios, legal business details, contact channels, domain/social URLs and real portfolio work",
+    "Legal review of privacy notice, data retention/deletion/access before public submissions",
+    "Standard Docker/PostgreSQL path remains available but unverified on this host; PGlite is local development only"
+  ],
+  "blocked_tasks": [],
+  "decisions": [
+    {
+      "id": "ADR-001",
+      "title": "Strict monochrome identity",
+      "status": "accepted",
+      "decision": "Black, white, and neutral grays only; no chromatic accents or colored gradients."
+    },
+    {
+      "id": "ADR-002",
+      "title": "Official slogan",
+      "status": "accepted",
+      "decision": "The exact official brand slogan is WE ARE NEXT."
+    },
+    {
+      "id": "ADR-003",
+      "title": "Local-first",
+      "status": "accepted",
+      "decision": "Develop and verify on localhost before production or paid infrastructure."
+    },
+    {
+      "id": "ADR-004",
+      "title": "Persistent agent memory",
+      "status": "accepted",
+      "decision": "Use AGENTS.md and project-memory/PROJECT_STATE.json; actual repository state wins."
+    }
+  ],
+  "verified_commands": [
+    "npm ci",
+    "npm run db:generate",
+    "npm run db:migrate",
+    "npm run dev:db",
+    "npm run dev",
+    "npm run format:check",
+    "npm run lint",
+    "npm run typecheck",
+    "npm test",
+    "npm run build",
+    "npm run test:e2e",
+    "npm audit --audit-level=moderate"
+  ],
+  "checks": {
+    "lint": "passed: npm run lint",
+    "typecheck": "passed: npm run typecheck (API, web and content workspaces)",
+    "unit_tests": "passed: npm test (5 API unit tests)",
+    "integration_tests": "passed: local PostgreSQL-wire PGlite migration, health, synthetic enquiry persistence, invalid request; persistence verified without logging personal fields",
+    "e2e_tests": "passed: npm run test:e2e (14 Playwright tests; official brand, enquiry, About content, safe contact links, mobile navigation, mobile overflow on home/About/contact, and Axe checks)",
+    "build": "not rerun: active Next.js development server on port 3000 and production server on 3001 share build output; previous build predates this phase; left both processes running",
+    "accessibility": "passed: automated axe-core WCAG A/AA scans on homepage, Nosotros and Contacto; no violations",
+    "security_audit": "passed: npm audit --audit-level=moderate (0 vulnerabilities)",
+    "project_state_json": "passed: ConvertFrom-Json",
+    "git_diff_check": "passed: git diff --check (existing .gitignore line-ending warning only)",
+    "git_push": "passed: branch docs/project-foundation published and remote head verified",
+    "logo_asset": "passed: WebP RIFF/WEBP header verified on local Windows device; size 8884 bytes",
+    "logo_remote_fetch": "passed: GitHub fetch_file returned docs/branding/assets/nexaris-logo-avatar.webp from docs/project-foundation (base64)",
+    "format": "passed: npm run format:check",
+    "local_http": "passed after profile changes: home, Nosotros, Contacto, web manifest, API health and API docs returned HTTP 200",
+    "logo_asset_identity": "passed: docs and public WebP files have identical SHA-256 B43AD8BBB9128699939EB437B8A3C493D41E703D7C432A7779466A1B8F449B53",
+    "production_logo_references": "passed: rg found no provisional SVG or Mark component references under apps/web",
+    "logo_visual_review": "passed: desktop screenshot reviewed; hero image kept at native 420 px and rendered circular/grayscale",
+    "cloudflare_preview": "passed: Cloudflare Quick Tunnel active; external HTTP 200 for home, canonical logo and privacy routes",
+    "brand_kit_v1": "blocked: requested directory not found; rg --files docs returned no manifest.json or NEXARIS_brand_assets_v1 files",
+    "site_header_unicode": "passed: site-header.tsx U+FFFD count 0; accessible Spanish labels restored",
+    "site_header_validation": "passed after header edit: npm run lint, npm run typecheck, npm run test:e2e (7 passed); desktop and 390x844 mobile screenshots reviewed. Production build not rerun to avoid competing with active Next servers.",
+    "brand_kit_files": "passed: read supplied README.md and manifest.json; source kit untouched; 14 lockup/mark/social/service copies plus 5 favicon/device/app icon copies hash-verified byte-identical",
+    "brand_kit_routes": "passed: browser tests confirmed header, hero, footer lockups, mark variants, static icons, manifest, social metadata, and all 9 service SVGs resolve",
+    "visual_desktop_mobile": "passed: desktop 1440px and mobile 390px screenshots reviewed, including scrolled about and footer lockups",
+    "company_profile": "passed: Nosotros includes six services, four audiences, mission/vision proposals, four principles, six process stages, and collective two-person founding team; unverified location claim removed from Inicio",
+    "contact_form_truth": "passed: local enquiry persisted; success and page copy state that this environment stores requests and sends no email/automatic notification",
+    "contact_channels": "passed: direct channels hidden with blank configuration; test values produce validated mailto, tel, and wa.me values; unsafe values rejected"
+  },
+  "known_issues": [
+    "Docker/PostgreSQL are unavailable on the inspected host; use embedded PGlite for local development. Compose configuration is documented but not executed here.",
+    "Founder names, biographies, legal business details, verified contact channels, domain/social URLs and real portfolio work are not provided; conceptual content is labeled.",
+    "Privacy notice is a draft requiring jurisdiction-specific legal review and approved retention/deletion/access policy before accepting public submissions.",
+    "No email delivery, admin dashboard, auth, backups or production deployment is included.",
+    "Cloudflare preview exposes only the website; API/database stay private. Contact form can be viewed on mobile, but submissions from the public preview cannot reach localhost API.",
+    "Production build was not rerun for this UI-only brand integration because active Next.js development and production servers share build output; no process was stopped. Run the normal build when those servers are naturally stopped or an isolated build directory is configured.",
+    "The existing Cloudflare preview process was left running as requested; its local production build predates this brand-kit update. The local development site at port 3000 has the current integration."
+  ],
+  "next_actions": [
+    "Gather founder-approved brand and legal inputs before launch",
+    "Review privacy and retention requirements, then implement approved policy",
+    "Choose/install standard local PostgreSQL if desired and validate Compose path",
+    "Run CI in GitHub after authorized push; CI was not run remotely",
+    "Review production operations, TLS, backups and threat model before any future deployment"
+  ],
+  "security": {
+    "secrets_committed": false,
+    "customer_data_in_memory": false,
+    "production_deployment_authorized": false,
+    "paid_resources_authorized": false
+  },
+  "observed_ports": {
+    "3000": "listening: Next.js development web, HTTP 200",
+    "5432": "listening: PGlite PostgreSQL-wire database",
+    "4000": "listening: NestJS development API, database connected, HTTP 200",
+    "3001": "listening: local production build origin for temporary Cloudflare preview"
+  },
+  "external_preview": {
+    "provider": "Cloudflare Quick Tunnel",
+    "status": "active",
+    "url": "https://under-observed-asthma-surveillance.trycloudflare.com",
+    "origin": "http://127.0.0.1:3001 (local Next.js production server)",
+    "scope": "web only; API and database are not exposed",
+    "access": "public to anyone with the URL",
+    "expires": "stops when local Wrangler/cloudflared tunnel process exits",
+    "paid_resources": false,
+    "cloudflared_version": "2026.11.2",
+    "binary_sha256": "555b46c85582461d189cac30d14ad05480d612613801be9f110b8ce08c5b2113",
+    "build_note": "This preview still serves the prior production build; current brand integration is on the local dev server."
+  }
 }

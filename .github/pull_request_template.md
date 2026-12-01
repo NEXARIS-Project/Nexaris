@@ -1,6 +1,7 @@
 ## Summary
 
 ## Scope
+
 - [ ] Frontend
 - [ ] Backend
 - [ ] Database
@@ -9,6 +10,7 @@
 - [ ] Branding
 
 ## Verification
+
 - [ ] Lint
 - [ ] Typecheck
 - [ ] Tests
@@ -16,6 +18,7 @@
 - [ ] Manual responsive/accessibility check where relevant
 
 ## Safety and data
+
 - [ ] No secrets or customer data included
 - [ ] No destructive migrations without review
 - [ ] No unapproved production deployment

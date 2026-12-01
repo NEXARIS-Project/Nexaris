@@ -1,0 +1,64 @@
+{
+  "name": "nexaris",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c white,gray \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run start:dev -w @nexaris/api",
+    "dev:web": "npm run dev -w @nexaris/web",
+    "dev:db": "tsx infrastructure/pglite-server.ts",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint apps packages infrastructure tests",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "playwright test",
+    "db:generate": "prisma generate --config packages/database/prisma.config.ts",
+    "db:verify": "tsx apps/api/scripts/verify-enquiry.ts",
+    "db:migrate": "prisma migrate deploy --config packages/database/prisma.config.ts",
+    "db:dev": "prisma migrate dev --config packages/database/prisma.config.ts",
+    "db:studio": "prisma studio --config packages/database/prisma.config.ts",
+    "db:compose:up": "docker compose up -d postgres",
+    "db:compose:down": "docker compose stop postgres",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prebuild": "npm run db:generate",
+    "pretypecheck": "npm run db:generate",
+    "pretest": "npm run db:generate"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^9.39.5",
+    "@next/eslint-plugin-next": "^16.4.6",
+    "@playwright/test": "1.65.1",
+    "@types/node": "^24.10.1",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "prettier": "^3.10.1",
+    "prisma": "7.10.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@electric-sql/pglite-socket": "^0.3.1",
+    "dotenv": "^18.0.10"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.1": true,
+    "prisma@7.10.1": true,
+    "esbuild@0.28.2": true,
+    "@parcel/watcher@2.6.0": true
+  },
+  "overrides": {
+    "effect": "3.22.1"
+  }
+}

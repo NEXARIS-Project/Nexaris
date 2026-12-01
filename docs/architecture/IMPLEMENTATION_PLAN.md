@@ -1,65 +1,41 @@
-# NEXARIS — Implementation Plan
+# NEXARIS Implementation Plan
 
-## Guiding principles
-- Verify local environment and repository before implementation.
-- Preserve all existing assets and work.
-- Keep initial architecture modular and understandable; avoid premature microservices.
-- Implement a real commercial website and actual contact persistence.
-- Strictly preserve approved monochrome brand rules.
-- Build locally first; no production or paid infrastructure without explicit authorization.
+## Phase 0 — Discovery (complete)
 
-## Phase 0 — Discovery
-- Inspect branch, working tree, files, README, instructions, assets.
-- Inspect OS, Node, package manager, Docker, Git and available browser/test tooling.
-- Check port conflicts without stopping unrelated processes.
-- Record observed facts in docs/development/ENVIRONMENT_ASSESSMENT.md.
+Repository, host, package tooling, existing assets, branch state and requested ports were inspected. See `docs/development/ENVIRONMENT_ASSESSMENT.md`.
 
-## Phase 1 — Architecture and foundation
-- Choose versions compatible with the actual environment.
-- Establish modular monorepo or document a justified simpler structure.
-- Add formatting, lint, type checking, environment validation and scripts.
-- Configure local database service and migrations only after Docker compatibility is confirmed.
-- Create architecture diagrams and ADRs.
-- Keep persistent project state accurate.
+## Phase 1 — Architecture and foundation (active)
+
+Use npm workspaces with a Next.js App Router web application and a NestJS REST API, both strict TypeScript. Keep one deployable product and share a PostgreSQL database through Prisma. Include Compose for standard PostgreSQL and a local PostgreSQL-wire-compatible embedded option because Docker/PostgreSQL are absent on the inspected host. Add OpenAPI, shared validation/content packages, CI, setup docs and ADRs. Do not add paid services or production deployment.
 
 ## Phase 2 — Brand system
-- Inspect source logo files. Preserve the original approved asset if available.
-- If missing, create clearly labeled provisional editable SVG artwork.
-- Build monochrome tokens, typography, spacing, grid, buttons, forms, navigation, icon rules and responsive behavior.
-- Document logo variants and asset status.
+
+Preserve the provisional monochrome SVG system; add design tokens, accessible primitives, typography, responsive behavior and usable iconography. Logo artwork stays explicitly provisional.
 
 ## Phase 3 — Frontend
-- Build the home page and useful service, about, project, contact and legal routes.
-- Create distinct editorial compositions and responsive navigation.
-- Use real content where known and clearly labeled conceptual examples where not.
-- Implement loading, empty, error, success and disabled states.
+
+Build Spanish public routes for home, services, projects, about, contact and privacy. Implement distinct editorial compositions, mobile navigation, truthful content and all form states.
 
 ## Phase 4 — Backend and persistence
-- Build API and PostgreSQL schema.
-- Implement validated contact workflow and spam controls.
-- Add migrations, safe seed data, health endpoint and API documentation.
-- Do not send external email without configured credentials and approval.
+
+Build NestJS health and enquiry endpoints, server-side validation, normalization, consent capture, honeypot, rate limiting, Prisma schema/migration, PostgreSQL health, OpenAPI, and safe redacted errors. No email delivery or admin account.
 
 ## Phase 5 — Integration
-- Connect website forms to API.
-- Verify actual persistence and failure behavior.
-- Add administration only if implemented securely and justified.
+
+Connect the form to the API. Verify persisted enquiry using a local database; test invalid requests and persistence failure.
 
 ## Phase 6 — Quality and hardening
-- Unit/integration/E2E tests for critical flows.
-- Responsive, keyboard, accessibility and contrast checks.
-- SEO metadata and semantic structure.
-- Performance measurement.
-- Security and dependency audit.
+
+Add and run relevant unit/integration/browser tests, type checks, lint, production builds, keyboard/responsive/accessibility review, SEO and dependency audit. Record only observed outcomes.
 
 ## Phase 7 — Local run
-- Provide exact install, environment, migration, run and test commands.
-- Confirm web/API/database health.
-- Record exact local URLs and observed results.
+
+Document and run exact Windows PowerShell commands and local URLs, including the Docker Compose path and supported no-Docker local path.
 
 ## Phase 8 — Handoff
-- Update README and project memory.
-- List completed features, tests actually run, unresolved issues, founder-provided content needed, and next actions.
+
+Reconcile README, runbook, repository state and `project-memory/PROJECT_STATE.json`. Report tested functionality and remaining founder/legal inputs.
 
 ## Approval gates
-Get explicit approval before destructive changes, paid resources, domain purchases, production deployment, external communication, or use of real credentials.
+
+Do not overwrite valuable files, spend money, use real credentials, send external messages or deploy production without explicit authorization. Do not stop unrelated processes or reset a database containing data.

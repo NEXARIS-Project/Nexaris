@@ -1,0 +1,21 @@
+{
+  "brand": "NEXARIS",
+  "slogan": "WE ARE NEXT.",
+  "source": "Logo minimalista NEXARIS en blanco.png",
+  "source_dimensions": [
+    1254,
+    1254
+  ],
+  "logo_derivatives": "pixel-derived transparent raster crops; exact original shapes and lettering retained",
+  "vector_master_supplied": false,
+  "service_icon_format": "SVG",
+  "palette": [
+    "#000000",
+    "#FFFFFF",
+    "#333333",
+    "#777777",
+    "#BBBBBB"
+  ],
+  "repository_modified": false,
+  "codex_files_touched": false
+}

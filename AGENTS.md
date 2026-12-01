@@ -12,6 +12,7 @@
 - Exact slogan: **WE ARE NEXT.**
 - Premium minimalist technology aesthetic.
 - Strictly monochrome: black, white and neutral grays only. No chromatic accents or colored gradients.
+- Use official production derivatives in `docs/branding/brand-kit-v1/NEXARIS_brand_assets_v1/`: horizontal black lockup on light surfaces, horizontal white lockup on dark surfaces, transparent black/white mark-only assets where a standalone symbol fits, provided favicon/PWA/device assets, and official monochrome service SVGs. The square avatar is for social/profile or other square contexts; do not repeat it as the site's header, hero, and footer logo.
 - Canonical logo asset: docs/branding/assets/nexaris-logo-avatar.webp, recovered from the separate “Logo de Nexaris” chat as an optimized export of the original artwork. Preserve the real N, NEXARIS wordmark, registered mark, and exact WE ARE NEXT. slogan. The earlier provisional SVGs are deprecated historical drafts; never use them as the production logo.
 - Do not invent founders, clients, testimonials, work history, certifications, awards, legal identity, contact information, or performance claims.
 - Keep NEXARIS separate from any other brand or project.

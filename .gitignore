@@ -53,3 +53,12 @@ blob-report/
 
 # Local project memory backups
 project-memory/*.local.json
+
+.data/
+
+apps/api/src/generated/
+
+packages/database/generated/
+
+# TypeScript incremental build cache
+*.tsbuildinfo

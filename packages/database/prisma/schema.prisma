@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../../../apps/api/src/generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EnquiryStatus {
+  NEW
+  IN_REVIEW
+  CONTACTED
+  CLOSED
+}
+
+model Enquiry {
+  id              String        @id @default(uuid()) @db.Uuid
+  name            String        @db.VarChar(100)
+  email           String        @db.VarChar(254)
+  company         String?       @db.VarChar(120)
+  projectType     String        @map("project_type") @db.VarChar(40)
+  budget          String?       @db.VarChar(40)
+  description     String        @db.VarChar(4000)
+  privacyAccepted Boolean       @map("privacy_accepted")
+  status          EnquiryStatus @default(NEW)
+  createdAt       DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([createdAt])
+  @@index([status, createdAt])
+  @@map("enquiries")
+}
