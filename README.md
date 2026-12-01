@@ -1,12 +1,14 @@
-﻿# NEXARIS
+# NEXARIS
 
 **WE ARE NEXT.**
 
-NEXARIS is an independent technology and digital-solutions company. This repository contains its Spanish-language public website and a local full-stack project-enquiry application.
+NEXARIS is an independent digital-solutions company. This repository contains its Spanish-language website and a local full-stack project-enquiry application built with Next.js, NestJS, Prisma, and PostgreSQL-compatible storage.
 
-## Product status
+## Release status
 
-The first complete local implementation is in progress on `feat/full-stack-nexaris`. It includes an editorial monochrome website, a NestJS REST API, Prisma migrations, and persistent PostgreSQL-compatible local storage. The provisional SVG mark and wordmark are reconstructions, not original master artwork. Projects on the website are explicitly conceptual demonstrations.
+The first complete implementation is available locally and prepared on a GitHub feature branch. It includes the six public routes, the official monochrome brand-kit assets, a full-screen mobile menu, a short first-session brand intro, a responsive six-service hero, accessible contact form, API validation, and persisted local enquiries. The three project cards are demonstrations only; no client work is claimed. This application is not deployed to production.
+
+The official logo source is the recovered artwork and derivatives documented in [`docs/branding/ASSET_REGISTER.md`](docs/branding/ASSET_REGISTER.md). Earlier provisional SVGs remain historical and are not production assets.
 
 ## Local setup (PowerShell)
 
@@ -50,30 +52,30 @@ npm run db:migrate
 npm run dev
 ```
 
-The Compose service binds only to `127.0.0.1:5432` and stores data in a named volume. Stop only this project’s database with `npm run db:compose:down`. Do not use a reset command against data you need to keep.
+The Compose service binds only to `127.0.0.1:5432` and stores data in a named volume. Stop only this project's database with `npm run db:compose:down`. Do not reset data you need to keep.
 
 ## Quality checks
 
 With the database running and migration applied:
 
 ```powershell
-npm test
-npm run typecheck
+npm run format:check
 npm run lint
-npm run build
+npm run typecheck
+npm test
 npm run test:e2e
-npm audit
+npm run build
+npm audit --audit-level=moderate
 ```
 
-The Playwright config starts the API and web dev servers when they are not already available. The database must already be up and migrated. E2E submissions use synthetic local test data.
+Playwright starts the API and web dev servers when they are not already available. E2E submissions use synthetic local test data. The E2E suite checks all six routes at 320×700, 360×800, 390×844, 430×932, 768×1024, and 1440×900, including horizontal overflow and automated Axe scans at mobile and desktop sizes.
 
 ## Product and data boundaries
 
-- Contact enquiries are validated on the server, normalized, rate limited, screened by a honeypot, and written to PostgreSQL before a success receipt is returned.
+- Contact enquiries are validated and normalized on the server, rate limited, screened by a honeypot, and stored in PostgreSQL before a success receipt is returned.
 - The form does not send email or external notifications. API logs do not include request bodies.
-- The privacy page is a review-needed template; legal identity, jurisdiction, retention, and privacy contact are not yet supplied.
-- There is no admin interface, analytics, social profile, public contact address, or production deployment.
-- Robots are configured to disallow indexing unless a real production `NEXT_PUBLIC_SITE_URL` is explicitly configured. Set that to an approved domain before launch.
-- The monochrome logo reconstruction needs founder review against the original approved reference.
+- The privacy page is a template pending legal review; legal identity, jurisdiction, retention, and privacy contact are not yet supplied.
+- There is no admin interface, analytics, approved public contact address, or production deployment.
+- Robots are configured to disallow indexing unless a real production `NEXT_PUBLIC_SITE_URL` is explicitly configured. Set it to an approved domain before launch.
 
-See [the local development runbook](docs/development/LOCAL_DEVELOPMENT.md), [the system overview](docs/architecture/SYSTEM_OVERVIEW.md), [the implementation plan](docs/architecture/IMPLEMENTATION_PLAN.md), and [project memory](project-memory/PROJECT_STATE.json) for details.
+See the [local development runbook](docs/development/LOCAL_DEVELOPMENT.md), [system overview](docs/architecture/SYSTEM_OVERVIEW.md), [implementation plan](docs/architecture/IMPLEMENTATION_PLAN.md), and [project memory](project-memory/PROJECT_STATE.json) for verified status and remaining inputs.

@@ -6,6 +6,7 @@ import "@fontsource/sora/600.css";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { BrandPreloader } from "@/components/brand-preloader";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -52,12 +53,15 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body>
-        <a className="skip-link" href="#contenido">
-          Saltar al contenido
-        </a>
-        <SiteHeader />
-        <main id="contenido">{children}</main>
-        <SiteFooter />
+        <div id="site-shell">
+          <a className="skip-link" href="#contenido">
+            Saltar al contenido
+          </a>
+          <SiteHeader />
+          <main id="contenido">{children}</main>
+          <SiteFooter />
+        </div>
+        <BrandPreloader />
       </body>
     </html>
   );

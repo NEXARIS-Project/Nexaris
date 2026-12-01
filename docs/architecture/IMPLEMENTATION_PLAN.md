@@ -2,40 +2,48 @@
 
 ## Phase 0 — Discovery (complete)
 
-Repository, host, package tooling, existing assets, branch state and requested ports were inspected. See `docs/development/ENVIRONMENT_ASSESSMENT.md`.
+Repository, Windows host, package tooling, existing assets, Git state, local services and requested ports were inspected. Findings are recorded in `docs/development/ENVIRONMENT_ASSESSMENT.md` and the current project memory.
 
-## Phase 1 — Architecture and foundation (active)
+## Phase 1 — Architecture and foundation (complete)
 
-Use npm workspaces with a Next.js App Router web application and a NestJS REST API, both strict TypeScript. Keep one deployable product and share a PostgreSQL database through Prisma. Include Compose for standard PostgreSQL and a local PostgreSQL-wire-compatible embedded option because Docker/PostgreSQL are absent on the inspected host. Add OpenAPI, shared validation/content packages, CI, setup docs and ADRs. Do not add paid services or production deployment.
+The repository uses npm workspaces, a strict TypeScript Next.js App Router web application, a NestJS REST API, Prisma, PostgreSQL-compatible persistence, OpenAPI documentation, shared content, CI, Docker Compose and a local PGlite option. No paid services or production deployment were introduced.
 
-## Phase 2 — Brand system
+## Phase 2 — Brand system (complete)
 
-Preserve the provisional monochrome SVG system; add design tokens, accessible primitives, typography, responsive behavior and usable iconography. Logo artwork stays explicitly provisional.
+The site uses the official monochrome assets from `docs/branding/brand-kit-v1/NEXARIS_brand_assets_v1/`. The black horizontal lockup appears in the header, the white lockup appears in the dark footer, appropriate mark variants appear in brand placements, and the kit supplies browser/device icons and social metadata. Monochrome service pictograms map to the six service areas. Historical provisional SVGs are retained but are not production assets.
 
-## Phase 3 — Frontend
+## Phase 3 — Frontend (complete)
 
-Build Spanish public routes for home, services, projects, about, contact and privacy. Implement distinct editorial compositions, mobile navigation, truthful content and all form states.
+Spanish routes are implemented for Inicio, Servicios, Proyectos, Nosotros, Contacto and Privacidad. The interface includes the responsive monochrome signature hero, six real service areas, full-screen mobile navigation, a brief first-session brand intro, concept-only project labels, company profile, and accessible contact form states. No founder biographies or unsupported company facts are invented.
 
-## Phase 4 — Backend and persistence
+## Phase 4 — Backend and persistence (complete)
 
-Build NestJS health and enquiry endpoints, server-side validation, normalization, consent capture, honeypot, rate limiting, Prisma schema/migration, PostgreSQL health, OpenAPI, and safe redacted errors. No email delivery or admin account.
+NestJS provides health and enquiry endpoints, Swagger/OpenAPI, request validation and normalization, consent capture, honeypot screening, global and route-level throttling, Prisma persistence, and redacted errors. The health endpoint checks the database. Email delivery, an admin account and production infrastructure are out of scope.
 
-## Phase 5 — Integration
+## Phase 5 — Integration (complete)
 
-Connect the form to the API. Verify persisted enquiry using a local database; test invalid requests and persistence failure.
+The contact form sends enquiries to the API. Local verification confirms a synthetic request can be persisted and read back by its receipt identifier without printing personal fields. Invalid submissions and missing database state have explicit error handling. No email is sent.
 
-## Phase 6 — Quality and hardening
+## Phase 6 — Quality and hardening (complete after release checks)
 
-Add and run relevant unit/integration/browser tests, type checks, lint, production builds, keyboard/responsive/accessibility review, SEO and dependency audit. Record only observed outcomes.
+Lint, strict type checks, formatting, unit tests, Playwright E2E, responsive overflow checks, automated Axe scans, production builds and dependency audit are run for this release. The release report and `project-memory/PROJECT_STATE.json` record the exact results. Local verification does not constitute a complete security certification.
 
-## Phase 7 — Local run
+## Phase 7 — Local run (complete)
 
-Document and run exact Windows PowerShell commands and local URLs, including the Docker Compose path and supported no-Docker local path.
+`README.md` and `docs/development/LOCAL_DEVELOPMENT.md` describe PowerShell setup, local database choices, migrations, API and web startup, URLs, test commands and local data preservation.
 
-## Phase 8 — Handoff
+## Phase 8 — Handoff (complete for local release)
 
-Reconcile README, runbook, repository state and `project-memory/PROJECT_STATE.json`. Report tested functionality and remaining founder/legal inputs.
+Documentation and project memory are reconciled with the observed implementation. Changes are prepared on a feature branch; the report records the commit, push and CI state when available. Production deployment is explicitly not part of this release.
+
+## Remaining release inputs
+
+- Founder-approved legal identity, bios and contact channels.
+- Jurisdiction-specific privacy review and approved retention/deletion/access process.
+- Approved domain and production infrastructure/operations plan.
+- Authorized real portfolio work; the current cards are explicitly conceptual.
+- Standard Docker/PostgreSQL local path has not been verified on this host; PGlite is the working local development path.
 
 ## Approval gates
 
-Do not overwrite valuable files, spend money, use real credentials, send external messages or deploy production without explicit authorization. Do not stop unrelated processes or reset a database containing data.
+Do not overwrite valuable files, spend money, use real credentials, send external messages, or deploy production without explicit authorization. Preserve unrelated processes and all local data.

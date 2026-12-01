@@ -61,6 +61,12 @@ Compose listens on `127.0.0.1:5432`, includes a readiness health check, and stor
 - Prisma Studio: `npm run db:studio`
 - Verify an enquiry by its returned UUID without printing personal fields: `npm run db:verify -- <uuid>`
 
+## Site features
+
+The public routes are Inicio (`/`), Servicios, Proyectos, Nosotros, Contacto and Privacidad. The mobile navigation is a full-screen dialog with keyboard dismissal and focus restoration. The brief brand intro appears once per tab session, can be skipped, and respects reduced motion. The home hero presents the six service areas from the shared content package. Project examples are labeled as concepts.
+
+The official monochrome brand-kit assets are documented in `docs/branding/ASSET_REGISTER.md`. Do not substitute the retained provisional SVG drafts for the approved logo.
+
 ## Checks
 
 With the DB running and migration applied:
@@ -71,10 +77,12 @@ npm run typecheck
 npm run lint
 npm run build
 npm run test:e2e
-npm audit
+npm audit --audit-level=moderate
 ```
 
 `npm test`, `npm run typecheck`, and `npm run build` regenerate the Prisma client first. Playwright starts API/web servers if none are already available; it expects the database and migration to be ready. Tests create synthetic enquiries in the local database.
+
+The E2E suite exercises each public route at 320×700, 360×800, 390×844, 430×932, 768×1024 and 1440×900. It checks horizontal overflow at every size and runs Axe WCAG scans on mobile and desktop. Screenshots and traces are written under ignored `.data/` and `test-results/` paths.
 
 ## Local data and privacy
 
@@ -91,4 +99,4 @@ PGlite files live under `.data/postgres/`; do not delete them if you want to ret
 
 ## Before production
 
-Supply and approve a real domain and configure `NEXT_PUBLIC_SITE_URL`; provide legal identity, jurisdiction, privacy notice and retention rules; review the provisional logo; replace conceptual portfolio examples only with authorized real work; add a verified contact channel; and review hosting, database backups, TLS, operations, and legal requirements. None of those inputs are invented in this local release.
+Supply and approve a real domain and configure `NEXT_PUBLIC_SITE_URL`; provide legal identity, jurisdiction, privacy notice and retention rules; obtain the editable logo master if one exists; replace conceptual portfolio examples only with authorized real work; add a verified contact channel; and review hosting, database backups, TLS, operations, and legal requirements. None of those inputs are invented in this local release.
