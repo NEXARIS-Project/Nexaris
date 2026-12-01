@@ -75,9 +75,19 @@ export function SiteHeader() {
       background.forEach((element, index) => {
         element.inert = previousInert[index] ?? false;
       });
-      if (dialog.open) dialog.close();
+      if (dialog.open) {
+        if (typeof dialog.close === "function") dialog.close();
+        else dialog.removeAttribute("open");
+      }
       window.requestAnimationFrame(() => {
-        triggerRef.current?.focus({ preventScroll: true });
+        const trigger = triggerRef.current;
+        if (trigger?.getClientRects().length) {
+          trigger.focus({ preventScroll: true });
+        } else {
+          document
+            .querySelector<HTMLElement>(".main-nav a[href]")
+            ?.focus({ preventScroll: true });
+        }
       });
     };
   }, [open]);
@@ -97,7 +107,30 @@ export function SiteHeader() {
     return () => window.removeEventListener("resize", closeAtDesktop);
   }, []);
 
-  const closeMenu = () => setOpen(false);
+  const closeMenu = () => {
+    setOpen(false);
+    const dialog = dialogRef.current;
+    if (dialog?.open) {
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    }
+  };
+  const openMenu = () => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (!dialog.open) {
+      try {
+        // Open in the activation handler so the native dialog and React state
+        // cannot drift while waiting for a passive effect on mobile browsers.
+        dialog.showModal();
+      } catch {
+        // Keep navigation available in browsers with an incomplete dialog API.
+        dialog.setAttribute("open", "");
+      }
+    }
+    setOpen(true);
+  };
   const isCurrent = (href: string) => pathname === href;
 
   return (
@@ -140,7 +173,7 @@ export function SiteHeader() {
           }
           aria-expanded={open}
           aria-controls="mobile-navigation"
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => (open ? closeMenu() : openMenu())}
         >
           <span className="menu-icon" aria-hidden="true" />
         </button>

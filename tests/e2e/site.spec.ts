@@ -140,6 +140,83 @@ test("mobile navigation opens and exposes the contact link", async ({
   ).toBeVisible();
 });
 
+test("mobile navigation opens synchronously and closes when resized to desktop", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openSite(page);
+
+  const trigger = page.locator(".menu-button");
+  const dialog = page.locator("#mobile-navigation");
+  await trigger.click();
+
+  expect(
+    await page.evaluate(() =>
+      document.querySelector("dialog")?.matches(":modal"),
+    ),
+  ).toBe(true);
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator(".mobile-nav-brand img")).toBeVisible();
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator(".main-nav a").first()).toBeFocused();
+  expect(
+    await page.locator("body").evaluate((body) => body.style.overflow),
+  ).toBe("");
+});
+
+test("mobile navigation opens from a real touch activation", async ({
+  browser,
+}, testInfo) => {
+  const context = await browser.newContext({
+    baseURL: String(testInfo.project.use.baseURL),
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  const page = await context.newPage();
+  await openSite(page);
+
+  const trigger = page.locator(".menu-button");
+  await expect(trigger).toBeVisible();
+  await trigger.tap();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("#mobile-navigation")).toBeVisible();
+  await expect(
+    page.locator("#mobile-navigation a[href='/contacto']"),
+  ).toBeVisible();
+
+  await context.close();
+});
+
+test("mobile navigation reaches every destination and closes", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openSite(page);
+
+  const destinations = [
+    { name: /servicios/i, url: /#servicios$/ },
+    { name: /proyectos/i, url: /\/proyectos$/ },
+    { name: /nosotros/i, url: /\/nosotros$/ },
+    { name: /hablemos/i, url: /\/contacto$/ },
+  ];
+  for (const destination of destinations) {
+    await page.locator(".menu-button").click();
+    const dialog = page.getByRole("dialog", { name: /ideas que avanzan/i });
+    await dialog.getByRole("link", { name: destination.name }).click();
+    await expect(page).toHaveURL(destination.url);
+    await expect(dialog).toBeHidden();
+    await expect(page.locator(".menu-button")).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+  }
+});
+
 test("homepage has no automated WCAG A/AA violations", async ({ page }) => {
   await openSite(page);
   const results = await new AxeBuilder({ page })
@@ -446,6 +523,36 @@ test("tapping the mobile menu backdrop closes it and returns focus", async ({
   await expect(trigger).toBeFocused();
 });
 
+test("mobile navigation remains consistent over ten open-close cycles", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  const pageErrors: string[] = [];
+  const consoleErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+  await openSite(page);
+
+  const trigger = page.locator(".menu-button");
+  const dialog = page.locator("#mobile-navigation");
+  for (let index = 0; index < 10; index += 1) {
+    await trigger.click();
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveJSProperty("open", true);
+    await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await expect(trigger).toBeFocused();
+    await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+  }
+  expect(pageErrors).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+});
+
 test("choosing a mobile menu link navigates and closes the modal", async ({
   page,
 }) => {
@@ -474,6 +581,8 @@ test("official header lockup and layout stay within all required viewports", asy
     [390, 844],
     [430, 932],
     [768, 1024],
+    [840, 900],
+    [841, 900],
     [1440, 900],
   ]) {
     await page.setViewportSize({ width, height });

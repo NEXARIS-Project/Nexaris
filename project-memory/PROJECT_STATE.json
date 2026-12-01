@@ -2,8 +2,8 @@
   "project": "NEXARIS",
   "version": "1.0.0",
   "status": "implementation_complete_local",
-  "current_phase": "official_v1_release_published_feature_branch",
-  "last_updated": "2026-12-01T07:43:53.332Z",
+  "current_phase": "mobile_navigation_reliability_fix",
+  "last_updated": "2026-12-01T17:28:40.000Z",
   "brand": {
     "approved": true,
     "name": "NEXARIS",
@@ -75,7 +75,12 @@
     "latest_logo_commit": "4541c3b0a0bd4d5f80ce74c9328348d893aefa4e",
     "latest_logo_branch_published": true,
     "latest_logo_remote_verified": true,
-    "latest_logo_update_pending_commit": false
+    "latest_logo_update_pending_commit": false,
+    "mobile_navigation_fix_branch": "fix/mobile-navigation-menu",
+    "mobile_navigation_fix_base": "origin/main bba8d8938f6fb0a04d038266902d39bab5736eaf",
+    "mobile_navigation_fix_commit": "14a42b8fe45e478ee7c55820b3ec8c6e10bddc46",
+    "mobile_navigation_fix_published": true,
+    "mobile_navigation_pr_creation": "blocked: GitHub integration returned 403 Resource not accessible by integration; create manually via https://github.com/THEJOTA04/Nexaris/pull/new/fix/mobile-navigation-menu"
   },
   "environment": {
     "os_family": "Windows",
@@ -141,7 +146,12 @@
     "Completed NEXARIS company profile phase: refined homepage claims, clarified local-only contact behavior, validated contact link inputs, and added responsive/accessibility E2E coverage",
     "Implemented the full-screen mobile navigation, first-session NEXARIS brand intro, and responsive capability-system homepage hero; verified keyboard, reduced-motion, six viewport sizes, and 24 E2E tests",
     "Completed the official v1 local release audit across all six routes, verified API/Swagger/database persistence, fixed the 320px Contacto heading overflow, refreshed release documentation, and ran the final quality suites",
-    "Published official v1 closeout commit 509e1c0ab33a5a553c159ba5293c9da36c547512 to origin/feat/nexaris-v1-release and verified the remote ref; checked GitHub Actions and found no run for this commit because the workflow is limited to main pushes and pull requests"
+    "Published official v1 closeout commit 509e1c0ab33a5a553c159ba5293c9da36c547512 to origin/feat/nexaris-v1-release and verified the remote ref; checked GitHub Actions and found no run for this commit because the workflow is limited to main pushes and pull requests",
+    "Hardened the mobile navigation in branch fix/mobile-navigation-menu: native dialog opens synchronously from the activation handler, closes synchronously, and returns focus to a visible desktop navigation item after a breakpoint change. Added touch, modal-state and viewport-transition Playwright coverage. Persistent original mobile-menu failure was not reproduced in Chromium; the independent desktop focus restoration defect was reproduced and fixed.",
+    "Expanded mobile navigation E2E coverage to all four destinations, ten repeated cycles, and the exact 840/841px breakpoint; passed mobile navigation and responsive tests against the isolated web server on port 3100.",
+    "Captured and visually reviewed mobile navigation evidence at 320x700, 390x844 and 768x1024, plus a closed 390x844 header, in docs/reports/mobile-navigation-review/.",
+    "Found full-suite E2E test environment mismatch: API CORS allows the active port 3000 origin, not the isolated port 3100; 28/29 E2E tests passed on 3100, and the contact persistence test passed separately on port 3000.",
+    "npm test did not execute assertions because Node.js failed in uv_os_get_passwd with ENOMEM; production build intentionally not run while shared Next.js servers were active."
   ],
   "active_tasks": [],
   "pending_tasks": [
@@ -219,12 +229,15 @@
     "company_profile": "passed: Nosotros includes six services, four audiences, mission/vision proposals, four principles, six process stages, and collective two-person founding team; unverified location claim removed from Inicio",
     "contact_form_truth": "passed: local enquiry persisted; success and page copy state that this environment stores requests and sends no email/automatic notification",
     "contact_channels": "passed: direct channels hidden with blank configuration; test values produce validated mailto, tel, and wa.me values; unsafe values rejected",
-    "mobile_menu": "passed: native modal dialog, 100dvh panel, backdrop button, Escape, route selection, explicit Tab focus trap, background inertness, focus return and body scroll restoration covered by E2E",
+    "mobile_menu": "passed: 8 focused Playwright E2E tests on an isolated worktree server at port 3100, covering click/touch open, modal state, contact links, full-height dialog, 48px close control, Axe, focus trap, Escape, backdrop, link navigation, scroll restoration and desktop resize; plus 1 six-viewport responsive test passed.",
     "next_env_preservation": "passed: pre-existing apps/web/next-env.d.ts diff preserved exactly (references remain .next/dev/types/routes.d.ts and root-params.d.ts)",
     "signature_hero": "passed: custom monochrome capability map renders service data directly from packages/content; six areas verified in E2E",
     "visual_viewports": "passed: all six routes checked at 320x700, 360x800, 390x844, 430x932, 768x1024 and 1440x900; zero horizontal overflow; screenshots reviewed under ignored .data/release-*.png",
     "brand_preloader": "passed: first-visit intro uses official white lockup; 820ms timer, accessible skip button, sessionStorage once-per-session and reduced-motion bypass covered by E2E",
-    "github_actions": "verified: GitHub Actions returned 0 runs and commit status returned no checks for the release and handoff commits; workflow triggers only on pushes to main or pull requests targeting main, so this feature-branch push did not start CI; no PR opened"
+    "github_actions": "verified: GitHub Actions returned 0 runs and commit status returned no checks for the release and handoff commits; workflow triggers only on pushes to main or pull requests targeting main, so this feature-branch push did not start CI; no PR opened",
+    "mobile_navigation_fix": "npm run format:check and npm run lint passed; npm run typecheck passed with synthetic local DATABASE_URL used only for Prisma Client generation. Focused menu E2E 11/11 passed, covering click/touch open, modal, links, Escape, backdrop, focus trap/return, scroll restoration, ten cycles, desktop resize and responsive widths through 840/841px. Full E2E at port 3100: 28/29 passed; only contact form persistence failed due API CORS allow-origin mismatch (the DB-backed contact persistence E2E passed separately at allowed port 3000). npm test failed before assertions due Node.js uv_os_get_passwd ENOMEM. Build not run because active Next servers share apps/web/.next. Chromium screenshots reviewed under docs/reports/mobile-navigation-review/. Commit 14a42b8fe45e478ee7c55820b3ec8c6e10bddc46 pushed to origin; PR creation via GitHub integration was denied with 403 Resource not accessible by integration.",
+    "mobile_navigation_format": "passed: npm run format:check; project-memory/PROJECT_STATE.json valid JSON after repairing an existing literal \\n suffix",
+    "mobile_navigation_visual_review": "passed: Chromium screenshots captured at 320x700, 390x844 and 768x1024 plus closed 390x844; page and console error arrays empty; checked .menu-button activates and native dialog becomes visible."
   },
   "known_issues": [
     "Docker/PostgreSQL are unavailable on the inspected host; use embedded PGlite for local development. Compose configuration is documented but not executed here.",
@@ -235,6 +248,7 @@
     "The existing Cloudflare preview process was left running as requested; its local production build predates this brand-kit update. The local development site at port 3000 has the current integration."
   ],
   "next_actions": [
+    "Open the published feature branch as a PR to main using https://github.com/THEJOTA04/Nexaris/pull/new/fix/mobile-navigation-menu; GitHub integration returned 403 when the agent tried",
     "Review and merge the published feature branch through the repository's normal protected-branch process when ready",
     "Gather founder-approved legal inputs and complete privacy review before public production",
     "Choose production hosting, database, backups, TLS and operating procedures in a separately authorized phase"
