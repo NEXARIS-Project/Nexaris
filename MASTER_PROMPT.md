@@ -39,7 +39,7 @@ This identity has been approved. Do not reinvent it.
 - Strictly neutral monochrome: black, white, and neutral grays only.
 - No violet, blue, green, warm accents, chromatic colors, or colored gradients.
 - Use geometry, typography, negative space, contrast, fine rules, restrained textures, light/shadow, and intentional composition for visual depth.
-- Preserve the approved geometric ribbon-like N symbol and NEXARIS wordmark. Inspect repository assets first. If original artwork is unavailable, create an editable SVG reconstruction based on the approved concept and clearly document it as provisional, not original master artwork.
+- Use the recovered approved logo artwork at docs/branding/assets/nexaris-logo-avatar.webp. It is a 420x420 optimized WebP export of the exact “Logo minimalista NEXARIS en blanco.png” artwork from the separate “Logo de Nexaris” chat. Treat this recovered image as the canonical visual source. Do not use the earlier provisional SVG reconstructions as the production logo; they are deprecated drafts. Preserve the actual N geometry, NEXARIS wordmark, registered mark, black/white/gray treatment, and exact “WE ARE NEXT.” slogan. Never redraw or approximate those elements.
 - Exact slogan: **WE ARE NEXT.** Never replace it with “The Next Level” or a Spanish translation in the official lockup.
 - Sora for display/headings and Inter for body/UI where practical, with suitable fallbacks and optimized loading.
 - Logo must work on light/dark backgrounds, at small/large sizes, in horizontal/vertical lockups, and as an isolated symbol.

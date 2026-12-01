@@ -1,17 +1,23 @@
 # Brand Asset Register
 
-| Asset | Current status | Notes |
+| Asset | Status | Notes |
 |---|---|---|
-| Approved logo concept | Approved by founders | Geometric ribbon-like N + NEXARIS wordmark |
+| Approved logo artwork | Recovered from the separate “Logo de Nexaris” chat | Original Library file: “Logo minimalista NEXARIS en blanco.png” |
+| Repository profile/logo asset | Current approved raster export | `docs/branding/assets/nexaris-logo-avatar.webp` — 420×420 WebP |
 | Exact slogan | Approved | WE ARE NEXT. |
 | Monochrome system | Approved | Black, white, neutral grays only |
-| Original editable vector logo | Not supplied/found in initial repository | Provisional vector reconstructions are clearly labeled below |
-| Symbol-only SVG | Provisional reconstruction | docs/branding/assets/nexaris-symbol-provisional.svg |
-| Horizontal logo SVG | Provisional reconstruction | docs/branding/assets/nexaris-lockup-horizontal-provisional.svg |
-| Stacked logo SVG | Provisional reconstruction | docs/branding/assets/nexaris-lockup-stacked-provisional.svg |
-| Dark-background/reversed variants | Pending |
-| Favicon/app icon production files | Pending |
+| Original editable vector logo | Not supplied | The recovered source is raster artwork, not an editable vector master |
+| Earlier provisional SVG symbol | Deprecated draft | Do not use as the canonical logo |
+| Earlier provisional SVG lockups | Deprecated drafts | Do not use as the canonical logo |
+| Horizontal / transparent production lockup | Future derivative | Must be derived from the recovered original artwork, never redrawn by approximation |
+| Favicon/app icon | Future derivative | Crop/extract from the recovered monogram, preserving proportions |
 | Social templates | Future deliverable |
 | Business stationery | Future deliverable |
 
-The founders approved the brand direction and logo concept, but no original editable vector source was present in the initial repository. The three SVG files above are editable first-pass reconstructions based on the approved concept. They are not the original source master and should be visually checked against the founders' approved reference before final production. Preserve the source SVGs and document any refinements.
+## Provenance
+
+The exact approved-looking profile artwork was recovered from the user’s separate ChatGPT conversation titled **“Logo de Nexaris”**. Its Library filename is **“Logo minimalista NEXARIS en blanco.png”** (PNG, 1254×1254, original retained in the user’s Library). The repository copy is an optimized 420×420 WebP export for practical web/social use. It preserves the original composition: circular black avatar, white/gray geometric N mark, NEXARIS wordmark with the registered mark, and the exact slogan “WE ARE NEXT.”
+
+The previous three SVG reconstructions were created before this artwork was found. They remain in the repository for traceability, but are deprecated drafts and must not be treated as the brand master.
+
+Do not represent the WebP as an editable vector. For future production variants, derive crops from the recovered artwork and document any raster limitations. Obtain the original vector master from the founders if one exists.

@@ -1,10 +1,13 @@
 # NEXARIS — Approved Brand Direction
 
-## Official lockup
-**NEXARIS**
-**WE ARE NEXT.**
+## Official logo and lockup
+The canonical visual reference is the artwork recovered from the user's separate ChatGPT conversation **“Logo de Nexaris”**:
 
-The slogan must appear exactly as written, including punctuation.
+- Library source file: **Logo minimalista NEXARIS en blanco.png**
+- Repository export: `docs/branding/assets/nexaris-logo-avatar.webp`
+- Exact slogan: **WE ARE NEXT.**
+
+Preserve the angular ribbon-like N symbol, NEXARIS wordmark, registered mark, and exact slogan from that artwork. Do not replace the mark with an approximation or alter its geometry. The recovered original is raster artwork; it is not an editable vector master.
 
 ## Brand essence
 NEXARIS is a technology and digital-solutions company that turns ideas into reliable digital experiences and software. The identity should communicate forward movement, clarity, craft, collaboration and technical confidence.
@@ -26,21 +29,18 @@ Strictly neutral monochrome:
 
 No chromatic accent colors or colored gradients.
 
-## Logo concept
-A geometric ribbon-like N symbol paired with the NEXARIS wordmark. The symbol should feel simple, recognizable, precise and legible at small sizes.
-
-Asset handling:
-- Inspect repository and supplied assets before drawing a replacement.
-- Preserve supplied editable master artwork if present.
-- If no master exists, create provisional SVG artwork based on the approved concept and label its status clearly.
-- Prepare horizontal, stacked, symbol-only, light-background and dark-background variants.
-- Preserve proportions and clear space. Never stretch or distort.
+## Asset handling
+- Use the recovered artwork as the source of truth.
+- The previous provisional SVG reconstructions are deprecated drafts and must not appear as the canonical logo in the website.
+- Do not trace, redraw, retype, or approximate the registered mark or lettering.
+- A transparent or horizontal version may be derived from the recovered artwork, preserving its proportions and exact letterforms. Label raster derivatives as derivatives, not original vector masters.
+- Keep the original Library PNG as the highest-quality reference until the founders supply an editable vector source.
 
 ## Typography
 Preferred:
 - Sora: display and headings.
 - Inter: body, navigation, UI and long-form content.
-Use robust fallbacks, limited weights and optimized font loading.
+Use robust fallbacks, limited weights and optimized font loading. Do not use these fonts to re-create the existing logo lettering.
 
 ## Voice
 Confident, clear, intelligent, direct, collaborative and grounded. Avoid exaggerated promises, jargon for its own sake, fake social proof, and claims unsupported by evidence.

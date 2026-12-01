@@ -21,9 +21,9 @@ The engineering and brand foundation is prepared in the `docs/project-foundation
 - Exact slogan: **WE ARE NEXT.**
 - Style: premium minimalist technology
 - Palette: strictly monochrome black, white, neutral grays
-- Logo: approved geometric ribbon-like N concept and NEXARIS wordmark
+- Logo: recovered artwork from the separate “Logo de Nexaris” chat, stored at [nexaris-logo-avatar.webp](./docs/branding/assets/nexaris-logo-avatar.webp).
 
-The editable SVG files in [docs/branding/assets/](./docs/branding/assets/) are provisional reconstructions, not the original master artwork. Compare them with the founders' approved reference before final production.
+The recovered image is the canonical visual reference. Earlier provisional SVG files are deprecated drafts and must not be used as the production logo. The original 1254x1254 PNG is retained in the user Library; the repository contains an optimized 420x420 WebP export.
 
 Do not invent company facts, founder profiles, customer work, testimonials, awards, contact details or legal identity. See the master prompt.
 

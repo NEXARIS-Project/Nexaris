@@ -1,11 +1,20 @@
 # NEXARIS logo assets
 
-These are provisional editable SVG reconstructions of the approved geometric N concept. They were created because no original SVG/vector source was present in the initial repository.
+## Canonical recovered artwork
 
-- `nexaris-symbol-provisional.svg`: symbol only.
-- `nexaris-lockup-horizontal-provisional.svg`: horizontal wordmark and slogan.
-- `nexaris-lockup-stacked-provisional.svg`: stacked lockup.
+- `nexaris-logo-avatar.webp` — current canonical repository logo/profile artwork, optimized WebP export, 420×420.
+- Original source in the user's Library: **“Logo minimalista NEXARIS en blanco.png”**, recovered from the separate chat **“Logo de Nexaris”**. The original 1254×1254 PNG remains in the Library.
 
-The approved brand direction and exact slogan are fixed. The SVG geometry is a first-pass editable approximation, not a claim to be the original master logo. Compare against the founders' approved reference before final production, keep files editable, and document all modifications.
+This artwork is the source of truth for the NEXARIS visual mark. Preserve its angular ribbon-like N, NEXARIS wordmark, registered mark, black/white/gray finish and exact “WE ARE NEXT.” slogan. Do not substitute the old hand-reconstructed SVG files for this asset.
 
-The files currently use black and dark neutral gray for light backgrounds. Create reversed white variants for dark surfaces only when needed, keeping the monochrome system.
+## Deprecated drafts
+
+- `nexaris-symbol-provisional.svg`
+- `nexaris-lockup-horizontal-provisional.svg`
+- `nexaris-lockup-stacked-provisional.svg`
+
+These were created before the original artwork was recovered. They are retained for history only. Do not use them in the production website, social media, or new brand collateral.
+
+## Future derivative variants
+
+When a transparent, horizontal, stacked, or favicon version is required, derive it from the recovered artwork and preserve exact proportions and lettering. The PNG source remains in the Library; the current repository export is a raster WebP and is not an editable vector master.
