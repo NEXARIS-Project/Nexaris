@@ -1,9 +1,9 @@
 {
     "project":  "NEXARIS",
     "version":  "1.0.0",
-    "status":  "foundation_documents_created_locally_pending_commit_and_push",
+    "status":  "documentation_and_brand_foundation_pushed_pending_codex_execution",
     "current_phase":  "phase_0_discovery",
-    "last_updated":  "2026-11-30T20:23:00-05:00",
+    "last_updated":  "2026-11-30T20:32:00-05:00",
     "brand":  {
                   "approved":  true,
                   "name":  "NEXARIS",
@@ -19,7 +19,12 @@
                              },
                   "logo_concept":  "geometric ribbon-like N symbol and NEXARIS wordmark",
                   "original_vector_source":  "not found in initial repository listing; inspect any local founder-supplied files",
-                  "provisional_svg":  "not created yet"
+                  "provisional_svg":  "not created yet",
+                  "provisional_svg_assets":  [
+                                                 "docs/branding/assets/nexaris-symbol-provisional.svg",
+                                                 "docs/branding/assets/nexaris-lockup-horizontal-provisional.svg",
+                                                 "docs/branding/assets/nexaris-lockup-stacked-provisional.svg"
+                                             ]
               },
     "company":  {
                     "type":  "independent technology and digital-solutions company",
@@ -43,13 +48,15 @@
                        "default_branch":  "main",
                        "local_path":  "C:\\Users\\mjack\\Documents\\nexaris",
                        "clone_verified":  true,
-                       "branch":  "main",
+                       "branch":  "docs/project-foundation",
                        "initial_working_tree":  "clean",
                        "initial_files":  [
                                              "README.md"
                                          ],
                        "github_api_write":  "blocked by integration (403 Resource not accessible); local git push must be tested",
-                       "write_auth":  "GitHub contents API write was denied by connector; local authenticated git push to be tested"
+                       "foundation_commit":  "d7941e55d47015a6378985fd7a425a8d4e9b805d",
+                       "branch_pushed_and_verified":  true,
+                       "write_auth":  "Authenticated local Git push succeeded; remote branch head verified with ls-remote"
                    },
     "environment":  {
                         "os_family":  "Windows",
@@ -95,13 +102,19 @@
                             "Created persistent project-memory/PROJECT_STATE.json and verified JSON parsing",
                             "Created single-step Codex handoff in CODEX_START.md",
                             "Created design-system and asset-register documentation",
-                            "Created .gitignore and GitHub issue/pull-request templates"
+                            "Created .gitignore and GitHub issue/pull-request templates",
+                            "Published foundation commit d7941e55d47015a6378985fd7a425a8d4e9b805d to origin/docs/project-foundation",
+                            "Verified branch head on remote with git ls-remote",
+                            "Verified MASTER_PROMPT.md, AGENTS.md and valid JSON memory through GitHub file fetch",
+                            "Created provisional editable monochrome SVG logo symbol and lockups",
+                            "Published foundation commit d7941e55d47015a6378985fd7a425a8d4e9b805d to origin/docs/project-foundation",
+                            "Verified branch head on remote with git ls-remote",
+                            "Verified MASTER_PROMPT.md, AGENTS.md and valid JSON memory through GitHub file fetch",
+                            "Created provisional editable monochrome SVG logo symbol and lockups"
                         ],
     "active_tasks":  [
-                         "Review local diff and document inventory",
-                         "Commit foundation docs on a feature branch",
-                         "Push branch to GitHub if existing Git authentication allows",
-                         "Identify or open repository in the current Codex session"
+                         "Commit and push provisional SVG assets and final project-memory updates",
+                         "Identify the active Codex workspace and provide the single start instruction"
                      ],
     "pending_tasks":  [
                           "Complete local runtime and Docker discovery in Codex",
@@ -111,7 +124,9 @@
                           "Implement responsive frontend pages",
                           "Implement API and PostgreSQL contact persistence",
                           "Add tests, CI, security, SEO, accessibility and performance checks",
-                          "Run full local application and record results"
+                          "Run full local application and record results",
+                          "Founders should compare provisional SVG logo reconstruction against approved visual reference before final production",
+                          "Founders should compare provisional SVG logo reconstruction against approved visual reference before final production"
                       ],
     "blocked_tasks":  [
 
@@ -169,21 +184,23 @@
                                      },
                    "security_audit":  {
                                           "status":  "not_run"
-                                      }
+                                      },
+                   "project_state_json":  "passed: ConvertFrom-Json",
+                   "git_diff_check":  "passed: git diff --check on foundation files",
+                   "git_push":  "passed: branch docs/project-foundation published and remote head verified"
                },
     "known_issues":  [
-                         "Repository currently has documentation/foundation files only; website application has not been implemented.",
-                         "GitHub contents API write returned 403 from the available integration; local git push authentication must be tested.",
-                         "The active Codex GUI session was detected, but its exact workspace path is not yet identified.",
-                         "Docker, Git version, package manager, Windows build, browser automation and port availability remain unverified.",
-                         "Original editable logo file is absent from the initial repository listing; local supplied assets must be checked.",
+                         "Website application has not yet been implemented.",
+                         "The exact Codex desktop workspace/session path is not yet identified; Codex app processes are running.",
+                         "Docker Desktop/CLI, Git version, package manager, Windows build, browser automation and port availability remain unverified.",
+                         "SVG logo assets are provisional editable reconstructions, not the original master artwork; founder visual sign-off on exact geometry remains advisable.",
                          "Founder names, bios, legal company details, contact channels, domain, social URLs and real portfolio items have not been provided."
                      ],
     "next_actions":  [
-                         "Confirm local diff contains only intended project foundation files",
-                         "Create docs/project-foundation branch and commit",
-                         "Push feature branch to origin; do not force push or deploy",
-                         "Open repository in Codex and use the instruction in CODEX_START.md"
+                         "Review provisional SVG assets against the approved logo concept",
+                         "Open C:\\Users\\mjack\\Documents\\nexaris in the authorized Codex session",
+                         "Run the single instruction from CODEX_START.md",
+                         "Proceed with discovery, architecture and implementation phases; update memory each phase"
                      ],
     "security":  {
                      "secrets_committed":  false,

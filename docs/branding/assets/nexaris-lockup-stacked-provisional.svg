@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-labelledby="title desc">
+  <title id="title">NEXARIS stacked logo — WE ARE NEXT.</title>
+  <desc id="desc">Provisional monochrome stacked lockup with the geometric N symbol above the NEXARIS wordmark and official slogan.</desc>
+  <g fill="none" stroke="#000000" stroke-width="28" stroke-linecap="butt" stroke-linejoin="round">
+    <path d="M 265 220 V 76 Q 265 51 289 70 L 431 193 Q 458 218 458 184 V 52"/>
+  </g>
+  <text x="360" y="340" text-anchor="middle" fill="#000000" font-family="Sora, Inter, Arial, sans-serif" font-size="86" font-weight="400" letter-spacing="13">NEXARIS</text>
+  <text x="360" y="405" text-anchor="middle" fill="#333333" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="500" letter-spacing="10">WE ARE NEXT.</text>
+</svg>
