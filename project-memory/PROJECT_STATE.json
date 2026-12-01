@@ -206,7 +206,7 @@
     "logo_asset_identity": "passed: docs and public WebP files have identical SHA-256 B43AD8BBB9128699939EB437B8A3C493D41E703D7C432A7779466A1B8F449B53",
     "production_logo_references": "passed: rg found no provisional SVG or Mark component references under apps/web",
     "logo_visual_review": "passed: desktop screenshot reviewed; hero image kept at native 420 px and rendered circular/grayscale",
-    "cloudflare_preview": "passed: Cloudflare Quick Tunnel active; external HTTP 200 for home, canonical logo and privacy routes",
+    "cloudflare_preview": "passed: updated Cloudflare Quick Tunnel to port 3000; external HTTP 200 for home, Nosotros, and Contacto; previous stale tunnel replaced",
     "brand_kit_v1": "blocked: requested directory not found; rg --files docs returned no manifest.json or NEXARIS_brand_assets_v1 files",
     "site_header_unicode": "passed: site-header.tsx U+FFFD count 0; accessible Spanish labels restored",
     "site_header_validation": "passed after header edit: npm run lint, npm run typecheck, npm run test:e2e (7 passed); desktop and 390x844 mobile screenshots reviewed. Production build not rerun to avoid competing with active Next servers.",
@@ -248,14 +248,14 @@
   "external_preview": {
     "provider": "Cloudflare Quick Tunnel",
     "status": "active",
-    "url": "https://under-observed-asthma-surveillance.trycloudflare.com",
-    "origin": "http://127.0.0.1:3001 (local Next.js production server)",
+    "url": "https://observation-affairs-turner-final.trycloudflare.com",
+    "origin": "http://127.0.0.1:3000 (local Next.js development server with current company-profile updates)",
     "scope": "web only; API and database are not exposed",
     "access": "public to anyone with the URL",
     "expires": "stops when local Wrangler/cloudflared tunnel process exits",
     "paid_resources": false,
     "cloudflared_version": "2026.11.2",
     "binary_sha256": "555b46c85582461d189cac30d14ad05480d612613801be9f110b8ce08c5b2113",
-    "build_note": "This preview still serves the prior production build; current brand integration is on the local dev server."
+    "build_note": "Updated 2026-12-01: temporary Cloudflare Quick Tunnel serves the current local development site on port 3000. Verified external HTTP 200 for home, Nosotros, and Contacto. Previous tunnel to the stale production build on port 3001 was stopped; local app servers remain active."
   }
 }
