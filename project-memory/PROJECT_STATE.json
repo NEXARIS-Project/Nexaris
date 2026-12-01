@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "status": "implementation_complete_local",
   "current_phase": "mobile_navigation_reliability_fix",
-  "last_updated": "2026-12-01T17:17:12.000Z",
+  "last_updated": "2026-12-01T17:28:40.000Z",
   "brand": {
     "approved": true,
     "name": "NEXARIS",
@@ -77,7 +77,10 @@
     "latest_logo_remote_verified": true,
     "latest_logo_update_pending_commit": false,
     "mobile_navigation_fix_branch": "fix/mobile-navigation-menu",
-    "mobile_navigation_fix_base": "origin/main bba8d8938f6fb0a04d038266902d39bab5736eaf"
+    "mobile_navigation_fix_base": "origin/main bba8d8938f6fb0a04d038266902d39bab5736eaf",
+    "mobile_navigation_fix_commit": "14a42b8fe45e478ee7c55820b3ec8c6e10bddc46",
+    "mobile_navigation_fix_published": true,
+    "mobile_navigation_pr_creation": "blocked: GitHub integration returned 403 Resource not accessible by integration; create manually via https://github.com/THEJOTA04/Nexaris/pull/new/fix/mobile-navigation-menu"
   },
   "environment": {
     "os_family": "Windows",
@@ -150,9 +153,7 @@
     "Found full-suite E2E test environment mismatch: API CORS allows the active port 3000 origin, not the isolated port 3100; 28/29 E2E tests passed on 3100, and the contact persistence test passed separately on port 3000.",
     "npm test did not execute assertions because Node.js failed in uv_os_get_passwd with ENOMEM; production build intentionally not run while shared Next.js servers were active."
   ],
-  "active_tasks": [
-    "Publish and open a reviewable pull request for fix/mobile-navigation-menu; do not merge or deploy"
-  ],
+  "active_tasks": [],
   "pending_tasks": [
     "Founders to provide approved names/bios, legal business details, contact channels, domain/social URLs and real portfolio work",
     "Legal review of privacy notice, data retention/deletion/access before public submissions",
@@ -234,7 +235,7 @@
     "visual_viewports": "passed: all six routes checked at 320x700, 360x800, 390x844, 430x932, 768x1024 and 1440x900; zero horizontal overflow; screenshots reviewed under ignored .data/release-*.png",
     "brand_preloader": "passed: first-visit intro uses official white lockup; 820ms timer, accessible skip button, sessionStorage once-per-session and reduced-motion bypass covered by E2E",
     "github_actions": "verified: GitHub Actions returned 0 runs and commit status returned no checks for the release and handoff commits; workflow triggers only on pushes to main or pull requests targeting main, so this feature-branch push did not start CI; no PR opened",
-    "mobile_navigation_fix": "npm run format:check and npm run lint passed; npm run typecheck passed with synthetic local DATABASE_URL used only for Prisma Client generation. Focused menu E2E tests passed, covering click/touch open, modal, links, Escape, backdrop, focus trap/return, scroll restoration, ten cycles, desktop resize and responsive widths through 840/841px. Full E2E at port 3100: 28/29 passed; only contact form persistence failed due API CORS allow-origin mismatch (the DB-backed contact persistence E2E passed separately at allowed port 3000). npm test failed before assertions due Node.js uv_os_get_passwd ENOMEM. Build not run because active Next servers share apps/web/.next. Chromium screenshots reviewed under docs/reports/mobile-navigation-review/.",
+    "mobile_navigation_fix": "npm run format:check and npm run lint passed; npm run typecheck passed with synthetic local DATABASE_URL used only for Prisma Client generation. Focused menu E2E 11/11 passed, covering click/touch open, modal, links, Escape, backdrop, focus trap/return, scroll restoration, ten cycles, desktop resize and responsive widths through 840/841px. Full E2E at port 3100: 28/29 passed; only contact form persistence failed due API CORS allow-origin mismatch (the DB-backed contact persistence E2E passed separately at allowed port 3000). npm test failed before assertions due Node.js uv_os_get_passwd ENOMEM. Build not run because active Next servers share apps/web/.next. Chromium screenshots reviewed under docs/reports/mobile-navigation-review/. Commit 14a42b8fe45e478ee7c55820b3ec8c6e10bddc46 pushed to origin; PR creation via GitHub integration was denied with 403 Resource not accessible by integration.",
     "mobile_navigation_format": "passed: npm run format:check; project-memory/PROJECT_STATE.json valid JSON after repairing an existing literal \\n suffix",
     "mobile_navigation_visual_review": "passed: Chromium screenshots captured at 320x700, 390x844 and 768x1024 plus closed 390x844; page and console error arrays empty; checked .menu-button activates and native dialog becomes visible."
   },
@@ -247,6 +248,7 @@
     "The existing Cloudflare preview process was left running as requested; its local production build predates this brand-kit update. The local development site at port 3000 has the current integration."
   ],
   "next_actions": [
+    "Open the published feature branch as a PR to main using https://github.com/THEJOTA04/Nexaris/pull/new/fix/mobile-navigation-menu; GitHub integration returned 403 when the agent tried",
     "Review and merge the published feature branch through the repository's normal protected-branch process when ready",
     "Gather founder-approved legal inputs and complete privacy review before public production",
     "Choose production hosting, database, backups, TLS and operating procedures in a separately authorized phase"

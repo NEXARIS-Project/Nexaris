@@ -25,6 +25,8 @@ Las capturas se tomaron con Chromium sobre el servidor Next.js local en el puert
 - `npm run lint`: aprobado.
 - `npm run typecheck`: aprobado usando una `DATABASE_URL` local sintética solo para generar Prisma Client; no se abrió conexión de base de datos.
 - Suite Playwright completa: 28/29 en el puerto 3100. La única falla fue la persistencia del formulario porque el API ya activo permite `http://127.0.0.1:3000` y bloquea por CORS el origen aislado `http://127.0.0.1:3100`. La prueba de persistencia pasó al correr en el origen autorizado 3000.
-- Pruebas enfocadas del menú: apertura con clic y toque, modal nativo, fondo, Escape, cierre por enlace, foco, scroll, diez ciclos y responsive; aprobadas. Se comprobó de forma aislada el cambio de breakpoint en la aplicación del puerto 3100.
+- Pruebas enfocadas del menú: 11/11 aprobadas en Playwright, incluyendo apertura con clic y toque, modal nativo, fondo, Escape, cierre por enlace, foco, scroll, diez ciclos y responsive en los breakpoints 840/841 px. Servidor aislado del worktree en el puerto 3100.
 - `npm test`: no pudo cargar el runner por `uv_os_get_passwd returned ENOMEM` en Node.js; no hubo aserciones ejecutadas.
 - `npm run build`: no ejecutado para evitar sobrescribir `.next` mientras hay servidores Next.js activos.
+- Commit publicado: `14a42b8fe45e478ee7c55820b3ec8c6e10bddc46` en `fix/mobile-navigation-menu`.
+- El conector GitHub devolvió `403 Resource not accessible by integration` al crear el PR. La rama está publicada y lista para abrir el PR desde [GitHub](https://github.com/THEJOTA04/Nexaris/pull/new/fix/mobile-navigation-menu); no se hizo merge ni deploy.
