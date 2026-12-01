@@ -3,74 +3,42 @@ import Image from "next/image";
 import { services, processSteps, projectConcepts } from "@nexaris/content";
 import { Arrow, ServiceIcons } from "@/components/icons";
 import { ProjectCta, SectionIntro } from "@/components/sections";
+import { CapabilitySystem } from "@/components/capability-system";
 
 export default function HomePage() {
   return (
     <>
-      <section className="hero">
+      <section className="hero hero-signature">
         <div className="container hero-inner">
           <div className="hero-copy">
             <div className="hero-kicker">
-              <span className="pulse-dot" />
-              ESTUDIO DIGITAL INDEPENDIENTE
-              <span className="kicker-rule" />
+              <span className="hero-kicker-index">N / 01</span>
+              ESTRATEGIA / DISEÑO / TECNOLOGÍA
             </div>
             <h1>
-              Transformamos
+              El futuro
               <br />
-              ideas en <span className="italic">soluciones</span>
+              no se improvisa.
               <br />
-              <span className="outline-word">digitales.</span>
+              <em>Se construye.</em>
             </h1>
             <p className="hero-description">
-              Diseñamos y desarrollamos experiencias digitales, software y
-              tecnología para impulsar empresas y proyectos.
+              Conectamos estrategia, diseño y tecnología para crear
+              experiencias, software y procesos digitales útiles.
             </p>
             <div className="hero-actions">
               <Link href="/contacto" className="button button-dark">
                 Iniciar un proyecto <Arrow />
               </Link>
               <Link href="#servicios" className="text-link">
-                Explorar servicios <span aria-hidden="true">↓</span>
+                Explorar capacidades <span aria-hidden="true">↓</span>
               </Link>
             </div>
+            <p className="hero-signature-note">
+              Una compañía independiente de soluciones digitales.
+            </p>
           </div>
-          <div
-            className="hero-art"
-            aria-label="Motivo geométrico abstracto NEXARIS"
-          >
-            <div className="art-grid" />
-            <div className="art-circle art-circle-one" />
-            <div className="art-circle art-circle-two" />
-            <div className="art-axis" />
-            <Image
-              className="hero-logo"
-              src="/brand/marks/nexaris-symbol-only-black-transparent.png"
-              alt="Símbolo N de NEXARIS"
-              width={473}
-              height={412}
-              priority
-              sizes="(max-width: 680px) 90vw, 48vw"
-            />
-            <span className="art-label art-label-top">
-              N—01
-              <br />
-              SISTEMA EN MOVIMIENTO
-            </span>
-            <span className="art-label art-label-bottom">
-              IDEAS
-              <br />
-              ADELANTE <Arrow />
-            </span>
-            <span className="art-coordinate">06 / 24</span>
-          </div>
-          <div className="hero-meta">
-            <span>
-              ESTRATEGIA &nbsp; / &nbsp; DISEÑO &nbsp; / &nbsp; TECNOLOGÍA
-            </span>
-            <span>EQUIPO FUNDADOR · 02 PERSONAS</span>
-            <span>01 — 06</span>
-          </div>
+          <CapabilitySystem />
         </div>
       </section>
       <section className="manifesto section-pad">

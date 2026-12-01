@@ -2,8 +2,8 @@
   "project": "NEXARIS",
   "version": "1.0.0",
   "status": "implementation_complete_local",
-  "current_phase": "company_profile_content_phase_complete",
-  "last_updated": "2026-11-30T23:35:47.1439650-05:00",
+  "current_phase": "official_v1_release_candidate_verified_local_pending_github_push",
+  "last_updated": "2026-12-01T07:37:36.964Z",
   "brand": {
     "approved": true,
     "name": "NEXARIS",
@@ -138,7 +138,9 @@
     "Integrated the canonical recovered WebP byte-for-byte into the site header, hero, about section, footer, 404 page, app icon and social metadata",
     "Removed duplicate provisional SVGs from public production asset locations while retaining archived drafts in docs/branding/assets",
     "Ran browser visual review and confirmed no production references to provisional SVG/logo components",
-    "Completed NEXARIS company profile phase: refined homepage claims, clarified local-only contact behavior, validated contact link inputs, and added responsive/accessibility E2E coverage"
+    "Completed NEXARIS company profile phase: refined homepage claims, clarified local-only contact behavior, validated contact link inputs, and added responsive/accessibility E2E coverage",
+    "Implemented the full-screen mobile navigation, first-session NEXARIS brand intro, and responsive capability-system homepage hero; verified keyboard, reduced-motion, six viewport sizes, and 24 E2E tests",
+    "Completed the official v1 local release audit across all six routes, verified API/Swagger/database persistence, fixed the 320px Contacto heading overflow, refreshed release documentation, and ran the final quality suites"
   ],
   "active_tasks": [],
   "pending_tasks": [
@@ -190,23 +192,23 @@
   "checks": {
     "lint": "passed: npm run lint",
     "typecheck": "passed: npm run typecheck (API, web and content workspaces)",
-    "unit_tests": "passed: npm test (5 API unit tests)",
-    "integration_tests": "passed: local PostgreSQL-wire PGlite migration, health, synthetic enquiry persistence, invalid request; persistence verified without logging personal fields",
-    "e2e_tests": "passed: npm run test:e2e (14 Playwright tests; official brand, enquiry, About content, safe contact links, mobile navigation, mobile overflow on home/About/contact, and Axe checks)",
-    "build": "not rerun: active Next.js development server on port 3000 and production server on 3001 share build output; previous build predates this phase; left both processes running",
-    "accessibility": "passed: automated axe-core WCAG A/AA scans on homepage, Nosotros and Contacto; no violations",
+    "unit_tests": "passed: npm test (5 API tests)",
+    "integration_tests": "passed: PGlite migration up to date; API health reports connected; Swagger HTTP 200; synthetic enquiry receipt verified in DB without printing personal fields",
+    "e2e_tests": "passed: npm run test:e2e (25 Playwright tests; six routes at six viewport sizes; overflow checks; Axe scans)",
+    "build": "passed: npm run build (API and Next.js production builds). Shared apps/web/.next was overwritten while existing Next processes were active; all six routes on ports 3000 and 3001 then returned HTTP 200. Next regenerated next-env.d.ts; exact pre-existing file was restored and SHA-256 baseline 0F70629890B72A0A82E91972CC032C04B658B26C265373CB711CF576BFBF8FCC verified.",
+    "accessibility": "passed: Axe WCAG A/AA scans on all six routes at 390px and 1440px, plus mobile menu",
     "security_audit": "passed: npm audit --audit-level=moderate (0 vulnerabilities)",
     "project_state_json": "passed: ConvertFrom-Json",
-    "git_diff_check": "passed: git diff --check (existing .gitignore line-ending warning only)",
-    "git_push": "passed: branch docs/project-foundation published and remote head verified",
+    "git_diff_check": "passed: git diff --cached --check; explicit staged file list reviewed; secret marker scan found no private keys, GitHub tokens, or AWS access keys",
+    "git_push": "pending: feature branch commit and push",
     "logo_asset": "passed: WebP RIFF/WEBP header verified on local Windows device; size 8884 bytes",
     "logo_remote_fetch": "passed: GitHub fetch_file returned docs/branding/assets/nexaris-logo-avatar.webp from docs/project-foundation (base64)",
     "format": "passed: npm run format:check",
-    "local_http": "passed after profile changes: home, Nosotros, Contacto, web manifest, API health and API docs returned HTTP 200",
+    "local_http": "passed after implementation: home, Nosotros and Contacto returned HTTP 200 on localhost:3000",
     "logo_asset_identity": "passed: docs and public WebP files have identical SHA-256 B43AD8BBB9128699939EB437B8A3C493D41E703D7C432A7779466A1B8F449B53",
     "production_logo_references": "passed: rg found no provisional SVG or Mark component references under apps/web",
     "logo_visual_review": "passed: desktop screenshot reviewed; hero image kept at native 420 px and rendered circular/grayscale",
-    "cloudflare_preview": "passed: updated Cloudflare Quick Tunnel to port 3000; external HTTP 200 for home, Nosotros, and Contacto; previous stale tunnel replaced",
+    "cloudflare_preview": "passed 2026-12-01: replaced non-resolving Quick Tunnel hostname; external HTTP 200 for home, Nosotros, and Contacto",
     "brand_kit_v1": "blocked: requested directory not found; rg --files docs returned no manifest.json or NEXARIS_brand_assets_v1 files",
     "site_header_unicode": "passed: site-header.tsx U+FFFD count 0; accessible Spanish labels restored",
     "site_header_validation": "passed after header edit: npm run lint, npm run typecheck, npm run test:e2e (7 passed); desktop and 390x844 mobile screenshots reviewed. Production build not rerun to avoid competing with active Next servers.",
@@ -215,7 +217,12 @@
     "visual_desktop_mobile": "passed: desktop 1440px and mobile 390px screenshots reviewed, including scrolled about and footer lockups",
     "company_profile": "passed: Nosotros includes six services, four audiences, mission/vision proposals, four principles, six process stages, and collective two-person founding team; unverified location claim removed from Inicio",
     "contact_form_truth": "passed: local enquiry persisted; success and page copy state that this environment stores requests and sends no email/automatic notification",
-    "contact_channels": "passed: direct channels hidden with blank configuration; test values produce validated mailto, tel, and wa.me values; unsafe values rejected"
+    "contact_channels": "passed: direct channels hidden with blank configuration; test values produce validated mailto, tel, and wa.me values; unsafe values rejected",
+    "mobile_menu": "passed: native modal dialog, 100dvh panel, backdrop button, Escape, route selection, explicit Tab focus trap, background inertness, focus return and body scroll restoration covered by E2E",
+    "next_env_preservation": "passed: pre-existing apps/web/next-env.d.ts diff preserved exactly (references remain .next/dev/types/routes.d.ts and root-params.d.ts)",
+    "signature_hero": "passed: custom monochrome capability map renders service data directly from packages/content; six areas verified in E2E",
+    "visual_viewports": "passed: all six routes checked at 320x700, 360x800, 390x844, 430x932, 768x1024 and 1440x900; zero horizontal overflow; screenshots reviewed under ignored .data/release-*.png",
+    "brand_preloader": "passed: first-visit intro uses official white lockup; 820ms timer, accessible skip button, sessionStorage once-per-session and reduced-motion bypass covered by E2E"
   },
   "known_issues": [
     "Docker/PostgreSQL are unavailable on the inspected host; use embedded PGlite for local development. Compose configuration is documented but not executed here.",
@@ -223,7 +230,6 @@
     "Privacy notice is a draft requiring jurisdiction-specific legal review and approved retention/deletion/access policy before accepting public submissions.",
     "No email delivery, admin dashboard, auth, backups or production deployment is included.",
     "Cloudflare preview exposes only the website; API/database stay private. Contact form can be viewed on mobile, but submissions from the public preview cannot reach localhost API.",
-    "Production build was not rerun for this UI-only brand integration because active Next.js development and production servers share build output; no process was stopped. Run the normal build when those servers are naturally stopped or an isolated build directory is configured.",
     "The existing Cloudflare preview process was left running as requested; its local production build predates this brand-kit update. The local development site at port 3000 has the current integration."
   ],
   "next_actions": [
@@ -240,22 +246,22 @@
     "paid_resources_authorized": false
   },
   "observed_ports": {
-    "3000": "listening: Next.js development web, HTTP 200",
-    "5432": "listening: PGlite PostgreSQL-wire database",
-    "4000": "listening: NestJS development API, database connected, HTTP 200",
-    "3001": "listening: local production build origin for temporary Cloudflare preview"
+    "3000": "Next.js development web; all six routes HTTP 200 after production build",
+    "3001": "Next.js start server; all six routes HTTP 200 after production build",
+    "4000": "NestJS API; health connected to database after E2E restart",
+    "5432": "PGlite PostgreSQL-wire database; migration up to date"
   },
   "external_preview": {
     "provider": "Cloudflare Quick Tunnel",
     "status": "active",
-    "url": "https://observation-affairs-turner-final.trycloudflare.com",
-    "origin": "http://127.0.0.1:3000 (local Next.js development server with current company-profile updates)",
+    "url": "https://instruction-studying-pix-comedy.trycloudflare.com",
+    "origin": "http://127.0.0.1:3000 (local Next.js development server)",
     "scope": "web only; API and database are not exposed",
     "access": "public to anyone with the URL",
     "expires": "stops when local Wrangler/cloudflared tunnel process exits",
     "paid_resources": false,
     "cloudflared_version": "2026.11.2",
     "binary_sha256": "555b46c85582461d189cac30d14ad05480d612613801be9f110b8ce08c5b2113",
-    "build_note": "Updated 2026-12-01: temporary Cloudflare Quick Tunnel serves the current local development site on port 3000. Verified external HTTP 200 for home, Nosotros, and Contacto. Previous tunnel to the stale production build on port 3001 was stopped; local app servers remain active."
+    "build_note": "Updated 2026-12-01 after prior temporary hostname stopped resolving in DNS. Recreated tunnel to the local development server on port 3000 and verified external HTTP 200 for home, Nosotros, and Contacto. Previous stale tunnel was closed."
   }
 }
