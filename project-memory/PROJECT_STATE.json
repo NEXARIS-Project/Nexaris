@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "status": "implementation_complete_local",
   "current_phase": "official_v1_release_published_feature_branch",
-  "last_updated": "2026-12-01T07:42:51.958Z",
+  "last_updated": "2026-12-01T07:43:53.332Z",
   "brand": {
     "approved": true,
     "name": "NEXARIS",
@@ -201,7 +201,7 @@
     "security_audit": "passed: npm audit --audit-level=moderate (0 vulnerabilities)",
     "project_state_json": "passed: ConvertFrom-Json",
     "git_diff_check": "passed: git diff --cached --check; explicit staged file list reviewed; secret marker scan found no private keys, GitHub tokens, or AWS access keys",
-    "git_push": "passed: pushed feat/nexaris-v1-release; remote ref verified at code commit 509e1c0ab33a5a553c159ba5293c9da36c547512 (release-memory follow-up commit pending)",
+    "git_push": "passed: release code commit 509e1c0ab33a5a553c159ba5293c9da36c547512 and handoff documentation commit 0b4be849af2540dd061a70ab3d8c6010b96eb01c pushed to origin/feat/nexaris-v1-release; remote ref verified after handoff; no force push",
     "logo_asset": "passed: WebP RIFF/WEBP header verified on local Windows device; size 8884 bytes",
     "logo_remote_fetch": "passed: GitHub fetch_file returned docs/branding/assets/nexaris-logo-avatar.webp from docs/project-foundation (base64)",
     "format": "passed: npm run format:check",
@@ -224,7 +224,7 @@
     "signature_hero": "passed: custom monochrome capability map renders service data directly from packages/content; six areas verified in E2E",
     "visual_viewports": "passed: all six routes checked at 320x700, 360x800, 390x844, 430x932, 768x1024 and 1440x900; zero horizontal overflow; screenshots reviewed under ignored .data/release-*.png",
     "brand_preloader": "passed: first-visit intro uses official white lockup; 820ms timer, accessible skip button, sessionStorage once-per-session and reduced-motion bypass covered by E2E",
-    "github_actions": "verified: GitHub Actions API returned 0 runs and commit status returned no checks for the feature commit; existing workflow triggers only on pushes to main and pull requests targeting main; no PR opened"
+    "github_actions": "verified: GitHub Actions returned 0 runs and commit status returned no checks for the release and handoff commits; workflow triggers only on pushes to main or pull requests targeting main, so this feature-branch push did not start CI; no PR opened"
   },
   "known_issues": [
     "Docker/PostgreSQL are unavailable on the inspected host; use embedded PGlite for local development. Compose configuration is documented but not executed here.",
