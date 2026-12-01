@@ -1,0 +1,194 @@
+{
+    "project":  "NEXARIS",
+    "version":  "1.0.0",
+    "status":  "foundation_documents_created_locally_pending_commit_and_push",
+    "current_phase":  "phase_0_discovery",
+    "last_updated":  "2026-11-30T20:23:00-05:00",
+    "brand":  {
+                  "approved":  true,
+                  "name":  "NEXARIS",
+                  "slogan":  "WE ARE NEXT.",
+                  "visual_direction":  "premium minimalist technology",
+                  "color_mode":  "strictly neutral monochrome",
+                  "colors":  {
+                                 "black":  "#000000",
+                                 "white":  "#FFFFFF",
+                                 "charcoal":  "#333333",
+                                 "medium_gray":  "#777777",
+                                 "light_gray":  "#BBBBBB"
+                             },
+                  "logo_concept":  "geometric ribbon-like N symbol and NEXARIS wordmark",
+                  "original_vector_source":  "not found in initial repository listing; inspect any local founder-supplied files",
+                  "provisional_svg":  "not created yet"
+              },
+    "company":  {
+                    "type":  "independent technology and digital-solutions company",
+                    "founding_team_size":  2,
+                    "independent_from_other_projects":  true,
+                    "services":  [
+                                     "websites",
+                                     "landing pages",
+                                     "e-commerce",
+                                     "custom software",
+                                     "web applications",
+                                     "automation",
+                                     "AI integration",
+                                     "UI/UX",
+                                     "technical consulting",
+                                     "maintenance and support"
+                                 ]
+                },
+    "repository":  {
+                       "remote":  "https://github.com/THEJOTA04/Nexaris.git",
+                       "default_branch":  "main",
+                       "local_path":  "C:\\Users\\mjack\\Documents\\nexaris",
+                       "clone_verified":  true,
+                       "branch":  "main",
+                       "initial_working_tree":  "clean",
+                       "initial_files":  [
+                                             "README.md"
+                                         ],
+                       "github_api_write":  "blocked by integration (403 Resource not accessible); local git push must be tested",
+                       "write_auth":  "GitHub contents API write was denied by connector; local authenticated git push to be tested"
+                   },
+    "environment":  {
+                        "os_family":  "Windows",
+                        "architecture":  "x64",
+                        "os_version":  "not yet verified",
+                        "node_version":  "26.13.1",
+                        "python_version":  "3.13.17",
+                        "shell":  "PowerShell",
+                        "docker":  "not yet independently verified",
+                        "package_manager":  "not yet verified",
+                        "git_version":  "not yet verified",
+                        "browser_testing":  "not yet verified",
+                        "web_url":  "http://localhost:3000",
+                        "api_url":  "http://localhost:4000",
+                        "api_docs_url":  "http://localhost:4000/api/docs"
+                    },
+    "architecture":  {
+                         "status":  "preferred_stack_defined_not_implemented",
+                         "frontend":  "Next.js App Router, React, strict TypeScript",
+                         "backend":  "NestJS, TypeScript, REST, OpenAPI/Swagger",
+                         "database":  "PostgreSQL",
+                         "orm":  "Prisma",
+                         "local_services":  "Docker Compose if installed and compatible",
+                         "approach":  "modular monorepo, avoid premature microservices"
+                     },
+    "completed_tasks":  [
+                            "Confirmed NEXARIS identity direction with founders",
+                            "Confirmed exact official slogan WE ARE NEXT.",
+                            "Confirmed monochrome-only visual system",
+                            "Inspected GitHub repository and confirmed main branch and push permission metadata",
+                            "Cloned repository locally to C:\\Users\\mjack\\Documents\\nexaris",
+                            "Verified initial local branch main and clean working tree",
+                            "Created MASTER_PROMPT.md locally",
+                            "Created AGENTS.md locally",
+                            "Created README.md locally",
+                            "Created architecture, branding, decisions, and development documentation",
+                            "Created GitHub pull request and issue templates locally",
+                            "Inspected connected Windows environment: Node.js 26.13.1 and Python 3.13.17",
+                            "Created persistent project-memory/PROJECT_STATE.json and verified JSON parsing",
+                            "Created single-step Codex handoff in CODEX_START.md",
+                            "Created design-system and asset-register documentation",
+                            "Created .gitignore and GitHub issue/pull-request templates",
+                            "Created persistent project-memory/PROJECT_STATE.json and verified JSON parsing",
+                            "Created single-step Codex handoff in CODEX_START.md",
+                            "Created design-system and asset-register documentation",
+                            "Created .gitignore and GitHub issue/pull-request templates"
+                        ],
+    "active_tasks":  [
+                         "Review local diff and document inventory",
+                         "Commit foundation docs on a feature branch",
+                         "Push branch to GitHub if existing Git authentication allows",
+                         "Identify or open repository in the current Codex session"
+                     ],
+    "pending_tasks":  [
+                          "Complete local runtime and Docker discovery in Codex",
+                          "Inspect original logo files and generate provisional vector assets only if needed",
+                          "Choose compatible package manager and dependency versions",
+                          "Implement architecture and design system",
+                          "Implement responsive frontend pages",
+                          "Implement API and PostgreSQL contact persistence",
+                          "Add tests, CI, security, SEO, accessibility and performance checks",
+                          "Run full local application and record results"
+                      ],
+    "blocked_tasks":  [
+
+                      ],
+    "decisions":  [
+                      {
+                          "id":  "ADR-001",
+                          "title":  "Strict monochrome identity",
+                          "status":  "accepted",
+                          "decision":  "Black, white, and neutral grays only; no chromatic accents or colored gradients."
+                      },
+                      {
+                          "id":  "ADR-002",
+                          "title":  "Official slogan",
+                          "status":  "accepted",
+                          "decision":  "The exact official brand slogan is WE ARE NEXT."
+                      },
+                      {
+                          "id":  "ADR-003",
+                          "title":  "Local-first",
+                          "status":  "accepted",
+                          "decision":  "Develop and verify on localhost before production or paid infrastructure."
+                      },
+                      {
+                          "id":  "ADR-004",
+                          "title":  "Persistent agent memory",
+                          "status":  "accepted",
+                          "decision":  "Use AGENTS.md and project-memory/PROJECT_STATE.json; actual repository state wins."
+                      }
+                  ],
+    "verified_commands":  [
+
+                          ],
+    "checks":  {
+                   "lint":  {
+                                "status":  "not_run"
+                            },
+                   "typecheck":  {
+                                     "status":  "not_run"
+                                 },
+                   "unit_tests":  {
+                                      "status":  "not_run"
+                                  },
+                   "integration_tests":  {
+                                             "status":  "not_run"
+                                         },
+                   "e2e_tests":  {
+                                     "status":  "not_run"
+                                 },
+                   "build":  {
+                                 "status":  "not_run"
+                             },
+                   "accessibility":  {
+                                         "status":  "not_run"
+                                     },
+                   "security_audit":  {
+                                          "status":  "not_run"
+                                      }
+               },
+    "known_issues":  [
+                         "Repository currently has documentation/foundation files only; website application has not been implemented.",
+                         "GitHub contents API write returned 403 from the available integration; local git push authentication must be tested.",
+                         "The active Codex GUI session was detected, but its exact workspace path is not yet identified.",
+                         "Docker, Git version, package manager, Windows build, browser automation and port availability remain unverified.",
+                         "Original editable logo file is absent from the initial repository listing; local supplied assets must be checked.",
+                         "Founder names, bios, legal company details, contact channels, domain, social URLs and real portfolio items have not been provided."
+                     ],
+    "next_actions":  [
+                         "Confirm local diff contains only intended project foundation files",
+                         "Create docs/project-foundation branch and commit",
+                         "Push feature branch to origin; do not force push or deploy",
+                         "Open repository in Codex and use the instruction in CODEX_START.md"
+                     ],
+    "security":  {
+                     "secrets_committed":  false,
+                     "customer_data_in_memory":  false,
+                     "production_deployment_authorized":  false,
+                     "paid_resources_authorized":  false
+                 }
+}
