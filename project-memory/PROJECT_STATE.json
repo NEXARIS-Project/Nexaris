@@ -3,7 +3,7 @@
     "version":  "1.0.0",
     "status":  "implementation_in_progress",
     "current_phase":  "phase_1_architecture_and_foundation",
-    "last_updated":  "2026-11-30T21:26:22-05:00",
+    "last_updated":  "2026-11-30T21:27:01-05:00",
     "brand":  {
                   "approved":  true,
                   "name":  "NEXARIS",
@@ -63,7 +63,10 @@
                        "foundation_commit":  "d7941e55d47015a6378985fd7a425a8d4e9b805d",
                        "branch_pushed_and_verified":  true,
                        "write_auth":  "Authenticated local Git push succeeded; remote branch head verified with ls-remote",
-                       "latest_logo_update_pending_commit":  true
+                       "latest_logo_commit":  "4541c3b0a0bd4d5f80ce74c9328348d893aefa4e",
+                       "latest_logo_branch_published":  true,
+                       "latest_logo_remote_verified":  true,
+                       "latest_logo_update_pending_commit":  false
                    },
     "environment":  {
                         "os_family":  "Windows",
@@ -198,7 +201,8 @@
                    "project_state_json":  "passed: ConvertFrom-Json",
                    "git_diff_check":  "passed: git diff --check on foundation files",
                    "git_push":  "passed: branch docs/project-foundation published and remote head verified",
-                   "logo_asset":  "passed: WebP RIFF/WEBP header verified on local Windows device; size 8884 bytes"
+                   "logo_asset":  "passed: WebP RIFF/WEBP header verified on local Windows device; size 8884 bytes",
+                   "logo_remote_fetch":  "passed: GitHub fetch_file returned docs/branding/assets/nexaris-logo-avatar.webp from docs/project-foundation (base64)"
                },
     "known_issues":  [
                          "Docker and PostgreSQL are not installed/detected; standard Compose DB cannot yet be run on this host. An embedded PostgreSQL-wire local option is planned and must be validated with Prisma before the contact journey can be claimed complete.",
@@ -210,7 +214,8 @@
                          "Implement and migrate enquiry persistence; exercise locally without paid resources",
                          "Run lint, strict typechecks, unit/integration/E2E, build and security checks; update memory with exact outcomes",
                          "Document local setup, routes and content founders need to supply",
-                         "Use docs/branding/assets/nexaris-logo-avatar.webp for the site and social brand references"
+                         "Use docs/branding/assets/nexaris-logo-avatar.webp for the site and social brand references",
+                         "Use docs/branding/assets/nexaris-logo-avatar.webp in the website and avoid deprecated provisional SVGs"
                      ],
     "security":  {
                      "secrets_committed":  false,
