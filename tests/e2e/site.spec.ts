@@ -101,6 +101,7 @@ test("contact form validates fields and persists a valid enquiry", async ({
   await openSite(page, "/contacto");
   await page.locator("#name").fill("Local QA");
   await page.locator("#email").fill("local.qa@example.test");
+  await page.locator("#phone").fill("3001234567");
   await page.locator("#projectType").selectOption("WEBSITE");
   await page
     .locator("#description")
@@ -109,7 +110,7 @@ test("contact form validates fields and persists a valid enquiry", async ({
   await page.getByRole("button", { name: /Enviar solicitud/ }).click();
   await expect(page.locator(".form-status.success")).toBeVisible();
   await expect(page.locator(".form-status.success")).toContainText(
-    /No se envió ningún correo ni notificación automática/,
+    /Recibimos tu solicitud correctamente/,
   );
 });
 
