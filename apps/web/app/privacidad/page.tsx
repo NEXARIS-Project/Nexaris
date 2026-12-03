@@ -34,18 +34,21 @@ export default function PrivacyPage() {
           </div>
           <h2>Datos que puede recoger el formulario</h2>
           <p>
-            El formulario solicita nombre, correo electrónico, empresa opcional,
-            tipo de proyecto, rango presupuestario opcional y descripción.
-            También registra la fecha de creación, un estado interno de
-            seguimiento y la aceptación del aviso.
+            El formulario solicita nombre, correo electr&#243;nico,
+            tel&#233;fono o WhatsApp, empresa opcional, tipo de proyecto, rango
+            presupuestario opcional y descripci&#243;n. Tambi&#233;n registra la
+            fecha de creaci&#243;n, un estado interno de seguimiento y la
+            aceptaci&#243;n del aviso.
           </p>
           <h2>Finalidad y almacenamiento</h2>
           <p>
-            En esta versión local, los datos se guardan en la base de datos
-            local del proyecto para permitir revisar y responder solicitudes. No
-            se envían correos automáticos, no se comparten con terceros y no
-            existe todavía un proceso de retención configurado para un entorno
-            público.
+            En esta versi&#243;n local, los datos se guardan en la base de datos
+            del proyecto para revisar y responder solicitudes. Las
+            notificaciones de nuevos requerimientos se env&#237;an al grupo
+            privado de Telegram del equipo, por lo que la informaci&#243;n
+            tambi&#233;n se procesa mediante esa plataforma. No se env&#237;an
+            correos autom&#225;ticos y todav&#237;a no existe un proceso de
+            retenci&#243;n configurado para un entorno p&#250;blico.
           </p>
           <h2>Decisiones pendientes</h2>
           <p>
