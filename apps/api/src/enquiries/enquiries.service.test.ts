@@ -1,4 +1,4 @@
-﻿import assert from "node:assert/strict";
+import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import { BadRequestException } from "@nestjs/common";
 import { EnquiriesService } from "./enquiries.service.js";
@@ -7,6 +7,7 @@ import type { CreateEnquiryDto } from "./create-enquiry.dto.js";
 const valid: CreateEnquiryDto = {
   name: "Alex Rivera",
   email: "alex@example.test",
+  phone: "+57 300 123 4567",
   projectType: "WEBSITE",
   description: "Necesitamos una nueva experiencia digital para nuestro equipo.",
   privacyAccepted: true,
@@ -25,10 +26,17 @@ const database = {
     },
   },
 };
-const service = new EnquiriesService(database as never);
+let notificationCount: number;
+const telegram = {
+  sendNewEnquiry: async () => {
+    notificationCount++;
+  },
+};
+const service = new EnquiriesService(database as never, telegram as never);
 
 beforeEach(() => {
   callCount = 0;
+  notificationCount = 0;
   lastArguments = undefined;
   createImplementation = async () => ({
     id: "00000000-0000-4000-8000-000000000001",
@@ -44,11 +52,13 @@ test("EnquiriesService", async (t) => {
       receivedAt: "2026-11-30T12:00:00.000Z",
     });
     assert.equal(callCount, 1);
+    assert.equal(notificationCount, 1);
     assert.deepEqual(
       (lastArguments as { data: Record<string, unknown> }).data,
       {
         name: "Alex Rivera",
         email: "alex@example.test",
+        phone: "+57 300 123 4567",
         company: undefined,
         projectType: "WEBSITE",
         budget: undefined,
@@ -77,6 +87,7 @@ test("EnquiriesService", async (t) => {
         BadRequestException,
       );
       assert.equal(callCount, 0);
+      assert.equal(notificationCount, 0);
     },
   );
 
