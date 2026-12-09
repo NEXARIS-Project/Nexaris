@@ -43,11 +43,11 @@ export default function PrivacyPage() {
           <h2>Finalidad y almacenamiento</h2>
           <p>
             En esta versi&#243;n local, los datos se guardan en la base de datos
-            del proyecto para revisar y responder solicitudes. Las
-            notificaciones de nuevos requerimientos se env&#237;an al grupo
-            privado de Telegram del equipo, por lo que la informaci&#243;n
-            tambi&#233;n se procesa mediante esa plataforma. No se env&#237;an
-            correos autom&#225;ticos y todav&#237;a no existe un proceso de
+            del proyecto para revisar y responder solicitudes. Si la
+            integraci&#243;n de Telegram est&#225; configurada, los datos de
+            contacto y proyecto se env&#237;an al grupo privado del equipo y se
+            procesan mediante esa plataforma. No se env&#237;an correos
+            autom&#225;ticos y todav&#237;a no existe un proceso de
             retenci&#243;n configurado para un entorno p&#250;blico.
           </p>
           <h2>Decisiones pendientes</h2>

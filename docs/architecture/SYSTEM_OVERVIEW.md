@@ -24,7 +24,7 @@ The API is authoritative for enquiry validation and persistence. Public content 
 | OpenAPI JSON | `/api/docs-json` on port 4000      | API contract                              |
 | PostgreSQL   | `127.0.0.1:5432`                   | PGlite local option or Compose PostgreSQL |
 
-Only the contact enquiry is currently a write endpoint. There is no public read API, admin endpoint, auth module, CMS, email integration, analytics, or external service.
+Only the contact enquiry is currently a write endpoint. There is no public read API, admin endpoint, auth module, CMS, email integration, or analytics. When Telegram credentials are configured, the API sends enquiry contact details and project context to the configured team chat after persistence; delivery is best-effort and failures do not change the successful database receipt. Treat the destination as an approved, access-controlled channel.
 
 ## Enquiry data
 

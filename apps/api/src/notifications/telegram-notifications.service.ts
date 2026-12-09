@@ -97,8 +97,8 @@ export class TelegramNotificationsService {
     }).format(enquiry.createdAt);
 
     return [
-      "🆕 <b>NUEVO REQUERIMIENTO — NEXARIS</b>",
-      "<i>Un nuevo cliente está esperando revisión del equipo.</i>",
+      "<b>NUEVA SOLICITUD DE PROYECTO - NEXARIS</b>",
+      "<i>El equipo puede revisar la necesidad y definir el siguiente paso.</i>",
       "",
       `<b>Cliente:</b> ${escape(enquiry.name)}`,
       `<b>Correo:</b> ${escape(enquiry.email)}`,

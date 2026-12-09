@@ -27,9 +27,11 @@ const database = {
   },
 };
 let notificationCount: number;
+let notificationImplementation: () => Promise<void>;
 const telegram = {
   sendNewEnquiry: async () => {
     notificationCount++;
+    await notificationImplementation();
   },
 };
 const service = new EnquiriesService(database as never, telegram as never);
@@ -37,6 +39,7 @@ const service = new EnquiriesService(database as never, telegram as never);
 beforeEach(() => {
   callCount = 0;
   notificationCount = 0;
+  notificationImplementation = async () => {};
   lastArguments = undefined;
   createImplementation = async () => ({
     id: "00000000-0000-4000-8000-000000000001",
@@ -99,6 +102,21 @@ test("EnquiriesService", async (t) => {
       };
       await assert.rejects(service.create(valid), /database unavailable/u);
       assert.equal(callCount, 1);
+    },
+  );
+
+  await t.test(
+    "returns the persisted receipt when Telegram delivery unexpectedly throws",
+    async () => {
+      notificationImplementation = async () => {
+        throw new Error("notification unavailable");
+      };
+
+      const result = await service.create(valid);
+
+      assert.equal(callCount, 1);
+      assert.equal(notificationCount, 1);
+      assert.equal(result.id, "00000000-0000-4000-8000-000000000001");
     },
   );
 });

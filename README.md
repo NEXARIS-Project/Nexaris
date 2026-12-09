@@ -73,7 +73,7 @@ Playwright starts the API and web dev servers when they are not already availabl
 ## Product and data boundaries
 
 - Contact enquiries are validated and normalized on the server, rate limited, screened by a honeypot, and stored in PostgreSQL before a success receipt is returned.
-- The form does not send email or external notifications. API logs do not include request bodies.
+- The API can optionally send new enquiry details to a configured Telegram group when both `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are set. This includes contact details and the project description, so configure only an access-controlled team group after reviewing the privacy notice. Telegram delivery is best-effort and does not change whether a database-persisted enquiry receives its success receipt. No email is sent. API logs do not include request bodies.
 - The privacy page is a template pending legal review; legal identity, jurisdiction, retention, and privacy contact are not yet supplied.
 - There is no admin interface, analytics, approved public contact address, or production deployment.
 - Robots are configured to disallow indexing unless a real production `NEXT_PUBLIC_SITE_URL` is explicitly configured. Set it to an approved domain before launch.

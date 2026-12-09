@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { Arrow } from "@/components/icons";
 
@@ -47,14 +47,17 @@ const budgets = [
 export function ContactForm() {
   const [state, setState] = useState<FormState>("idle");
   const [message, setMessage] = useState("");
+  const submissionInFlight = useRef(false);
   const [country, setCountry] = useState("CO");
   const selectedCountry =
     countries.find(([code]) => code === country) ?? countries[0];
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submissionInFlight.current) return;
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
+    submissionInFlight.current = true;
     const values = new FormData(form);
     setState("submitting");
     setMessage("");
@@ -90,7 +93,7 @@ export function ContactForm() {
       }
       setState("success");
       setMessage(
-        "¡Gracias! Recibimos tu solicitud correctamente. Nuestro equipo revisará los detalles y se pondrá en contacto contigo.",
+        "¡Gracias! Recibimos tu solicitud correctamente y quedó registrada.",
       );
       form.reset();
       void data;
@@ -99,6 +102,8 @@ export function ContactForm() {
       setMessage(
         "No pudimos conectar con el servicio. Tu solicitud no se guardó; inténtalo de nuevo en unos minutos.",
       );
+    } finally {
+      submissionInFlight.current = false;
     }
   }
 
@@ -168,7 +173,7 @@ export function ContactForm() {
             type="tel"
             autoComplete="tel-national"
             inputMode="numeric"
-            pattern="[0-9 ()-]{6,20}"
+            pattern="[0-9 \(\)\-]{6,20}"
             maxLength={20}
             placeholder="300 123 4567"
             aria-describedby="phone-hint"

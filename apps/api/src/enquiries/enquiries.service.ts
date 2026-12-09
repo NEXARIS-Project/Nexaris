@@ -1,10 +1,12 @@
-import { BadRequestException, Injectable } from "@nestjs/common";
+import { BadRequestException, Injectable, Logger } from "@nestjs/common";
 import { DatabaseService } from "../database/database.service.js";
 import { CreateEnquiryDto } from "./create-enquiry.dto.js";
 import { TelegramNotificationsService } from "../notifications/telegram-notifications.service.js";
 
 @Injectable()
 export class EnquiriesService {
+  private readonly logger = new Logger(EnquiriesService.name);
+
   constructor(
     private readonly database: DatabaseService,
     private readonly telegram: TelegramNotificationsService,
@@ -36,11 +38,17 @@ export class EnquiriesService {
       },
       select: { id: true, createdAt: true },
     });
-    await this.telegram.sendNewEnquiry({
-      id: saved.id,
-      ...input,
-      createdAt: saved.createdAt,
-    });
+    try {
+      await this.telegram.sendNewEnquiry({
+        id: saved.id,
+        ...input,
+        createdAt: saved.createdAt,
+      });
+    } catch {
+      this.logger.error(
+        "Enquiry was persisted, but its Telegram notification could not be delivered.",
+      );
+    }
     return { id: saved.id, receivedAt: saved.createdAt.toISOString() };
   }
 }
