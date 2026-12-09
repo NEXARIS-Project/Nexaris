@@ -1,9 +1,9 @@
 {
   "project": "NEXARIS",
   "version": "1.0.0",
-  "status": "implementation_complete_local",
-  "current_phase": "pr4_final_validation_and_github_ci_pending",
-  "last_updated": "2026-12-09T19:50:00.000Z",
+  "status": "pr4_validated_published_not_merged",
+  "current_phase": "pr4_source_commit_ci_passed",
+  "last_updated": "2026-12-09T20:05:00.000Z",
   "brand": {
     "approved": true,
     "name": "NEXARIS",
@@ -265,11 +265,13 @@
     "build_note": "Updated 2026-12-01 after prior temporary hostname stopped resolving in DNS. Recreated tunnel to the local development server on port 3000 and verified external HTTP 200 for home, Nosotros, and Contacto. Previous stale tunnel was closed."
   },
   "pr4_audit": {
-    "status": "locally_validated_waiting_for_github_actions",
+    "status": "local_and_github_checks_passed_on_source_commit",
     "repository": "NEXARIS-Project/Nexaris",
     "pull_request": 4,
     "target_branch": "feat/nexaris-v1-release",
     "head_branch": "fix/contact-form-country-selector",
+    "source_commit_sha": "25c81be2d5e85d04fa062b7d95db0feea16aa094",
+    "published": "fast-forward push e937135..25c81be; local branch worktree fast-forwarded and clean",
     "initial_head_sha": "e93713515e9ffb0fb17fa1ce4f4ae1185b9e33d9",
     "initial_base_sha": "18c6ec2",
     "initial_relation": "PR was 1 commit behind base and 2 commits ahead; merged base with no conflicts in isolated worktree",
@@ -295,14 +297,13 @@
       "git_diff_check": "passed"
     },
     "migration": "20261203010000_add_enquiry_phone adds nullable VARCHAR(30); existing rows preserved; tested only in isolated local PGlite",
-    "github_actions": "no run existed for the original PR commit; updated workflow should run after push; remote result pending",
+    "github_actions": "passed on source commit 25c81be2d5e85d04fa062b7d95db0feea16aa094: push run #9 (48391381901) and pull_request run #10 (48391393796), including E2E and npm audit",
     "external_integrations": "Telegram delivery unit tests use mocked fetch; live Telegram delivery not exercised and no real credentials accessed",
     "production": "no database, deployment, merge, or production credentials accessed",
     "next_actions": [
-      "Review final diff and commit changes on PR branch",
-      "Push branch fast-forward to origin/fix/contact-form-country-selector",
-      "Wait for GitHub Actions and repair any failures",
-      "Update project memory with final commit and remote CI result"
+      "Wait for GitHub Actions on the project-memory handoff commit",
+      "Keep PR #4 open; merge or deploy only after explicit authorization",
+      "Collect approved legal identity, privacy retention policy, and contact details before public launch"
     ]
   }
 }
