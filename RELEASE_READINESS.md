@@ -7,6 +7,27 @@ Alcance: preparación documental del PR #4 y planificación de lanzamiento. No s
 
 **PENDIENTE — no listo para autorizar el lanzamiento público.** El PR está validado en CI, pero el repositorio no contiene un despliegue de producción ni evidencia de dominio/TLS, PostgreSQL administrado, restauraciones de backup, monitorización, credenciales aprobadas o revisión legal. Este documento propone un procedimiento; no describe infraestructura ya instalada.
 
+## Staging local ejecutado
+
+El 2026-12-09 se montó una prueba local aislada en este equipo, sin Docker ni infraestructura externa:
+
+- PGlite escuchó en `127.0.0.1:5433`; API en `127.0.0.1:4000`; web en `127.0.0.1:3000`. Se usó una ruta de datos bajo `.data/staging/`, sin tocar `.data/postgres`.
+- Prisma generó el cliente y aplicó las dos migraciones a la base vacía de staging.
+- `GET /api/health` devolvió `status=ok`, `database=connected`; `/contacto` devolvió HTTP 200.
+- El envío de una solicitud sintética devolvió recibo; Prisma verificó una fila `NEW` con teléfono presente. No se incluyeron campos personales en la salida de verificación.
+- Un teléfono sintético inválido fue rechazado con HTTP 400.
+- `npm.cmd run test:e2e -- --workers=2`: 29/29 pasaron contra los servidores locales, incluidos formulario, errores, duplicados, viewports y Axe.
+- `npm.cmd test`: 12/12 pasaron al reintentarlo con permisos elevados. La invocación normal del sandbox falló antes de ejecutar las pruebas por `uv_os_get_passwd returned ENOMEM` de Node; `npm run db:verify` pasó al ejecutarse elevado.
+- `npm.cmd run lint`, `npm.cmd run format:check` y `tsc --noEmit` en API/web/content pasaron. No ejecuté build local mientras el servidor Next de staging está activo; el nuevo commit debe volver a pasar build y demás checks en CI.
+- La comprobación del log de API no encontró el nombre, correo, teléfono ni descripción sintéticos.
+- Se copió un snapshot de la base PGlite local (983 archivos, 40,205,219 bytes) sin escrituras concurrentes; la copia abrió en `127.0.0.1:5434`, Prisma encontró la fila/telefono, `db:migrate` reportó cero migraciones pendientes y una API en `127.0.0.1:4001` devolvió health conectado.
+- Se probó `PGLITE_DATA_DIR` con otra base nueva en `127.0.0.1:5435` y las dos migraciones aplicaron. El servidor temporal se detuvo; su directorio de datos de prueba se conserva bajo `.data/staging/`.
+- Telegram permaneció desactivado. No se usaron credenciales ni se envió mensaje real; CI contiene pruebas Telegram con `fetch` simulado.
+
+La copia/restauración anterior demuestra recuperación de una instancia local PGlite inactiva; no equivale a un backup PostgreSQL verificable, cifrado o con retención. Tampoco se probaron HTTPS, dominio, Nginx/systemd, restauración de PostgreSQL, rollback de artefactos ni entrega real de Telegram. El proceso local principal de staging queda disponible en `http://127.0.0.1:3000` mientras sus procesos sigan ejecutándose.
+
+El servidor PGlite permite ahora `PGLITE_DATA_DIR` para separar sus archivos de datos; el valor predeterminado existente `.data/postgres` no cambia. Consulta [docs/development/STAGING.md](docs/development/STAGING.md) para reproducir la instancia aislada.
+
 ## PR #4 y evidencias
 
 - URL: https://github.com/NEXARIS-Project/Nexaris/pull/4
@@ -15,6 +36,8 @@ Alcance: preparación documental del PR #4 y planificación de lanzamiento. No s
 - Diff observado: 23 archivos, 648 inserciones y 29 eliminaciones. Sin hilos de revisión ni revisiones registradas.
 - GitHub Actions #9–#14: completadas con `success`. #9/#10 verifican `25c81be2d5e85d04fa062b7d95db0feea16aa094`; #11/#12 verifican `e9f9543ab491b9eeec59cca19b92e5983570a08d`; #13/#14 verifican el head `f3b9412c2fa74674bd826edaf517409c4baf4f12`. En cada pareja, el primero es `push` y el segundo `pull_request`.
 - La conexión GitHub reportó `mergeable: true`; `gh` no está instalado en el entorno local, así que la consulta se hizo por el conector GitHub.
+- La descripción del PR conserva la plantilla original: la actualización del checklist por el conector recibió `403 Resource not accessible by integration`; el navegador conectado no estaba disponible. El checklist actualizado sí está aquí y en `docs/development/STAGING.md`.
+- Los flujos #17/#18 pasaron en `8db2821da9279d1c74cd733f3758947069766265`; las modificaciones de staging documentadas más abajo se publican en un commit posterior y deben validar su propio SHA con CI.
 - Verificación local observada: `git diff --check origin/feat/nexaris-v1-release...HEAD` pasó. Tests, build, typecheck, lint, formato, Prisma, Playwright y auditoría constan como aprobados en CI y en `project-memory/PROJECT_STATE.json` para los commits indicados.
 
 ### Checklist del PR
@@ -66,7 +89,7 @@ Valores y dominios de producción se suministran al sistema de despliegue de man
 | `NEXT_PUBLIC_CONTACT_PHONE`   | Web, opcional             | Teléfono público verificado.                                                                                   |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Web, opcional             | Número público verificado en formato admitido por la aplicación.                                               |
 
-`POSTGRES_PASSWORD` solo se necesita para el Compose local presente en el repo; no es el mecanismo recomendado para credenciales del PostgreSQL de producción. `PGLITE_PORT` es solo local. No exponer variables `NEXT_PUBLIC_*` con valores privados: Next las incorpora al bundle del navegador.
+`POSTGRES_PASSWORD` solo se necesita para el Compose local presente en el repo; no es el mecanismo recomendado para credenciales del PostgreSQL de producción. `PGLITE_PORT` y `PGLITE_DATA_DIR` son solo locales; el directorio PGlite predeterminado sigue siendo `.data/postgres`, y staging puede apuntarlo a una carpeta aislada. No expongas variables `NEXT_PUBLIC_*` con valores privados: Next las incorpora al bundle del navegador.
 
 ## Migraciones, copias y recuperación
 

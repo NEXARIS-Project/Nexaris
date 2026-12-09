@@ -78,4 +78,4 @@ Playwright starts the API and web dev servers when they are not already availabl
 - There is no admin interface, analytics, approved public contact address, or production deployment.
 - Robots are configured to disallow indexing unless a real production `NEXT_PUBLIC_SITE_URL` is explicitly configured. Set it to an approved domain before launch.
 
-See the [local development runbook](docs/development/LOCAL_DEVELOPMENT.md), [system overview](docs/architecture/SYSTEM_OVERVIEW.md), [implementation plan](docs/architecture/IMPLEMENTATION_PLAN.md), and [project memory](project-memory/PROJECT_STATE.json) for verified status and remaining inputs.
+See the [local development runbook](docs/development/LOCAL_DEVELOPMENT.md), [local staging runbook](docs/development/STAGING.md), [release readiness](RELEASE_READINESS.md), [system overview](docs/architecture/SYSTEM_OVERVIEW.md), [implementation plan](docs/architecture/IMPLEMENTATION_PLAN.md), and [project memory](project-memory/PROJECT_STATE.json) for verified status and remaining inputs.

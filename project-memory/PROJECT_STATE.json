@@ -1,9 +1,9 @@
 {
   "project": "NEXARIS",
   "version": "1.0.0",
-  "status": "pr4_validated_published_not_merged",
-  "current_phase": "pr4_source_commit_ci_passed",
-  "last_updated": "2026-12-09T21:00:00.000Z",
+  "status": "local_staging_running_production_blocked",
+  "current_phase": "isolated_staging_database_api_web_and_restore_verified",
+  "last_updated": "2026-12-09T21:01:18.000Z",
   "brand": {
     "approved": true,
     "name": "NEXARIS",
@@ -265,7 +265,7 @@
     "build_note": "Updated 2026-12-01 after prior temporary hostname stopped resolving in DNS. Recreated tunnel to the local development server on port 3000 and verified external HTTP 200 for home, Nosotros, and Contacto. Previous stale tunnel was closed."
   },
   "pr4_audit": {
-    "status": "ci_passed_release_readiness_pending_human_and_infrastructure_inputs",
+    "status": "local_staging_verified_production_blocked",
     "repository": "NEXARIS-Project/Nexaris",
     "pull_request": 4,
     "target_branch": "feat/nexaris-v1-release",
@@ -295,16 +295,27 @@
       "playwright": "passed: 29 tests with 2 workers; contact form success 201 and valid receipt, international phone payload, console/page/network clean for success case, error and network states, duplicate and invalid-input tests",
       "phone_persistence": "passed: latest synthetic PGlite record has a phone value in E.164 format; only boolean verification output was recorded",
       "audit": "passed: npm audit --audit-level=low; 0 vulnerabilities",
-      "git_diff_check": "passed"
+      "git_diff_check": "passed",
+      "local_staging_e2e": "passed: 29 Playwright tests against local isolated PGlite/API/web",
+      "local_staging_unit_tests": "passed: npm.cmd test, 12 tests on elevated retry; normal sandbox failed before tests due uv_os_get_passwd ENOMEM",
+      "local_staging_persistence": "passed: synthetic enquiry persisted with phone present; values not printed",
+      "local_staging_invalid_phone": "passed: API returned HTTP 400",
+      "local_staging_restore": "passed: idle PGlite data-directory copy restored on a separate port, migrations current, API health connected",
+      "pglite_data_dir": "passed: configured isolated directory and port 5435, both migrations applied",
+      "staging_typecheck": "passed: direct tsc --noEmit for API, web, and content",
+      "staging_lint": "passed: npm.cmd run lint",
+      "staging_format": "passed: npm.cmd run format:check"
     },
     "migration": "20261203010000_add_enquiry_phone adds nullable VARCHAR(30); existing rows preserved; tested only in isolated local PGlite",
-    "github_actions": "passed on source commit 25c81be2d5e85d04fa062b7d95db0feea16aa094: push run #9 (48391381901) and pull_request run #10 (48391393796); passed on e9f9543ab491b9eeec59cca19b92e5983570a08d: push run #11 (48395215751) and pull_request run #12 (48395228292); passed on current PR head f3b9412c2fa74674bd826edaf517409c4baf4f12: push run #13 (48396201865) and pull_request run #14 (48396216437). All included E2E and npm audit.",
+    "github_actions": "passed on source commit 25c81be2d5e85d04fa062b7d95db0feea16aa094: runs #9/#10; on e9f9543ab491b9eeec59cca19b92e5983570a08d: #11/#12; on f3b9412c2fa74674bd826edaf517409c4baf4f12: #13/#14; on documentation head 8db2821da9279d1c74cd733f3758947069766265: #17 push (48398433104) and #18 pull_request (48398452939). All listed runs passed; staging support changes after 8db require new CI.",
     "external_integrations": "Telegram delivery unit tests use mocked fetch; live Telegram delivery not exercised and no real credentials accessed",
     "production": "no database, deployment, merge, or production credentials accessed",
-    "release_readiness": "RELEASE_READINESS.md documents observed PR/CI evidence, proposed topology, environment variables, migration/deploy/rollback procedure, operational checks, and outstanding human/production blockers; no production host or Nginx/systemd config was present",
+    "release_readiness": "RELEASE_READINESS.md documents PR/CI evidence, proposed topology, environment variables, migration/deploy/rollback procedure, observed local staging checks, and outstanding production blockers; no production host or Nginx/systemd config was present",
+    "local_staging": "STAGING.md documents isolated setup. PGlite on 127.0.0.1:5433, API 4000, web 3000; two migrations applied; API health/database connected and contact page HTTP 200; synthetic persisted enquiry verified with phone present; invalid phone returned 400; Playwright 29/29 passed; idle PGlite file copy restored at 5434, no migrations pending, cloned API health passed on 4001. PGLITE_DATA_DIR test on 5435 applied both migrations. Telegram credentials empty; no actual Telegram traffic. Local main services remain running.",
     "next_actions": [
+      "Run CI after publishing PGLITE_DATA_DIR and local staging documentation changes; local production build not run while Next dev staging is active",
       "Keep PR #4 open; merge or deploy only after explicit authorization",
-      "Collect approved legal identity, privacy retention policy, and contact details before public launch"
+      "Collect approved legal identity, privacy retention policy, domain/HTTPS, PostgreSQL backup/restore and contact details before public launch"
     ]
   }
 }
