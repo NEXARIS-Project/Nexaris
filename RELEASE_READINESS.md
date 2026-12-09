@@ -18,7 +18,7 @@ El 2026-12-09 se montó una prueba local aislada en este equipo, sin Docker ni i
 - Un teléfono sintético inválido fue rechazado con HTTP 400.
 - `npm.cmd run test:e2e -- --workers=2`: 29/29 pasaron contra los servidores locales, incluidos formulario, errores, duplicados, viewports y Axe.
 - `npm.cmd test`: 12/12 pasaron al reintentarlo con permisos elevados. La invocación normal del sandbox falló antes de ejecutar las pruebas por `uv_os_get_passwd returned ENOMEM` de Node; `npm run db:verify` pasó al ejecutarse elevado.
-- `npm.cmd run lint`, `npm.cmd run format:check` y `tsc --noEmit` en API/web/content pasaron. No ejecuté build local mientras el servidor Next de staging está activo; el nuevo commit debe volver a pasar build y demás checks en CI.
+- `npm.cmd run lint`, `npm.cmd run format:check` y `tsc --noEmit` en API/web/content pasaron. No ejecuté build local mientras el servidor Next de staging está activo; los flujos CI #19/#20 sí completaron el build y el resto de checks en el SHA publicado `c4e258f810ae05e7c53a7e096726c296a13f6eac`.
 - La comprobación del log de API no encontró el nombre, correo, teléfono ni descripción sintéticos.
 - Se copió un snapshot de la base PGlite local (983 archivos, 40,205,219 bytes) sin escrituras concurrentes; la copia abrió en `127.0.0.1:5434`, Prisma encontró la fila/telefono, `db:migrate` reportó cero migraciones pendientes y una API en `127.0.0.1:4001` devolvió health conectado.
 - Se probó `PGLITE_DATA_DIR` con otra base nueva en `127.0.0.1:5435` y las dos migraciones aplicaron. El servidor temporal se detuvo; su directorio de datos de prueba se conserva bajo `.data/staging/`.
@@ -31,13 +31,14 @@ El servidor PGlite permite ahora `PGLITE_DATA_DIR` para separar sus archivos de 
 ## PR #4 y evidencias
 
 - URL: https://github.com/NEXARIS-Project/Nexaris/pull/4
-- Estado observado: abierto, Draft, mergeable; base `feat/nexaris-v1-release`, head `fix/contact-form-country-selector`.
-- SHA de head observado: `f3b9412c2fa74674bd826edaf517409c4baf4f12`.
-- Diff observado: 23 archivos, 648 inserciones y 29 eliminaciones. Sin hilos de revisión ni revisiones registradas.
+- Estado observado al preparar la fase: abierto, Draft, mergeable; base `feat/nexaris-v1-release`, head `fix/contact-form-country-selector`.
+- SHA de head verificado al cierre: `c4e258f810ae05e7c53a7e096726c296a13f6eac`.
+- El diff pasó de 23 archivos en la revisión previa a 26 archivos tras incluir staging/runbook/memoria. GitHub no reporta hilos ni revisiones registradas.
 - GitHub Actions #9–#14: completadas con `success`. #9/#10 verifican `25c81be2d5e85d04fa062b7d95db0feea16aa094`; #11/#12 verifican `e9f9543ab491b9eeec59cca19b92e5983570a08d`; #13/#14 verifican el head `f3b9412c2fa74674bd826edaf517409c4baf4f12`. En cada pareja, el primero es `push` y el segundo `pull_request`.
 - La conexión GitHub reportó `mergeable: true`; `gh` no está instalado en el entorno local, así que la consulta se hizo por el conector GitHub.
 - La descripción del PR conserva la plantilla original: la actualización del checklist por el conector recibió `403 Resource not accessible by integration`; el navegador conectado no estaba disponible. El checklist actualizado sí está aquí y en `docs/development/STAGING.md`.
-- Los flujos #17/#18 pasaron en `8db2821da9279d1c74cd733f3758947069766265`; las modificaciones de staging documentadas más abajo se publican en un commit posterior y deben validar su propio SHA con CI.
+- Los flujos #17/#18 pasaron en el SHA anterior `8db2821da9279d1c74cd733f3758947069766265`; los flujos #19/#20 confirmaron el commit de staging actual.
+- CI #19 (push, `48404561720`) y #20 (pull_request, `48404580652`) completaron con `success` en el SHA actual `c4e258f810ae05e7c53a7e096726c296a13f6eac`, incluyendo npm ci, Prisma, tests, typecheck, lint, build, Playwright y npm audit.
 - Verificación local observada: `git diff --check origin/feat/nexaris-v1-release...HEAD` pasó. Tests, build, typecheck, lint, formato, Prisma, Playwright y auditoría constan como aprobados en CI y en `project-memory/PROJECT_STATE.json` para los commits indicados.
 
 ### Checklist del PR
@@ -47,7 +48,7 @@ El servidor PGlite permite ahora `PGLITE_DATA_DIR` para separar sus archivos de 
 - [x] Base de datos: migración aditiva y generación Prisma aprobadas en CI; aplicación local en PGlite aislado.
 - [x] Integración: notificación Telegram opcional, errores best-effort y formato probados con `fetch` simulado.
 - [x] Documentación del cambio de Telegram/privacidad revisada.
-- [x] CI: flujos #9–#14 exitosos en los SHAs indicados arriba.
+- [x] CI: flujos #9–#14 y #17–#20 exitosos en los SHAs indicados arriba.
 - [x] Sin secretos de producción añadidos al diff; `.env.example` contiene solamente configuración local ilustrativa y campos Telegram vacíos.
 - [ ] Revisión humana del PR y de los cambios de privacidad.
 - [ ] Activar “Ready for review” y fusionar: requiere decisión del responsable; este documento no lo hace.

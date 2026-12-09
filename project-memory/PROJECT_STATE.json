@@ -1,9 +1,9 @@
 {
   "project": "NEXARIS",
   "version": "1.0.0",
-  "status": "local_staging_running_production_blocked",
-  "current_phase": "isolated_staging_database_api_web_and_restore_verified",
-  "last_updated": "2026-12-09T21:01:18.000Z",
+  "status": "local_staging_verified_pr_ci_passed_production_blocked",
+  "current_phase": "isolated_staging_and_remote_ci_verified",
+  "last_updated": "2026-12-09T21:06:02.000Z",
   "brand": {
     "approved": true,
     "name": "NEXARIS",
@@ -265,7 +265,7 @@
     "build_note": "Updated 2026-12-01 after prior temporary hostname stopped resolving in DNS. Recreated tunnel to the local development server on port 3000 and verified external HTTP 200 for home, Nosotros, and Contacto. Previous stale tunnel was closed."
   },
   "pr4_audit": {
-    "status": "local_staging_verified_production_blocked",
+    "status": "local_staging_and_current_pr_ci_verified_production_blocked",
     "repository": "NEXARIS-Project/Nexaris",
     "pull_request": 4,
     "target_branch": "feat/nexaris-v1-release",
@@ -304,16 +304,17 @@
       "pglite_data_dir": "passed: configured isolated directory and port 5435, both migrations applied",
       "staging_typecheck": "passed: direct tsc --noEmit for API, web, and content",
       "staging_lint": "passed: npm.cmd run lint",
-      "staging_format": "passed: npm.cmd run format:check"
+      "staging_format": "passed: npm.cmd run format:check",
+      "current_commit_ci": "passed: GitHub Actions push #19 (48404561720) and pull_request #20 (48404580652) on c4e258f810ae05e7c53a7e096726c296a13f6eac; install, Prisma, tests, typecheck, lint, build, Playwright and npm audit"
     },
     "migration": "20261203010000_add_enquiry_phone adds nullable VARCHAR(30); existing rows preserved; tested only in isolated local PGlite",
-    "github_actions": "passed on source commit 25c81be2d5e85d04fa062b7d95db0feea16aa094: runs #9/#10; on e9f9543ab491b9eeec59cca19b92e5983570a08d: #11/#12; on f3b9412c2fa74674bd826edaf517409c4baf4f12: #13/#14; on documentation head 8db2821da9279d1c74cd733f3758947069766265: #17 push (48398433104) and #18 pull_request (48398452939). All listed runs passed; staging support changes after 8db require new CI.",
+    "github_actions": "passed on source commit 25c81be2d5e85d04fa062b7d95db0feea16aa094: runs #9/#10; on e9f9543ab491b9eeec59cca19b92e5983570a08d: #11/#12; on f3b9412c2fa74674bd826edaf517409c4baf4f12: #13/#14; on 8db2821da9279d1c74cd733f3758947069766265: #17/#18; on current staging commit c4e258f810ae05e7c53a7e096726c296a13f6eac: push #19 (48404561720) and pull_request #20 (48404580652). All listed runs passed, including E2E and npm audit.",
     "external_integrations": "Telegram delivery unit tests use mocked fetch; live Telegram delivery not exercised and no real credentials accessed",
     "production": "no database, deployment, merge, or production credentials accessed",
     "release_readiness": "RELEASE_READINESS.md documents PR/CI evidence, proposed topology, environment variables, migration/deploy/rollback procedure, observed local staging checks, and outstanding production blockers; no production host or Nginx/systemd config was present",
+    "pr_body_checklist": "GitHub PR body could not be updated: connector returned 403 Resource not accessible by integration and browser host was unavailable; checklist is maintained in RELEASE_READINESS.md",
     "local_staging": "STAGING.md documents isolated setup. PGlite on 127.0.0.1:5433, API 4000, web 3000; two migrations applied; API health/database connected and contact page HTTP 200; synthetic persisted enquiry verified with phone present; invalid phone returned 400; Playwright 29/29 passed; idle PGlite file copy restored at 5434, no migrations pending, cloned API health passed on 4001. PGLITE_DATA_DIR test on 5435 applied both migrations. Telegram credentials empty; no actual Telegram traffic. Local main services remain running.",
     "next_actions": [
-      "Run CI after publishing PGLITE_DATA_DIR and local staging documentation changes; local production build not run while Next dev staging is active",
       "Keep PR #4 open; merge or deploy only after explicit authorization",
       "Collect approved legal identity, privacy retention policy, domain/HTTPS, PostgreSQL backup/restore and contact details before public launch"
     ]
