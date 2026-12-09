@@ -1,6 +1,6 @@
 # NEXARIS V1 — preparación de release
 
-Fecha de auditoría: 2026-12-09  
+Fecha de auditoría: 2026-12-09
 Alcance: preparación documental del PR #4 y planificación de lanzamiento. No se fusionó, desplegó, accedió a producción, envió tráfico de prueba a Telegram ni modificó DNS o bases reales.
 
 ## Decisión de readiness
