@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "status": "pr4_validated_published_not_merged",
   "current_phase": "pr4_source_commit_ci_passed",
-  "last_updated": "2026-12-09T20:07:00.000Z",
+  "last_updated": "2026-12-09T21:00:00.000Z",
   "brand": {
     "approved": true,
     "name": "NEXARIS",
@@ -265,7 +265,7 @@
     "build_note": "Updated 2026-12-01 after prior temporary hostname stopped resolving in DNS. Recreated tunnel to the local development server on port 3000 and verified external HTTP 200 for home, Nosotros, and Contacto. Previous stale tunnel was closed."
   },
   "pr4_audit": {
-    "status": "local_and_github_checks_passed_on_handoff_commit",
+    "status": "ci_passed_release_readiness_pending_human_and_infrastructure_inputs",
     "repository": "NEXARIS-Project/Nexaris",
     "pull_request": 4,
     "target_branch": "feat/nexaris-v1-release",
@@ -298,9 +298,10 @@
       "git_diff_check": "passed"
     },
     "migration": "20261203010000_add_enquiry_phone adds nullable VARCHAR(30); existing rows preserved; tested only in isolated local PGlite",
-    "github_actions": "passed on source commit 25c81be2d5e85d04fa062b7d95db0feea16aa094: push run #9 (48391381901) and pull_request run #10 (48391393796); passed again on handoff commit e9f9543ab491b9eeec59cca19b92e5983570a08d: push run #11 (48395215751) and pull_request run #12 (48395228292). All included E2E and npm audit.",
+    "github_actions": "passed on source commit 25c81be2d5e85d04fa062b7d95db0feea16aa094: push run #9 (48391381901) and pull_request run #10 (48391393796); passed on e9f9543ab491b9eeec59cca19b92e5983570a08d: push run #11 (48395215751) and pull_request run #12 (48395228292); passed on current PR head f3b9412c2fa74674bd826edaf517409c4baf4f12: push run #13 (48396201865) and pull_request run #14 (48396216437). All included E2E and npm audit.",
     "external_integrations": "Telegram delivery unit tests use mocked fetch; live Telegram delivery not exercised and no real credentials accessed",
     "production": "no database, deployment, merge, or production credentials accessed",
+    "release_readiness": "RELEASE_READINESS.md documents observed PR/CI evidence, proposed topology, environment variables, migration/deploy/rollback procedure, operational checks, and outstanding human/production blockers; no production host or Nginx/systemd config was present",
     "next_actions": [
       "Keep PR #4 open; merge or deploy only after explicit authorization",
       "Collect approved legal identity, privacy retention policy, and contact details before public launch"
