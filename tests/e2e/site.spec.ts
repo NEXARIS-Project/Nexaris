@@ -98,19 +98,169 @@ test("homepage uses the official brand kit and labels concept work honestly", as
 test("contact form validates fields and persists a valid enquiry", async ({
   page,
 }) => {
+  const browserErrors: string[] = [];
+  let submittedPayload: Record<string, unknown> | undefined;
+  page.on("pageerror", (error) => browserErrors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") browserErrors.push(message.text());
+  });
+  page.on("request", (request) => {
+    if (
+      request.url().endsWith("/api/enquiries") &&
+      request.method() === "POST"
+    ) {
+      submittedPayload = request.postDataJSON() as Record<string, unknown>;
+    }
+  });
+  page.on("requestfailed", (request) => {
+    if (request.url().endsWith("/api/enquiries")) {
+      browserErrors.push("The enquiry request failed at the network layer.");
+    }
+  });
   await openSite(page, "/contacto");
   await page.locator("#name").fill("Local QA");
   await page.locator("#email").fill("local.qa@example.test");
+  await page.locator("#country").selectOption("US");
+  await expect(page.locator(".phone-dial-code")).toHaveText("+1");
+  await page.locator("#phone").fill("415 555 0132");
   await page.locator("#projectType").selectOption("WEBSITE");
   await page
     .locator("#description")
     .fill("This local browser test checks the NEXARIS enquiry workflow.");
   await page.locator("input[name=privacyAccepted]").check();
+  const responsePromise = page.waitForResponse(
+    (response) =>
+      response.url().endsWith("/api/enquiries") &&
+      response.request().method() === "POST",
+  );
   await page.getByRole("button", { name: /Enviar solicitud/ }).click();
+  const response = await responsePromise;
+  expect(response.status()).toBe(201);
+  const receipt = (await response.json()) as {
+    id: string;
+    receivedAt: string;
+  };
+  expect(receipt.id).toMatch(/^[0-9a-f-]{36}$/iu);
+  expect(Number.isNaN(Date.parse(receipt.receivedAt))).toBe(false);
+  expect(submittedPayload?.phone).toBe("+14155550132");
   await expect(page.locator(".form-status.success")).toBeVisible();
   await expect(page.locator(".form-status.success")).toContainText(
-    /No se envió ningún correo ni notificación automática/,
+    /Recibimos tu solicitud correctamente/,
   );
+  expect(browserErrors).toEqual([]);
+});
+
+test("contact form prevents duplicate submissions while a request is in flight", async ({
+  page,
+}) => {
+  let requestCount = 0;
+  await page.route("**/api/enquiries", async (route) => {
+    requestCount++;
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    await route.fulfill({
+      status: 201,
+      contentType: "application/json",
+      body: JSON.stringify({
+        id: "00000000-0000-4000-8000-000000000001",
+        receivedAt: "2026-12-09T12:00:00.000Z",
+      }),
+    });
+  });
+  await openSite(page, "/contacto");
+  await page.locator("#name").fill("Local QA");
+  await page.locator("#email").fill("local.qa@example.test");
+  await page.locator("#phone").fill("3001234567");
+  await page.locator("#projectType").selectOption("WEBSITE");
+  await page
+    .locator("#description")
+    .fill("This test checks that duplicate enquiry requests are prevented.");
+  await page.locator("input[name=privacyAccepted]").check();
+  await page.locator("form.contact-form").evaluate((form) => {
+    const submit = () =>
+      form.dispatchEvent(
+        new Event("submit", { bubbles: true, cancelable: true }),
+      );
+    submit();
+    submit();
+  });
+
+  await expect(page.locator(".form-status.success")).toBeVisible();
+  expect(requestCount).toBe(1);
+});
+
+test("contact form blocks malformed phone numbers before sending", async ({
+  page,
+}) => {
+  let sent = false;
+  page.on("request", (request) => {
+    if (request.url().endsWith("/api/enquiries")) sent = true;
+  });
+  await openSite(page, "/contacto");
+  await page.locator("#name").fill("Local QA");
+  await page.locator("#email").fill("local.qa@example.test");
+  await page.locator("#phone").fill("abc-123");
+  await page.locator("#projectType").selectOption("WEBSITE");
+  await page
+    .locator("#description")
+    .fill("This test checks client-side phone number validation.");
+  await page.locator("input[name=privacyAccepted]").check();
+
+  await page.getByRole("button", { name: /Enviar solicitud/ }).click();
+  await expect(page.locator("#phone")).toHaveJSProperty(
+    "validity.valid",
+    false,
+  );
+  expect(sent).toBe(false);
+});
+
+test("contact form explains API errors and allows retry", async ({ page }) => {
+  await page.route("**/api/enquiries", (route) =>
+    route.fulfill({
+      status: 400,
+      contentType: "application/json",
+      body: JSON.stringify({ message: "Validation failed" }),
+    }),
+  );
+  await openSite(page, "/contacto");
+  await page.locator("#name").fill("Local QA");
+  await page.locator("#email").fill("local.qa@example.test");
+  await page.locator("#phone").fill("3001234567");
+  await page.locator("#projectType").selectOption("WEBSITE");
+  await page
+    .locator("#description")
+    .fill("This test checks a safe error message and retry state.");
+  await page.locator("input[name=privacyAccepted]").check();
+
+  await page.getByRole("button", { name: /Enviar solicitud/ }).click();
+  await expect(page.locator(".form-status.error")).toBeVisible();
+  await expect(page.locator(".form-status.error")).toContainText(
+    "No pudimos enviar tu solicitud.",
+  );
+  await expect(
+    page.getByRole("button", { name: /Enviar solicitud/ }),
+  ).toBeEnabled();
+});
+
+test("contact form explains network failures without claiming success", async ({
+  page,
+}) => {
+  await page.route("**/api/enquiries", (route) => route.abort());
+  await openSite(page, "/contacto");
+  await page.locator("#name").fill("Local QA");
+  await page.locator("#email").fill("local.qa@example.test");
+  await page.locator("#phone").fill("3001234567");
+  await page.locator("#projectType").selectOption("WEBSITE");
+  await page
+    .locator("#description")
+    .fill("This test checks network error handling in the enquiry form.");
+  await page.locator("input[name=privacyAccepted]").check();
+
+  await page.getByRole("button", { name: /Enviar solicitud/ }).click();
+  await expect(page.locator(".form-status.error")).toBeVisible();
+  await expect(page.locator(".form-status.error")).toContainText(
+    "Tu solicitud no se guardó",
+  );
+  await expect(page.locator(".form-status.success")).toHaveCount(0);
 });
 
 test("contact form prevents an empty submission", async ({ page }) => {

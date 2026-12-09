@@ -1,7 +1,7 @@
 ﻿name: CI
 on:
   push:
-    branches: [main, feat/nexaris-v1-release]
+    branches: [main, feat/nexaris-v1-release, fix/contact-form-country-selector]
   pull_request:
     branches: [main, feat/nexaris-v1-release]
 permissions:

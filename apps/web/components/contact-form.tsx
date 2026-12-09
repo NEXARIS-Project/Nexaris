@@ -1,10 +1,31 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { Arrow } from "@/components/icons";
 
 type FormState = "idle" | "submitting" | "success" | "error";
+
+const countries = [
+  ["CO", "Colombia", "+57"],
+  ["US", "Estados Unidos", "+1"],
+  ["CA", "Canadá", "+1"],
+  ["MX", "México", "+52"],
+  ["AR", "Argentina", "+54"],
+  ["BR", "Brasil", "+55"],
+  ["CL", "Chile", "+56"],
+  ["PE", "Perú", "+51"],
+  ["EC", "Ecuador", "+593"],
+  ["PA", "Panamá", "+507"],
+  ["CR", "Costa Rica", "+506"],
+  ["ES", "España", "+34"],
+  ["GB", "Reino Unido", "+44"],
+  ["DE", "Alemania", "+49"],
+  ["FR", "Francia", "+33"],
+  ["IT", "Italia", "+39"],
+  ["AU", "Australia", "+61"],
+  ["IN", "India", "+91"],
+] as const;
 const types = [
   ["WEBSITE", "Sitio web o landing page"],
   ["ECOMMERCE", "E-commerce o catálogo"],
@@ -26,17 +47,24 @@ const budgets = [
 export function ContactForm() {
   const [state, setState] = useState<FormState>("idle");
   const [message, setMessage] = useState("");
+  const submissionInFlight = useRef(false);
+  const [country, setCountry] = useState("CO");
+  const selectedCountry =
+    countries.find(([code]) => code === country) ?? countries[0];
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submissionInFlight.current) return;
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
+    submissionInFlight.current = true;
     const values = new FormData(form);
     setState("submitting");
     setMessage("");
     const payload = {
       name: String(values.get("name") ?? ""),
       email: String(values.get("email") ?? ""),
+      phone: `${selectedCountry[2]}${String(values.get("phone") ?? "").replace(/[^0-9]/gu, "")}`,
       company: String(values.get("company") ?? "") || undefined,
       projectType: String(values.get("projectType") ?? ""),
       budget: String(values.get("budget") ?? "") || undefined,
@@ -46,7 +74,7 @@ export function ContactForm() {
     };
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000"}/api/enquiries`,
+        `${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/enquiries`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -65,7 +93,7 @@ export function ContactForm() {
       }
       setState("success");
       setMessage(
-        "Tu solicitud quedó guardada en la base de datos conectada a este entorno. No se envió ningún correo ni notificación automática.",
+        "¡Gracias! Recibimos tu solicitud correctamente y quedó registrada.",
       );
       form.reset();
       void data;
@@ -74,6 +102,8 @@ export function ContactForm() {
       setMessage(
         "No pudimos conectar con el servicio. Tu solicitud no se guardó; inténtalo de nuevo en unos minutos.",
       );
+    } finally {
+      submissionInFlight.current = false;
     }
   }
 
@@ -107,6 +137,52 @@ export function ContactForm() {
           placeholder="nombre@empresa.com"
           required
         />
+      </div>
+      <div className="form-field">
+        <label htmlFor="country">
+          País <span aria-hidden="true">*</span>
+        </label>
+        <select
+          id="country"
+          name="country"
+          value={country}
+          onChange={(event) => setCountry(event.target.value)}
+          required
+        >
+          {countries.map(([code, label, dialCode]) => (
+            <option key={code} value={code}>
+              {label} ({dialCode})
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="form-field">
+        <label htmlFor="phone">
+          Tel&#233;fono o WhatsApp <span aria-hidden="true">*</span>
+        </label>
+        <div className="phone-input-group">
+          <span
+            className="phone-dial-code"
+            aria-label={`Indicativo ${selectedCountry[2]}`}
+          >
+            {selectedCountry[2]}
+          </span>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel-national"
+            inputMode="numeric"
+            pattern="[0-9 \(\)\-]{6,20}"
+            maxLength={20}
+            placeholder="300 123 4567"
+            aria-describedby="phone-hint"
+            required
+          />
+        </div>
+        <span className="field-hint" id="phone-hint">
+          Selecciona tu país; el indicativo se añadirá automáticamente.
+        </span>
       </div>
       <div className="form-field">
         <label htmlFor="company">

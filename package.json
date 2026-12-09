@@ -59,6 +59,9 @@
     "@parcel/watcher@2.6.0": true
   },
   "overrides": {
+    "@nestjs/cli": {
+      "minimatch": "11.0.10"
+    },
     "effect": "3.22.1"
   }
 }
