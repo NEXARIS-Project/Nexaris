@@ -1,4 +1,4 @@
-﻿import AxeBuilder from "@axe-core/playwright";
+import AxeBuilder from "@axe-core/playwright";
 import { test, expect, type Page } from "@playwright/test";
 import { normalizeContactChannels } from "../../apps/web/lib/contact-channels";
 
@@ -261,7 +261,7 @@ test("contact form explains network failures without claiming success", async ({
   await page.getByRole("button", { name: /Enviar solicitud/ }).click();
   await expect(page.locator(".form-status.error")).toBeVisible();
   await expect(page.locator(".form-status.error")).toContainText(
-    "Tu solicitud no se guardÃ³",
+    "Tu solicitud no se guardó",
   );
   await expect(page.locator(".form-status.success")).toHaveCount(0);
 });
@@ -388,9 +388,9 @@ test("about page presents the NEXARIS company profile and principles", async ({
   page,
 }) => {
   await openSite(page, "/nosotros");
-  await expect(page.locator("h1")).toContainText("TecnologÃ­a con");
-  await expect(page.getByText("NUESTRA MISIÃ“N")).toBeVisible();
-  await expect(page.getByText("NUESTRA VISIÃ“N")).toBeVisible();
+  await expect(page.locator("h1")).toContainText("Tecnología con");
+  await expect(page.getByText("NUESTRA MISIÓN")).toBeVisible();
+  await expect(page.getByText("NUESTRA VISIÓN")).toBeVisible();
   await expect(page.locator(".about-capability-card")).toHaveCount(6);
   await expect(page.locator(".about-audience-grid article")).toHaveCount(4);
   await expect(page.locator(".about-principles-grid article")).toHaveCount(4);
@@ -482,7 +482,7 @@ test("mobile navigation is a full-height dialog with touch-sized controls", asyn
   await page.setViewportSize({ width: 390, height: 844 });
   await openSite(page);
   const trigger = page.getByRole("button", {
-    name: "Abrir menÃº de navegaciÃ³n",
+    name: "Abrir menú de navegación",
   });
   await expect(trigger).toBeVisible();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -510,7 +510,7 @@ test("mobile navigation is a full-height dialog with touch-sized controls", asyn
     .toBe(844);
 
   const close = dialog.getByRole("button", {
-    name: "Cerrar menÃº de navegaciÃ³n",
+    name: "Cerrar menú de navegación",
   });
   await expect
     .poll(() =>
@@ -534,7 +534,7 @@ test("open mobile navigation has no automated WCAG A/AA violations", async ({
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openSite(page);
-  await page.getByRole("button", { name: "Abrir menÃº de navegaciÃ³n" }).click();
+  await page.getByRole("button", { name: "Abrir menú de navegación" }).click();
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();
@@ -553,12 +553,12 @@ test("mobile menu traps focus, closes with Escape and restores document scroll",
   await page.setViewportSize({ width: 360, height: 800 });
   await openSite(page);
   const trigger = page.getByRole("button", {
-    name: "Abrir menÃº de navegaciÃ³n",
+    name: "Abrir menú de navegación",
   });
   await trigger.click();
   const dialog = page.getByRole("dialog", { name: /ideas que avanzan/i });
   await expect(
-    dialog.getByRole("button", { name: "Cerrar menÃº de navegaciÃ³n" }),
+    dialog.getByRole("button", { name: "Cerrar menú de navegación" }),
   ).toBeFocused();
   await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
 
@@ -589,7 +589,7 @@ test("tapping the mobile menu backdrop closes it and returns focus", async ({
   await page.setViewportSize({ width: 430, height: 932 });
   await openSite(page);
   const trigger = page.getByRole("button", {
-    name: "Abrir menÃº de navegaciÃ³n",
+    name: "Abrir menú de navegación",
   });
   await trigger.click();
   const dialog = page.locator("#mobile-navigation");
@@ -604,7 +604,7 @@ test("choosing a mobile menu link navigates and closes the modal", async ({
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openSite(page);
-  await page.getByRole("button", { name: "Abrir menÃº de navegaciÃ³n" }).click();
+  await page.getByRole("button", { name: "Abrir menú de navegación" }).click();
   const dialog = page.locator("#mobile-navigation");
   await dialog.getByRole("link", { name: /nosotros/i }).click();
   await expect(page).toHaveURL(/\/nosotros$/);
@@ -702,7 +702,7 @@ test("the brand intro can be skipped with the keyboard", async ({ page }) => {
   await page.goto("/");
   const intro = page.getByTestId("brand-preloader");
   await expect(intro).toBeVisible({ timeout: 5000 });
-  const skip = page.getByRole("button", { name: /omitir presentaciÃ³n/i });
+  const skip = page.getByRole("button", { name: /omitir presentación/i });
   await expect(skip).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(intro).toHaveCount(0);
