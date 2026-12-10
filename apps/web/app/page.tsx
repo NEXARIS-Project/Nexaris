@@ -13,7 +13,7 @@ export default function HomePage() {
           <div className="hero-copy">
             <div className="hero-kicker">
               <span className="hero-kicker-index">N / 01</span>
-              ESTRATEGIA / DISEÑO / DESARROLLO
+              STRATEGY / DESIGN / DEVELOPMENT
             </div>
             <h1>
               Convertimos
