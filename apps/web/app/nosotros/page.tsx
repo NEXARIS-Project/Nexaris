@@ -5,54 +5,54 @@ import { Arrow, ServiceIcons } from "@/components/icons";
 import { ProjectCta } from "@/components/sections";
 
 export const metadata: Metadata = {
-  title: "Nosotros",
+  title: "About",
   description:
-    "Conoce NEXARIS: una compañía independiente de soluciones digitales que conecta estrategia, diseño y tecnología para convertir retos en soluciones útiles.",
+    "Meet NEXARIS, an independent digital solutions company bringing strategy, design, and technology together to turn challenges into useful solutions.",
 };
 
 const audiences = [
   {
     number: "01",
-    title: "Empresas en evolución",
-    text: "Organizaciones que necesitan fortalecer su presencia digital, mejorar sus herramientas o conectar mejor sus procesos.",
+    title: "Growing businesses",
+    text: "Organizations looking to strengthen their digital presence, improve their tools, or better connect their processes.",
   },
   {
     number: "02",
-    title: "Emprendimientos",
-    text: "Proyectos que buscan validar una idea, lanzar un servicio, construir un producto o abrir un nuevo canal digital.",
+    title: "Startups & ventures",
+    text: "Projects looking to validate an idea, launch a service, build a product, or open a new digital channel.",
   },
   {
     number: "03",
-    title: "Equipos de trabajo",
-    text: "Negocios que quieren reducir tareas repetitivas, organizar información e integrar las herramientas que ya utilizan.",
+    title: "Teams",
+    text: "Businesses that want to reduce repetitive tasks, organize information, and integrate the tools they already use.",
   },
   {
     number: "04",
-    title: "Productos en marcha",
-    text: "Iniciativas digitales que necesitan mejorar su experiencia, incorporar funcionalidades o preparar su siguiente etapa.",
+    title: "Established products",
+    text: "Digital initiatives that need to improve their experience, add features, or prepare for their next stage.",
   },
 ];
 
 const principles = [
   {
     number: "01",
-    title: "Claridad antes que complejidad",
-    text: "Entendemos el problema y definimos prioridades antes de proponer herramientas o funcionalidades.",
+    title: "Clarity over complexity",
+    text: "We understand the problem and define priorities before proposing tools or features.",
   },
   {
     number: "02",
-    title: "Tecnología con propósito",
-    text: "Elegimos soluciones por su utilidad, contexto y sostenibilidad, no por seguir una tendencia.",
+    title: "Purposeful technology",
+    text: "We choose solutions for their usefulness, context, and sustainability—not to follow a trend.",
   },
   {
     number: "03",
-    title: "Diseño centrado en las personas",
-    text: "Buscamos experiencias comprensibles, accesibles y coherentes para quienes usarán cada producto.",
+    title: "Human-centered design",
+    text: "We aim for clear, accessible, and consistent experiences for the people who use each product.",
   },
   {
     number: "04",
-    title: "Construcción colaborativa",
-    text: "Mantenemos conversaciones, revisiones y decisiones visibles durante el desarrollo.",
+    title: "Collaborative development",
+    text: "We keep conversations, reviews, and decisions transparent throughout development.",
   },
 ];
 
@@ -61,20 +61,19 @@ export default function AboutPage() {
     <>
       <section className="page-hero about-page-hero">
         <div className="container page-heading">
-          <span className="eyebrow">NEXARIS / QUIÉNES SOMOS</span>
+          <span className="eyebrow">NEXARIS / ABOUT US</span>
           <div>
             <h1>
-              Tecnología con
+              Technology with
               <br />
-              dirección.
+              direction.
               <br />
-              <em>Ideas que avanzan.</em>
+              <em>Ideas that move forward.</em>
             </h1>
             <p>
-              Somos una compañía independiente de soluciones digitales.
-              Conectamos estrategia, diseño y tecnología para ayudar a convertir
-              necesidades reales en experiencias, productos y procesos
-              digitales.
+              We are an independent digital solutions company.
+              We bring strategy, design, and technology together to turn
+              real needs into digital experiences, products, and processes.
             </p>
           </div>
         </div>
@@ -83,38 +82,38 @@ export default function AboutPage() {
       <section className="about-overview">
         <div className="container about-overview-grid">
           <div className="about-section-label">
-            <span className="eyebrow">01 / QUÉ ES NEXARIS</span>
+            <span className="eyebrow">01 / WHAT IS NEXARIS</span>
             <span className="about-label-note">WE ARE NEXT.</span>
           </div>
           <div className="about-overview-copy">
             <h2>
-              No se trata solo de crear tecnología. Se trata de hacer que algo{" "}
-              <em>funcione mejor.</em>
+              It's not just about creating technology. It's about making things
+              <em> work better.</em>
             </h2>
             <p>
-              En NEXARIS pensamos cada proyecto desde su contexto: qué necesita
-              resolver, a quién debe servir y qué cambio debería producir. A
-              partir de ahí unimos pensamiento estratégico, criterio visual y
-              desarrollo tecnológico para construir soluciones útiles.
+              At NEXARIS, we approach every project in context: what it needs
+              to solve, who it should serve, and what change it should create.
+              From there, we bring strategic thinking, visual judgment, and
+              technology together to build useful solutions.
             </p>
             <p>
-              Trabajamos desde la primera definición hasta la puesta en marcha y
-              la evolución de cada iniciativa. No partimos de paquetes rígidos:
-              el alcance, las herramientas y las prioridades se definen según el
-              reto.
+              We work from the initial definition through implementation and
+              the ongoing evolution of each initiative. We do not rely on rigid
+              packages: scope, tools, and priorities are shaped around the
+              challenge.
             </p>
             <div className="about-facts">
               <div className="about-fact">
                 <strong>06</strong>
-                <span>ÁREAS DE SERVICIO</span>
+                <span>SERVICE AREAS</span>
               </div>
               <div className="about-fact">
                 <strong>06</strong>
-                <span>ETAPAS DE TRABAJO</span>
+                <span>WORK STAGES</span>
               </div>
               <div className="about-fact">
                 <strong>02</strong>
-                <span>PERSONAS EN EL EQUIPO FUNDADOR</span>
+                <span>FOUNDING TEAM MEMBERS</span>
               </div>
             </div>
           </div>
@@ -123,28 +122,26 @@ export default function AboutPage() {
 
       <section className="about-purpose">
         <div className="container">
-          <span className="eyebrow">02 / PROPÓSITO Y DIRECCIÓN</span>
+          <span className="eyebrow">02 / PURPOSE & DIRECTION</span>
           <div className="about-purpose-grid">
             <article>
-              <span className="about-purpose-index">NUESTRA MISIÓN</span>
+              <span className="about-purpose-index">OUR MISSION</span>
               <h2>
-                Convertir retos en soluciones digitales que aporten valor.
+                Turn challenges into digital solutions that create value.
               </h2>
               <p>
-                Acompañar a empresas, emprendimientos y equipos a resolver
-                necesidades concretas mediante estrategia, diseño y tecnología
-                pensados para las personas y para los objetivos de cada
-                proyecto.
+                We help businesses, startups, and teams solve concrete needs
+                through strategy, design, and technology shaped around people
+                and each project's goals.
               </p>
             </article>
             <article>
-              <span className="about-purpose-index">NUESTRA VISIÓN</span>
-              <h2>Ser un aliado tecnológico para lo que viene.</h2>
+              <span className="about-purpose-index">OUR VISION</span>
+              <h2>Be a technology partner for what's next.</h2>
               <p>
-                Construir relaciones de trabajo basadas en confianza, criterio y
-                evolución continua; y desarrollar soluciones digitales capaces
-                de crecer junto a las personas y organizaciones que las
-                utilizan.
+                Build working relationships based on trust, sound judgment, and
+                continuous improvement—and develop digital solutions that grow
+                alongside the people and organizations who use them.
               </p>
             </article>
           </div>
@@ -154,12 +151,12 @@ export default function AboutPage() {
       <section className="about-capabilities page-content">
         <div className="container">
           <div className="about-section-heading">
-            <span className="eyebrow">03 / QUÉ HACEMOS</span>
+            <span className="eyebrow">03 / WHAT WE DO</span>
             <div>
-              <h2>Un equipo. Distintas capacidades. Un mismo propósito.</h2>
+              <h2>One team. Different capabilities. One shared purpose.</h2>
               <p>
-                Integramos las disciplinas necesarias para dar forma a una
-                solución completa, desde la primera idea hasta su evolución.
+                We bring together the disciplines needed to shape a complete
+                solution, from the first idea through its evolution.
               </p>
             </div>
           </div>
@@ -181,7 +178,7 @@ export default function AboutPage() {
             ))}
           </div>
           <Link className="underlined-link" href="/#servicios">
-            Ver servicios en detalle <Arrow />
+            Explore our services <Arrow />
           </Link>
         </div>
       </section>
@@ -189,13 +186,13 @@ export default function AboutPage() {
       <section className="about-audience">
         <div className="container">
           <div className="about-section-heading">
-            <span className="eyebrow">04 / CON QUIÉN TRABAJAMOS</span>
+            <span className="eyebrow">04 / WHO WE WORK WITH</span>
             <div>
-              <h2>Los retos cambian. La intención es la misma.</h2>
+              <h2>Challenges change. The intention stays the same.</h2>
               <p>
-                Nos interesa colaborar con personas y organizaciones que quieren
-                mejorar algo, explorar una oportunidad o construir una nueva
-                forma de hacer las cosas.
+                We work with people and organizations who want to improve
+                something, explore an opportunity, or build a new way of doing
+                things.
               </p>
             </div>
           </div>
@@ -214,19 +211,19 @@ export default function AboutPage() {
       <section className="about-principles page-content">
         <div className="container">
           <div className="about-section-heading">
-            <span className="eyebrow">05 / LO QUE NOS GUÍA</span>
+            <span className="eyebrow">05 / WHAT GUIDES US</span>
             <div>
-              <h2>La forma de trabajar también es parte de la solución.</h2>
+              <h2>The way we work is part of the solution.</h2>
               <p>
-                Buscamos que cada decisión tenga una razón y que el proceso sea
-                tan claro como el resultado que queremos construir.
+                We want every decision to have a reason and the process to be
+                as clear as the outcome we aim to build.
               </p>
             </div>
           </div>
           <div className="about-values about-principles-grid">
             {principles.map((principle) => (
               <article key={principle.number}>
-                <span className="eyebrow">{principle.number} / PRINCIPIO</span>
+                <span className="eyebrow">{principle.number} / PRINCIPLE</span>
                 <h3>{principle.title}</h3>
                 <p>{principle.text}</p>
               </article>
@@ -238,12 +235,12 @@ export default function AboutPage() {
       <section className="about-process">
         <div className="container">
           <div className="about-section-heading">
-            <span className="eyebrow">06 / CÓMO LO HACEMOS</span>
+            <span className="eyebrow">06 / HOW WE WORK</span>
             <div>
-              <h2>Un camino compartido, de principio a evolución.</h2>
+              <h2>A shared path, from start to evolution.</h2>
               <p>
-                Trabajamos por etapas para mantener el foco, validar decisiones
-                y asegurar que cada entrega responda al objetivo acordado.
+                We work in stages to stay focused, validate decisions, and
+                ensure every delivery supports the agreed goal.
               </p>
             </div>
           </div>
@@ -263,22 +260,22 @@ export default function AboutPage() {
       <section className="about-team">
         <div className="container about-team-grid">
           <div>
-            <span className="eyebrow">07 / EQUIPO FUNDADOR</span>
-            <h2>Un equipo cercano, involucrado en cada decisión.</h2>
+            <span className="eyebrow">07 / FOUNDING TEAM</span>
+            <h2>A hands-on team, involved in every decision.</h2>
           </div>
           <div>
             <p>
-              NEXARIS está construido por un equipo fundador de dos personas. La
-              relación con cada proyecto es directa: escuchamos, definimos,
-              proponemos y revisamos contigo cada etapa importante.
+              NEXARIS is built by a two-person founding team. Our relationship
+              with every project is direct: we listen, define, propose, and
+              review each important stage with you.
             </p>
             <p>
-              Creemos en una estructura independiente, colaborativa y flexible,
-              donde las capacidades se organizan alrededor de las necesidades
-              reales de cada proyecto.
+              We believe in an independent, collaborative, and flexible
+              structure, organizing our capabilities around each project's
+              real needs.
             </p>
             <span className="about-team-note">
-              EQUIPO FUNDADOR / 02 PERSONAS / NEXARIS
+              FOUNDING TEAM / 02 PEOPLE / NEXARIS
             </span>
           </div>
         </div>
