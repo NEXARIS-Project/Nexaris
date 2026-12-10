@@ -718,10 +718,10 @@ test("reduced-motion preference bypasses the brand intro and preserves the workf
   await expect(page.locator(".hero-signature h1")).toBeVisible();
   await expect(page.locator(".production-panel")).toBeVisible();
   expect(
-    await page.evaluate(
-      () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    await page.locator(".real-case-screen strong span").evaluate(
+      (element) => getComputedStyle(element).animationName,
     ),
-  ).toBe(true);
+  ).toBe("none");
 });
 
 test("desktop navigation and the four-step signature hero remain functional", async ({
