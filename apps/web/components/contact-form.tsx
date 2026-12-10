@@ -134,7 +134,7 @@ export function ContactForm() {
           type="email"
           autoComplete="email"
           maxLength={254}
-          placeholder="nombre@empresa.com"
+          placeholder="name@company.com"
           required
         />
       </div>
@@ -213,7 +213,7 @@ export function ContactForm() {
       </div>
       <div className="form-field full">
         <label htmlFor="budget">
-          Estimated budget <span className="field-hint">(opcional)</span>
+          Estimated budget <span className="field-hint">(optional)</span>
         </label>
         <select id="budget" name="budget" defaultValue="">
           <option value="">I'd prefer to discuss this</option>
