@@ -51,6 +51,8 @@ export function ContactForm() {
   const [country, setCountry] = useState("CO");
   const selectedCountry =
     countries.find(([code]) => code === country) ?? countries[0];
+  const submissionsEnabled =
+    process.env.NEXT_PUBLIC_CONTACT_SUBMISSIONS_ENABLED === "true";
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -105,6 +107,15 @@ export function ContactForm() {
     } finally {
       submissionInFlight.current = false;
     }
+  }
+
+  if (!submissionsEnabled) {
+    return (
+      <div className="contact-form-disabled" role="status">
+        <h2>Enquiry form temporarily unavailable</h2>
+        <p>We are completing our privacy and data-handling review. Please contact us through the channels listed on this page.</p>
+      </div>
+    );
   }
 
   return (
