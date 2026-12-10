@@ -2,30 +2,30 @@ import Link from "next/link";
 import { Arrow } from "@/components/icons";
 
 const flow = [
-  { number: "01", title: "Solicitud recibida", detail: "Formulario web" },
-  { number: "02", title: "Validación segura", detail: "API · NestJS" },
-  { number: "03", title: "Registro persistente", detail: "PostgreSQL" },
-  { number: "04", title: "Aviso al equipo", detail: "Telegram" },
+  { number: "01", title: "Enquiry received", detail: "Web form" },
+  { number: "02", title: "Secure validation", detail: "API · NestJS" },
+  { number: "03", title: "Persistent record", detail: "PostgreSQL" },
+  { number: "04", title: "Team notification", detail: "Telegram" },
 ];
 
 export function CapabilitySystem() {
   return (
     <aside
       className="production-panel"
-      aria-label="Sistema de solicitudes NEXARIS en producción"
+      aria-label="NEXARIS in-house enquiry workflow"
     >
       <div className="production-panel-head">
-        <span>NEXARIS / SISTEMA PROPIO</span>
+        <span>NEXARIS / IN-HOUSE SYSTEM</span>
         <span className="production-status">
-          <i /> EN PRODUCCIÓN
+          <i /> INTERNAL WORKFLOW
         </span>
       </div>
       <div className="production-panel-title">
-        <span className="eyebrow">CASO REAL · OPERACIÓN INTERNA</span>
-        <h2>De una idea a una solicitud lista para atender.</h2>
+        <span className="eyebrow">REAL CASE · INTERNAL OPERATIONS</span>
+        <h2>From an idea to an enquiry ready for review.</h2>
         <p>
-          Así funciona el sistema que construimos para recibir y organizar
-          oportunidades de proyecto.
+          This is how the system we built receives and organizes
+          new project enquiries.
         </p>
       </div>
       <div className="production-flow">
@@ -38,7 +38,7 @@ export function CapabilitySystem() {
             </div>
             <span
               className="production-flow-check"
-              aria-label="Etapa implementada"
+              aria-label="Step implemented"
             >
               ✓
             </span>
@@ -50,17 +50,17 @@ export function CapabilitySystem() {
       </div>
       <div className="production-panel-foot">
         <span>
-          <b>API</b> RESPONDIENDO
+          <b>API</b> CONNECTED
         </span>
         <span>
-          <b>DB</b> CONECTADA
+          <b>DB</b> CONNECTED
         </span>
         <span>
-          <b>01</b> FLUJO INTEGRADO
+          <b>01</b> INTEGRATED FLOW
         </span>
       </div>
       <Link href="/proyectos" className="production-panel-link">
-        Ver cómo lo construimos <Arrow />
+        See how we built it <Arrow />
       </Link>
     </aside>
   );
