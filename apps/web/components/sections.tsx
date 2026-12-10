@@ -29,17 +29,17 @@ export function ProjectCta() {
     <section className="cta-band">
       <div className="container cta-inner">
         <div>
-          <span className="eyebrow">TODO EMPIEZA CON UNA CONVERSACIÓN</span>
+          <span className="eyebrow">EVERYTHING STARTS WITH A CONVERSATION</span>
           <h2>
-            Tu próxima idea
+            Your next idea
             <br />
-            <span>empieza aquí.</span>
+            <span>starts here.</span>
           </h2>
         </div>
         <Link
           className="circle-link"
           href="/contacto"
-          aria-label="Iniciar un proyecto"
+          aria-label="Start a project"
         >
           <Arrow />
         </Link>

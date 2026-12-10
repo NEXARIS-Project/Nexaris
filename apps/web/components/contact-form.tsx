@@ -8,40 +8,40 @@ type FormState = "idle" | "submitting" | "success" | "error";
 
 const countries = [
   ["CO", "Colombia", "+57"],
-  ["US", "Estados Unidos", "+1"],
-  ["CA", "Canadá", "+1"],
-  ["MX", "México", "+52"],
+  ["US", "United States", "+1"],
+  ["CA", "Canada", "+1"],
+  ["MX", "Mexico", "+52"],
   ["AR", "Argentina", "+54"],
-  ["BR", "Brasil", "+55"],
+  ["BR", "Brazil", "+55"],
   ["CL", "Chile", "+56"],
-  ["PE", "Perú", "+51"],
+  ["PE", "Peru", "+51"],
   ["EC", "Ecuador", "+593"],
-  ["PA", "Panamá", "+507"],
+  ["PA", "Panama", "+507"],
   ["CR", "Costa Rica", "+506"],
-  ["ES", "España", "+34"],
-  ["GB", "Reino Unido", "+44"],
-  ["DE", "Alemania", "+49"],
-  ["FR", "Francia", "+33"],
-  ["IT", "Italia", "+39"],
+  ["ES", "Spain", "+34"],
+  ["GB", "United Kingdom", "+44"],
+  ["DE", "Germany", "+49"],
+  ["FR", "France", "+33"],
+  ["IT", "Italy", "+39"],
   ["AU", "Australia", "+61"],
   ["IN", "India", "+91"],
 ] as const;
 const types = [
-  ["WEBSITE", "Sitio web o landing page"],
-  ["ECOMMERCE", "E-commerce o catálogo"],
-  ["SOFTWARE", "Software o aplicación"],
-  ["AUTOMATION_AI", "Automatización o IA"],
-  ["DESIGN", "Diseño de producto digital"],
-  ["CONSULTING", "Consultoría o soporte"],
-  ["OTHER", "Otro / quiero explorarlo"],
+  ["WEBSITE", "Website or landing page"],
+  ["ECOMMERCE", "E-commerce or catalog"],
+  ["SOFTWARE", "Software or application"],
+  ["AUTOMATION_AI", "Automation or AI"],
+  ["DESIGN", "Digital product design"],
+  ["CONSULTING", "Consulting or support"],
+  ["OTHER", "Other / I'd like to explore"],
 ];
 const budgets = [
-  ["UNDER_2K", "Menos de 2.000"],
-  ["2K_5K", "2.000 – 5.000"],
-  ["5K_10K", "5.000 – 10.000"],
-  ["10K_25K", "10.000 – 25.000"],
-  ["OVER_25K", "Más de 25.000"],
-  ["UNSURE", "Aún no lo sé"],
+  ["UNDER_2K", "Under 2,000"],
+  ["2K_5K", "2,000 – 5,000"],
+  ["5K_10K", "5,000 – 10,000"],
+  ["10K_25K", "10,000 – 25,000"],
+  ["OVER_25K", "Over 25,000"],
+  ["UNSURE", "Not sure yet"],
 ];
 
 export function ContactForm() {
@@ -86,21 +86,21 @@ export function ContactForm() {
         setState("error");
         setMessage(
           response.status === 429
-            ? "Hemos recibido varias solicitudes desde esta conexión. Espera un minuto e inténtalo de nuevo."
-            : "No pudimos enviar tu solicitud. Revisa los datos e inténtalo de nuevo.",
+            ? "We've received several requests from this connection. Wait a minute and try again."
+            : "We couldn't submit your enquiry. Check your details and try again.",
         );
         return;
       }
       setState("success");
       setMessage(
-        "¡Gracias! Recibimos tu solicitud correctamente y quedó registrada.",
+        "Thank you! Your enquiry was received and recorded.",
       );
       form.reset();
       void data;
     } catch {
       setState("error");
       setMessage(
-        "No pudimos conectar con el servicio. Tu solicitud no se guardó; inténtalo de nuevo en unos minutos.",
+        "We couldn't connect to the service. Your enquiry wasn't saved; please try again in a few minutes.",
       );
     } finally {
       submissionInFlight.current = false;
@@ -111,7 +111,7 @@ export function ContactForm() {
     <form className="contact-form" onSubmit={submit} noValidate={false}>
       <div className="form-field">
         <label htmlFor="name">
-          Nombre <span aria-hidden="true">*</span>
+          Name <span aria-hidden="true">*</span>
         </label>
         <input
           id="name"
@@ -120,13 +120,13 @@ export function ContactForm() {
           autoComplete="name"
           minLength={2}
           maxLength={100}
-          placeholder="¿Cómo te llamas?"
+          placeholder="What's your name?"
           required
         />
       </div>
       <div className="form-field">
         <label htmlFor="email">
-          Correo electrónico <span aria-hidden="true">*</span>
+          Email address <span aria-hidden="true">*</span>
         </label>
         <input
           id="email"
@@ -140,7 +140,7 @@ export function ContactForm() {
       </div>
       <div className="form-field">
         <label htmlFor="country">
-          País <span aria-hidden="true">*</span>
+          Country <span aria-hidden="true">*</span>
         </label>
         <select
           id="country"
@@ -158,12 +158,12 @@ export function ContactForm() {
       </div>
       <div className="form-field">
         <label htmlFor="phone">
-          Tel&#233;fono o WhatsApp <span aria-hidden="true">*</span>
+          Phone or WhatsApp <span aria-hidden="true">*</span>
         </label>
         <div className="phone-input-group">
           <span
             className="phone-dial-code"
-            aria-label={`Indicativo ${selectedCountry[2]}`}
+            aria-label={`Dialing code ${selectedCountry[2]}`}
           >
             {selectedCountry[2]}
           </span>
@@ -181,28 +181,28 @@ export function ContactForm() {
           />
         </div>
         <span className="field-hint" id="phone-hint">
-          Selecciona tu país; el indicativo se añadirá automáticamente.
+          Select your country; the dialing code will be added automatically.
         </span>
       </div>
       <div className="form-field">
         <label htmlFor="company">
-          Empresa <span className="field-hint">(opcional)</span>
+          Company <span className="field-hint">(optional)</span>
         </label>
         <input
           id="company"
           name="company"
           autoComplete="organization"
           maxLength={120}
-          placeholder="Nombre de tu empresa"
+          placeholder="Your company name"
         />
       </div>
       <div className="form-field">
         <label htmlFor="projectType">
-          ¿Qué tienes en mente? <span aria-hidden="true">*</span>
+          What do you have in mind? <span aria-hidden="true">*</span>
         </label>
         <select id="projectType" name="projectType" defaultValue="" required>
           <option value="" disabled>
-            Selecciona una opción
+            Select an option
           </option>
           {types.map(([value, label]) => (
             <option key={value} value={value}>
@@ -213,10 +213,10 @@ export function ContactForm() {
       </div>
       <div className="form-field full">
         <label htmlFor="budget">
-          Presupuesto estimado <span className="field-hint">(opcional)</span>
+          Estimated budget <span className="field-hint">(opcional)</span>
         </label>
         <select id="budget" name="budget" defaultValue="">
-          <option value="">Prefiero conversarlo</option>
+          <option value="">I'd prefer to discuss this</option>
           {budgets.map(([value, label]) => (
             <option key={value} value={value}>
               {label}
@@ -224,33 +224,33 @@ export function ContactForm() {
           ))}
         </select>
         <span className="field-hint">
-          Rangos orientativos en USD. Compartirlo nos ayuda a proponer un
-          alcance realista.
+          Indicative ranges in USD. Sharing this helps us suggest a
+          realistic scope.
         </span>
       </div>
       <div className="form-field full">
         <label htmlFor="description">
-          Cuéntanos sobre tu proyecto <span aria-hidden="true">*</span>
+          Tell us about your project <span aria-hidden="true">*</span>
         </label>
         <textarea
           id="description"
           name="description"
           minLength={20}
           maxLength={4000}
-          placeholder="¿Qué te gustaría resolver? ¿Hay una fecha o contexto que debamos conocer?"
+          placeholder="What would you like to solve? Is there a deadline or context we should know about?"
           required
         />
-        <span className="field-hint">Entre 20 y 4.000 caracteres.</span>
+        <span className="field-hint">Between 20 and 4,000 characters.</span>
       </div>
       <div className="form-honeypot" aria-hidden="true">
-        <label htmlFor="website">Deja este campo vacío</label>
+        <label htmlFor="website">Leave this field blank</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
       <label className="privacy-check">
         <input type="checkbox" name="privacyAccepted" required />
         <span>
-          He leído y acepto el{" "}
-          <Link href="/privacidad">aviso de privacidad</Link>.{" "}
+          I have read and agree to the{" "}
+          <Link href="/privacidad">privacy notice</Link>.{" "}
           <span aria-hidden="true">*</span>
         </span>
       </label>
@@ -268,7 +268,7 @@ export function ContactForm() {
         type="submit"
         disabled={state === "submitting"}
       >
-        {state === "submitting" ? "Enviando…" : "Enviar solicitud"}
+        {state === "submitting" ? "Sending…" : "Submit enquiry"}
         <Arrow />
       </button>
     </form>

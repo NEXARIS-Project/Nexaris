@@ -4,27 +4,27 @@ import { services } from "@nexaris/content";
 import { ServiceIcons } from "@/components/icons";
 import { ProjectCta, SectionIntro } from "@/components/sections";
 export const metadata: Metadata = {
-  title: "Servicios",
+  title: "Services",
   description:
-    "Diseño, desarrollo, automatización y acompañamiento técnico para ideas digitales.",
+    "Design, development, automation, and technical support for digital products.",
 };
 export default function ServicesPage() {
   return (
     <>
       <section className="page-hero">
         <div className="container page-heading">
-          <span className="eyebrow">CAPACIDADES NEXARIS / 01—06</span>
+          <span className="eyebrow">NEXARIS CAPABILITIES / 01—06</span>
           <div>
             <h1>
-              Una idea.
+              One idea.
               <br />
-              <span className="outline-word">El siguiente</span>
+              <span className="outline-word">The next</span>
               <br />
-              paso.
+              step.
             </h1>
             <p>
-              Combinamos estrategia, diseño y desarrollo para construir
-              soluciones que parten de necesidades reales.
+              We combine strategy, design, and development to build
+              solutions grounded in real needs.
             </p>
           </div>
         </div>
@@ -33,12 +33,12 @@ export default function ServicesPage() {
         <div className="container">
           <SectionIntro
             index="01"
-            label="NUESTRAS CAPACIDADES"
+            label="OUR CAPABILITIES"
             title={
               <>
-                Elegimos el camino
+                We choose the path
                 <br />
-                que tiene sentido.
+                that makes sense.
               </>
             }
           />
@@ -61,7 +61,7 @@ export default function ServicesPage() {
                 <Link
                   href="/contacto"
                   className="service-link"
-                  aria-label={`Consultar sobre ${service.title}`}
+                  aria-label={`Enquire about ${service.title}`}
                 >
                   ↗
                 </Link>

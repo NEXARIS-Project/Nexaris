@@ -1,73 +1,89 @@
 import type { Metadata } from "next";
-import { projectConcepts } from "@nexaris/content";
+import Link from "next/link";
+import { Arrow } from "@/components/icons";
 import { ProjectCta } from "@/components/sections";
+
 export const metadata: Metadata = {
-  title: "Exploraciones conceptuales",
+  title: "In-house development",
   description:
-    "Ideas de demostración que muestran cómo NEXARIS piensa problemas y productos digitales.",
+    "A real in-house product: the NEXARIS platform for receiving, validating, and organizing project enquiries.",
 };
+
 export default function ProjectsPage() {
   return (
     <>
       <section className="page-hero">
         <div className="container page-heading">
-          <span className="eyebrow">IDEAS EN EXPLORACIÓN</span>
+          <span className="eyebrow">IN-HOUSE PRODUCT / 001</span>
           <div>
             <h1>
-              Posibilidades
+              We build.
               <br />
-              en <span className="outline-word">contexto.</span>
+              <span className="outline-word">And put it</span>
+              <br />to work.
             </h1>
             <p>
-              Estas piezas conceptuales exploran problemas y respuestas
-              posibles. No representan proyectos realizados para clientes.
+              We showcase real work and clearly distinguish in-house development
+              from projects delivered for clients.
             </p>
           </div>
         </div>
       </section>
       <section className="page-content">
         <div className="container">
-          <div className="project-page-grid">
-            {projectConcepts.map((project) => (
-              <article className="concept-card" key={project.index}>
-                <div
-                  className={`concept-art concept-art-${project.index.toLowerCase()}`}
-                >
-                  <span className="concept-index">{project.index} / 03</span>
-                  <div className="concept-orbit" />
-                  <span className="concept-bars">
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span className="concept-chip">N / X</span>
-                </div>
-                <div className="concept-info">
-                  <div>
-                    <span className="eyebrow">{project.sector}</span>
-                    <h3>{project.title}</h3>
-                  </div>
-                  <span className="concept-label">{project.label}</span>
-                  <p>{project.text}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-          <div
-            style={{
-              borderTop: "1px solid var(--line)",
-              marginTop: 75,
-              paddingTop: 24,
-            }}
-          >
-            <span className="eyebrow">EL PORTAFOLIO REAL ESTÁ POR VENIR</span>
-            <p>
-              Aquí mostraremos trabajo realizado cuando existan proyectos y
-              autorización para compartirlos. Mientras tanto, estas
-              exploraciones son únicamente demostrativas.
-            </p>
-          </div>
+          <article className="project-detail-card">
+            <div className="project-detail-visual">
+              <span className="eyebrow">NEXARIS / ENQUIRY SYSTEM</span>
+              <div className="project-detail-flow">
+                <span>WEB FORM</span>
+                <i>↓</i>
+                <span>API VALIDATION</span>
+                <i>↓</i>
+                <span>POSTGRESQL</span>
+                <i>↓</i>
+                <span>TELEGRAM ALERT</span>
+              </div>
+              <div className="project-detail-status">
+                <i /> IN-HOUSE WORKFLOW
+              </div>
+            </div>
+            <div className="project-detail-copy">
+              <span className="eyebrow">IN-HOUSE CASE STUDY · INTERNAL WORKFLOW</span>
+              <h2>Project enquiry platform</h2>
+              <p>
+                We designed and built the workflow NEXARIS's own website uses to
+                receive new project enquiries. It combines a contact interface,
+                server-side validation, persistent storage, and internal
+                notifications.
+              </p>
+              <h3>What it does</h3>
+              <ul>
+                <li>Collects contact details and project context.</li>
+                <li>Validates and normalizes information before storing it.</li>
+                <li>
+                  Stores the enquiry in PostgreSQL and returns a confirmation.
+                </li>
+                <li>
+                  Sends a summary to the team's private Telegram channel.
+                </li>
+              </ul>
+              <h3>Technology stack</h3>
+              <div className="project-detail-tags">
+                <span>Next.js</span>
+                <span>NestJS</span>
+                <span>Prisma</span>
+                <span>PostgreSQL</span>
+                <span>Telegram Bot API</span>
+              </div>
+              <p className="project-detail-disclaimer">
+                This is an internal NEXARIS product, not a commissioned project
+                or a client success story.
+              </p>
+              <Link href="/contacto" className="underlined-link">
+                Let's build something for your business <Arrow />
+              </Link>
+            </div>
+          </article>
         </div>
       </section>
       <ProjectCta />

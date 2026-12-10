@@ -84,7 +84,7 @@ export function BrandPreloader() {
       className="brand-preloader"
       data-testid="brand-preloader"
       role="group"
-      aria-label="Introducción de marca NEXARIS"
+      aria-label="NEXARIS brand introduction"
     >
       <div className="preloader-center">
         <span className="preloader-index">N / 01</span>
@@ -99,7 +99,7 @@ export function BrandPreloader() {
           height={51}
           sizes="(max-width: 480px) 190px, 230px"
         />
-        <p>ESTRATEGIA / DISEÑO / TECNOLOGÍA</p>
+        <p>STRATEGY / DESIGN / TECHNOLOGY</p>
       </div>
       <button
         ref={skipRef}
@@ -107,7 +107,7 @@ export function BrandPreloader() {
         className="preloader-skip"
         onClick={skipIntro}
       >
-        Omitir presentación <span aria-hidden="true">↗</span>
+        Skip intro <span aria-hidden="true">↗</span>
       </button>
     </div>
   );
