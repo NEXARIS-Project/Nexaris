@@ -186,14 +186,14 @@ export function ContactForm() {
       </div>
       <div className="form-field">
         <label htmlFor="company">
-          Company <span className="field-hint">(opcional)</span>
+          Company <span className="field-hint">(optional)</span>
         </label>
         <input
           id="company"
           name="company"
           autoComplete="organization"
           maxLength={120}
-          placeholder="Name de tu empresa"
+          placeholder="Your company name"
         />
       </div>
       <div className="form-field">
