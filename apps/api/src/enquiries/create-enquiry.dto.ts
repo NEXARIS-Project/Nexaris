@@ -1,4 +1,4 @@
-﻿import { Transform } from "class-transformer";
+import { Transform } from "class-transformer";
 import {
   IsBoolean,
   IsEmail,
@@ -7,6 +7,7 @@ import {
   IsString,
   Length,
   MaxLength,
+  Matches,
 } from "class-validator";
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 
@@ -44,6 +45,17 @@ export class CreateEnquiryDto {
   @IsEmail()
   @MaxLength(254)
   email!: string;
+
+  @ApiProperty({ maxLength: 30, example: "+1 415 555 0132" })
+  @Transform(({ value }) =>
+    typeof value === "string" ? value.trim().replace(/\s+/gu, " ") : value,
+  )
+  @IsString()
+  @Length(7, 30)
+  @Matches(/^\+?[0-9][0-9\s().-]{5,28}[0-9]$/u, {
+    message: "El n\u00famero de contacto no tiene un formato v\u00e1lido.",
+  })
+  phone!: string;
 
   @ApiPropertyOptional({ maxLength: 120 })
   @IsOptional()

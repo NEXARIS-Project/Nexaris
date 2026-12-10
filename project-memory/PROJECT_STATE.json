@@ -1,9 +1,9 @@
 {
   "project": "NEXARIS",
   "version": "1.0.0",
-  "status": "implementation_complete_local",
-  "current_phase": "official_v1_release_published_feature_branch",
-  "last_updated": "2026-12-01T07:43:53.332Z",
+  "status": "local_staging_verified_pr_ci_passed_production_blocked",
+  "current_phase": "isolated_staging_and_remote_ci_verified",
+  "last_updated": "2026-12-09T21:06:02.000Z",
   "brand": {
     "approved": true,
     "name": "NEXARIS",
@@ -263,5 +263,60 @@
     "cloudflared_version": "2026.11.2",
     "binary_sha256": "555b46c85582461d189cac30d14ad05480d612613801be9f110b8ce08c5b2113",
     "build_note": "Updated 2026-12-01 after prior temporary hostname stopped resolving in DNS. Recreated tunnel to the local development server on port 3000 and verified external HTTP 200 for home, Nosotros, and Contacto. Previous stale tunnel was closed."
+  },
+  "pr4_audit": {
+    "status": "local_staging_and_current_pr_ci_verified_production_blocked",
+    "repository": "NEXARIS-Project/Nexaris",
+    "pull_request": 4,
+    "target_branch": "feat/nexaris-v1-release",
+    "head_branch": "fix/contact-form-country-selector",
+    "source_commit_sha": "25c81be2d5e85d04fa062b7d95db0feea16aa094",
+    "handoff_commit_sha": "e9f9543ab491b9eeec59cca19b92e5983570a08d",
+    "published": "fast-forward push e937135..25c81be; local branch worktree fast-forwarded and clean",
+    "initial_head_sha": "e93713515e9ffb0fb17fa1ce4f4ae1185b9e33d9",
+    "initial_base_sha": "18c6ec2",
+    "initial_relation": "PR was 1 commit behind base and 2 commits ahead; merged base with no conflicts in isolated worktree",
+    "findings": [
+      "CI workflow did not listen for pull requests targeting the PR base or pushes to the PR branch; triggers expanded.",
+      "Phone input pattern was invalid under HTML v regex rules; escaped reserved characters and added client-side invalid-number coverage.",
+      "Fast repeat submits were guarded with an in-flight ref.",
+      "Telegram notification failures are now best-effort after database persistence; no real Telegram credentials used.",
+      "Nest CLI pinned minimatch 11.0.9 in an affected range; scoped override to 11.0.10 and lockfile updated."
+    ],
+    "checks": {
+      "npm_ci": "passed: 615 packages; 0 vulnerabilities after override",
+      "prisma_generate": "passed",
+      "prisma_migrate": "passed: both migrations applied on isolated PGlite; later run reported no pending migrations",
+      "unit_tests": "passed: 12 tests",
+      "typecheck": "passed: API, web, content",
+      "lint": "passed",
+      "format": "passed",
+      "build": "passed: API and Next.js",
+      "playwright": "passed: 29 tests with 2 workers; contact form success 201 and valid receipt, international phone payload, console/page/network clean for success case, error and network states, duplicate and invalid-input tests",
+      "phone_persistence": "passed: latest synthetic PGlite record has a phone value in E.164 format; only boolean verification output was recorded",
+      "audit": "passed: npm audit --audit-level=low; 0 vulnerabilities",
+      "git_diff_check": "passed",
+      "local_staging_e2e": "passed: 29 Playwright tests against local isolated PGlite/API/web",
+      "local_staging_unit_tests": "passed: npm.cmd test, 12 tests on elevated retry; normal sandbox failed before tests due uv_os_get_passwd ENOMEM",
+      "local_staging_persistence": "passed: synthetic enquiry persisted with phone present; values not printed",
+      "local_staging_invalid_phone": "passed: API returned HTTP 400",
+      "local_staging_restore": "passed: idle PGlite data-directory copy restored on a separate port, migrations current, API health connected",
+      "pglite_data_dir": "passed: configured isolated directory and port 5435, both migrations applied",
+      "staging_typecheck": "passed: direct tsc --noEmit for API, web, and content",
+      "staging_lint": "passed: npm.cmd run lint",
+      "staging_format": "passed: npm.cmd run format:check",
+      "current_commit_ci": "passed: GitHub Actions push #19 (48404561720) and pull_request #20 (48404580652) on c4e258f810ae05e7c53a7e096726c296a13f6eac; install, Prisma, tests, typecheck, lint, build, Playwright and npm audit"
+    },
+    "migration": "20261203010000_add_enquiry_phone adds nullable VARCHAR(30); existing rows preserved; tested only in isolated local PGlite",
+    "github_actions": "passed on source commit 25c81be2d5e85d04fa062b7d95db0feea16aa094: runs #9/#10; on e9f9543ab491b9eeec59cca19b92e5983570a08d: #11/#12; on f3b9412c2fa74674bd826edaf517409c4baf4f12: #13/#14; on 8db2821da9279d1c74cd733f3758947069766265: #17/#18; on current staging commit c4e258f810ae05e7c53a7e096726c296a13f6eac: push #19 (48404561720) and pull_request #20 (48404580652). All listed runs passed, including E2E and npm audit.",
+    "external_integrations": "Telegram delivery unit tests use mocked fetch; live Telegram delivery not exercised and no real credentials accessed",
+    "production": "no database, deployment, merge, or production credentials accessed",
+    "release_readiness": "RELEASE_READINESS.md documents PR/CI evidence, proposed topology, environment variables, migration/deploy/rollback procedure, observed local staging checks, and outstanding production blockers; no production host or Nginx/systemd config was present",
+    "pr_body_checklist": "GitHub PR body could not be updated: connector returned 403 Resource not accessible by integration and browser host was unavailable; checklist is maintained in RELEASE_READINESS.md",
+    "local_staging": "STAGING.md documents isolated setup. PGlite on 127.0.0.1:5433, API 4000, web 3000; two migrations applied; API health/database connected and contact page HTTP 200; synthetic persisted enquiry verified with phone present; invalid phone returned 400; Playwright 29/29 passed; idle PGlite file copy restored at 5434, no migrations pending, cloned API health passed on 4001. PGLITE_DATA_DIR test on 5435 applied both migrations. Telegram credentials empty; no actual Telegram traffic. Local main services remain running.",
+    "next_actions": [
+      "Keep PR #4 open; merge or deploy only after explicit authorization",
+      "Collect approved legal identity, privacy retention policy, domain/HTTPS, PostgreSQL backup/restore and contact details before public launch"
+    ]
   }
 }

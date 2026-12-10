@@ -7,10 +7,10 @@ import { useEffect, useRef, useState } from "react";
 import { Arrow } from "@/components/icons";
 
 const navigation = [
-  { number: "01", label: "Servicios", href: "/#servicios" },
-  { number: "02", label: "Proceso", href: "/#proceso" },
-  { number: "03", label: "Proyectos", href: "/proyectos" },
-  { number: "04", label: "Nosotros", href: "/nosotros" },
+  { number: "01", label: "Services", href: "/#servicios" },
+  { number: "02", label: "Process", href: "/#proceso" },
+  { number: "03", label: "Projects", href: "/proyectos" },
+  { number: "04", label: "About", href: "/nosotros" },
 ] as const;
 
 export function SiteHeader() {
@@ -103,7 +103,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link href="/" className="brand" aria-label="NEXARIS, inicio">
+        <Link href="/" className="brand" aria-label="NEXARIS, home">
           <Image
             src="/brand/lockups/nexaris-horizontal-black-1400w.png"
             alt="NEXARIS, WE ARE NEXT."
@@ -113,7 +113,7 @@ export function SiteHeader() {
             sizes="(max-width: 840px) 208px, 210px"
           />
         </Link>
-        <nav className="main-nav" aria-label="Navegación principal">
+        <nav className="main-nav" aria-label="Main navigation">
           {navigation.map((item) => (
             <Link
               href={item.href}
@@ -128,7 +128,7 @@ export function SiteHeader() {
             href="/contacto"
             aria-current={isCurrent("/contacto") ? "page" : undefined}
           >
-            Hablemos <Arrow className="nav-arrow" />
+            Let's talk <Arrow className="nav-arrow" />
           </Link>
         </nav>
         <button
@@ -136,7 +136,7 @@ export function SiteHeader() {
           className="menu-button"
           type="button"
           aria-label={
-            open ? "Cerrar menú de navegación" : "Abrir menú de navegación"
+            open ? "Close navigation menu" : "Open navigation menu"
           }
           aria-expanded={open}
           aria-controls="mobile-navigation"
@@ -159,7 +159,7 @@ export function SiteHeader() {
         <button
           className="mobile-nav-backdrop"
           type="button"
-          aria-label="Cerrar menú usando el fondo"
+          aria-label="Close menu using the backdrop"
           onClick={closeMenu}
         />
         <div className="mobile-nav-surface">
@@ -167,7 +167,7 @@ export function SiteHeader() {
             <Link
               href="/"
               className="mobile-nav-brand"
-              aria-label="NEXARIS, inicio"
+              aria-label="NEXARIS, home"
               onClick={closeMenu}
             >
               <Image
@@ -183,22 +183,22 @@ export function SiteHeader() {
               className="mobile-nav-close"
               type="button"
               onClick={closeMenu}
-              aria-label="Cerrar menú de navegación"
+              aria-label="Close navigation menu"
             >
               <span aria-hidden="true" />
             </button>
           </div>
 
           <div className="mobile-nav-heading">
-            <span className="eyebrow">NEXARIS / EXPLORAR</span>
+            <span className="eyebrow">NEXARIS / EXPLORE</span>
             <h2 id="mobile-navigation-title">
-              Ideas que
+              Ideas that
               <br />
-              avanzan<span>.</span>
+              move forward<span>.</span>
             </h2>
           </div>
 
-          <nav className="mobile-nav-links" aria-label="Navegación móvil">
+          <nav className="mobile-nav-links" aria-label="Mobile navigation">
             {navigation.map((item) => (
               <Link
                 href={item.href}
@@ -220,14 +220,14 @@ export function SiteHeader() {
             onClick={closeMenu}
           >
             <span>
-              <small>¿TIENES UN RETO EN MENTE?</small>
-              Hablemos
+              <small>HAVE A CHALLENGE IN MIND?</small>
+              Let's talk
             </span>
             <Arrow />
           </Link>
 
           <div className="mobile-nav-foot">
-            <span>ESTRATEGIA / DISEÑO / TECNOLOGÍA</span>
+            <span>STRATEGY / DESIGN / TECHNOLOGY</span>
             <span>WE ARE NEXT.</span>
           </div>
         </div>

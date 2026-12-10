@@ -1,9 +1,9 @@
 ﻿name: CI
 on:
   push:
-    branches: [main]
+    branches: [main, feat/nexaris-v1-release, fix/contact-form-country-selector]
   pull_request:
-    branches: [main]
+    branches: [main, feat/nexaris-v1-release]
 permissions:
   contents: read
 jobs:
@@ -29,6 +29,8 @@ jobs:
       API_PORT: "4000"
       WEB_ORIGIN: http://127.0.0.1:3000
       NEXT_PUBLIC_API_URL: http://127.0.0.1:4000
+      NEXT_PUBLIC_CONTACT_SUBMISSIONS_ENABLED: "true"
+      PUBLIC_ENQUIRIES_ENABLED: "true"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

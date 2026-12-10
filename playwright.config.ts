@@ -3,6 +3,7 @@ const ci = Boolean(process.env.CI);
 export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: true,
+  workers: ci ? 2 : undefined,
   reporter: "list",
   use: {
     baseURL: "http://127.0.0.1:3000",

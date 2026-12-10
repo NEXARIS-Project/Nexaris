@@ -15,24 +15,24 @@ export function ContactChannels() {
       aria-labelledby="contact-channels-title"
     >
       <div>
-        <span className="eyebrow">CONTACTO DIRECTO</span>
+        <span className="eyebrow">DIRECT CONTACT</span>
         <h2 id="contact-channels-title">
-          Hablemos por el canal que prefieras.
+          Let's talk through your preferred channel.
         </h2>
       </div>
       <div className="contact-channel-list">
         {email && (
           <a className="contact-channel" href={"mailto:" + email}>
-            <span className="contact-channel-type">CORREO ELECTRÓNICO</span>
+            <span className="contact-channel-type">EMAIL</span>
             <strong>{email}</strong>
-            <span className="contact-channel-action">Escríbenos ↗</span>
+            <span className="contact-channel-action">Email us ↗</span>
           </a>
         )}
         {phone && (
           <a className="contact-channel" href={phone.href}>
-            <span className="contact-channel-type">TELÉFONO</span>
+            <span className="contact-channel-type">PHONE</span>
             <strong>{phone.display}</strong>
-            <span className="contact-channel-action">Llamar ↗</span>
+            <span className="contact-channel-action">Call ↗</span>
           </a>
         )}
         {whatsapp && (
@@ -43,8 +43,8 @@ export function ContactChannels() {
             rel="noreferrer"
           >
             <span className="contact-channel-type">WHATSAPP</span>
-            <strong>Iniciar conversación</strong>
-            <span className="contact-channel-action">Abrir WhatsApp ↗</span>
+            <strong>Start a conversation</strong>
+            <span className="contact-channel-action">Open WhatsApp ↗</span>
           </a>
         )}
       </div>

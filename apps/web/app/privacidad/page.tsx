@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
 export const metadata: Metadata = {
-  title: "Aviso de privacidad",
-  description: "Borrador de revisión del aviso de privacidad de NEXARIS.",
+  title: "Privacy notice",
+  description: "Draft NEXARIS privacy notice for review.",
 };
 export default function PrivacyPage() {
   return (
     <>
       <section className="page-hero">
         <div className="container page-heading">
-          <span className="eyebrow">INFORMACIÓN Y DATOS</span>
+          <span className="eyebrow">INFORMATION & DATA</span>
           <div>
             <h1>
-              Aviso de
+              Privacy
               <br />
-              <span className="outline-word">privacidad.</span>
+              <span className="outline-word">notice.</span>
             </h1>
             <p>
-              Plantilla de trabajo pendiente de revisión legal y de completar
-              con datos de la compañía antes de recibir solicitudes en un sitio
-              público.
+              Working template pending legal review and company details
+              before enabling public enquiry submissions.
             </p>
           </div>
         </div>
@@ -26,39 +25,38 @@ export default function PrivacyPage() {
       <section className="page-content">
         <div className="container privacy-layout">
           <div className="review-notice">
-            <strong>Borrador informativo, no asesoría legal.</strong> Faltan la
-            identidad legal, jurisdicción, domicilio y canal oficial de
-            privacidad de la compañía. Este contenido debe revisarse y
-            completarse por las personas fundadoras y asesoría legal antes de
-            producción.
+            <strong>Informational draft, not legal advice.</strong> The company's legal identity, jurisdiction, address, and official
+            privacy contact are missing. The founders and legal counsel must
+            review and complete this content before public enquiry submissions are enabled.
           </div>
-          <h2>Datos que puede recoger el formulario</h2>
+          <h2>Information the form may collect</h2>
           <p>
-            El formulario solicita nombre, correo electrónico, empresa opcional,
-            tipo de proyecto, rango presupuestario opcional y descripción.
-            También registra la fecha de creación, un estado interno de
-            seguimiento y la aceptación del aviso.
+            The form requests a name, email address, phone number or WhatsApp,
+            optional company name, project type, optional budget range, and
+            project description. It also records the creation date, an
+            internal follow-up status, and acceptance of this notice.
           </p>
-          <h2>Finalidad y almacenamiento</h2>
+          <h2>Purpose and storage</h2>
           <p>
-            En esta versión local, los datos se guardan en la base de datos
-            local del proyecto para permitir revisar y responder solicitudes. No
-            se envían correos automáticos, no se comparten con terceros y no
-            existe todavía un proceso de retención configurado para un entorno
-            público.
+            Enquiries submitted through the website are stored in the connected
+            project database so the team can review and respond. If the Telegram
+            integration is configured, contact and project details are also sent
+            to the team's private group and processed through that platform.
+            No automated emails are sent. A documented data-retention process
+            must be established before public enquiry submissions are enabled.
           </p>
-          <h2>Decisiones pendientes</h2>
+          <h2>Outstanding decisions</h2>
           <p>
-            Antes de publicar, definir la entidad responsable, base jurídica
-            aplicable, jurisdicción, plazo de conservación, proceso para atender
-            solicitudes de acceso o eliminación, medidas y proveedores, contacto
-            de privacidad y texto legal aprobado.
+            Before enabling public enquiry submissions, define the responsible entity,
+            applicable legal basis, jurisdiction, retention period, process for
+            handling access or deletion requests, security measures and providers,
+            privacy contact, and approved legal wording.
           </p>
-          <h2>Solicitudes de privacidad</h2>
+          <h2>Privacy requests</h2>
           <p>
-            Se añadirá un canal de contacto cuando las personas fundadoras
-            faciliten y aprueben una dirección oficial. No se inventa ni publica
-            aquí información de contacto.
+            A contact channel will be added once the founders provide and
+            approve an official address. No contact details are invented or
+            published here.
           </p>
         </div>
       </section>

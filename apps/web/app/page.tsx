@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { services, processSteps, projectConcepts } from "@nexaris/content";
+import { services, processSteps } from "@nexaris/content";
 import { Arrow, ServiceIcons } from "@/components/icons";
 import { ProjectCta, SectionIntro } from "@/components/sections";
 import { CapabilitySystem } from "@/components/capability-system";
@@ -13,29 +13,29 @@ export default function HomePage() {
           <div className="hero-copy">
             <div className="hero-kicker">
               <span className="hero-kicker-index">N / 01</span>
-              ESTRATEGIA / DISEÑO / TECNOLOGÍA
+              STRATEGY / DESIGN / DEVELOPMENT
             </div>
             <h1>
-              El futuro
+              We turn
               <br />
-              no se improvisa.
+              real challenges
               <br />
-              <em>Se construye.</em>
+              into <em>solutions.</em>
             </h1>
             <p className="hero-description">
-              Conectamos estrategia, diseño y tecnología para crear
-              experiencias, software y procesos digitales útiles.
+              We design and build websites, custom software, and automations that turn
+              ideas into practical tools that work.
             </p>
             <div className="hero-actions">
               <Link href="/contacto" className="button button-dark">
-                Iniciar un proyecto <Arrow />
+                Tell us about your project <Arrow />
               </Link>
               <Link href="#servicios" className="text-link">
-                Explorar capacidades <span aria-hidden="true">↓</span>
+                Explore what we can build <span aria-hidden="true">↓</span>
               </Link>
             </div>
             <p className="hero-signature-note">
-              Una compañía independiente de soluciones digitales.
+              Founder-led. Clear process. Useful technology.
             </p>
           </div>
           <CapabilitySystem />
@@ -43,20 +43,16 @@ export default function HomePage() {
       </section>
       <section className="manifesto section-pad">
         <div className="container manifesto-grid">
-          <span className="eyebrow">
-            UNA IDEA
-            <br />
-            EN MOVIMIENTO
-          </span>
+          <span className="eyebrow">OUR APPROACH</span>
           <p>
-            Las buenas ideas merecen <em>tomar forma.</em> Combinamos diseño,
-            estrategia y tecnología para convertir retos reales en soluciones
-            digitales que avanzan.
+            We do not use technology for its own sake. We build
+            <em> what solves the problem</em>, making clear decisions from
+            the very first step.
           </p>
           <Link
             href="/nosotros"
             className="round-arrow"
-            aria-label="Conoce nuestra forma de trabajar"
+            aria-label="Discover how we work"
           >
             <Arrow />
           </Link>
@@ -66,17 +62,17 @@ export default function HomePage() {
         <div className="container">
           <SectionIntro
             index="01"
-            label="LO QUE HACEMOS"
+            label="WHAT WE CAN BUILD"
             title={
               <>
-                Construido para
+                Real capabilities.
                 <br />
-                lo que viene.
+                Practical solutions.
               </>
             }
           >
-            Cada reto necesita la combinación adecuada. Empezamos por escuchar;
-            después diseñamos y construimos lo que tiene sentido para ti.
+            These are the areas NEXARIS works across. We define the scope
+            around each project's challenge, context, and needs.
           </SectionIntro>
           <div className="service-list">
             {services.map((service) => (
@@ -105,9 +101,9 @@ export default function HomePage() {
             ))}
           </div>
           <div className="service-bottom">
-            <span>IDEAS GRANDES. PRIMEROS PASOS CLAROS.</span>
+            <span>FROM CHALLENGE TO A CLEAR PLAN.</span>
             <Link href="/contacto">
-              Cuéntanos qué tienes en mente <Arrow />
+              Let's discuss your project <Arrow />
             </Link>
           </div>
         </div>
@@ -116,17 +112,17 @@ export default function HomePage() {
         <div className="container">
           <SectionIntro
             index="02"
-            label="CÓMO TRABAJAMOS"
+            label="HOW WE WORK"
             title={
               <>
-                Claridad en cada
+                A clear process.
                 <br />
-                paso del camino.
+                Visible progress.
               </>
             }
           >
-            Un proceso compartido, con decisiones visibles y espacio para
-            aprender a medida que avanzamos.
+            We work in focused stages so you always know what we are solving,
+            what comes next, and why each decision is made.
           </SectionIntro>
           <div className="process-track">
             {processSteps.map((step) => (
@@ -139,10 +135,10 @@ export default function HomePage() {
             ))}
           </div>
           <div className="process-note">
-            <span className="eyebrow">SIEMPRE EN CONVERSACIÓN</span>
+            <span className="eyebrow">COLLABORATION</span>
             <p>
-              Trabajamos contigo desde la primera pregunta hasta el siguiente
-              paso.
+              You work directly with the people designing and building your
+              solution.
             </p>
           </div>
         </div>
@@ -151,48 +147,84 @@ export default function HomePage() {
         <div className="container">
           <SectionIntro
             index="03"
-            label="POSIBILIDADES EN CONTEXTO"
+            label="NEXARIS IN-HOUSE PRODUCT"
             title={
               <>
-                Lo que podríamos
+                Technology that
                 <br />
-                imaginar juntos.
+                <span className="outline-word">is already at work.</span>
               </>
             }
           >
-            Exploraciones conceptuales para mostrar cómo abordamos problemas
-            digitales. No representan proyectos de clientes.
+            We do not present concepts as client work. This is a real in-house
+            development: the system that receives and organizes enquiries
+            submitted through our own website.
           </SectionIntro>
-          <div className="concept-grid">
-            {projectConcepts.map((project) => (
-              <article className="concept-card" key={project.index}>
-                <div
-                  className={`concept-art concept-art-${project.index.toLowerCase()}`}
-                >
-                  <span className="concept-index">{project.index} / 03</span>
-                  <div className="concept-orbit" />
-                  <span className="concept-bars">
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span className="concept-chip">N / X</span>
+          <article className="real-case-card">
+            <div className="real-case-visual">
+              <div className="real-case-visual-top">
+                <span>N / X</span>
+                <span>IN-HOUSE PRODUCT · 001</span>
+              </div>
+              <div className="real-case-screen">
+                <span className="eyebrow">NEXARIS / ENQUIRY SYSTEM</span>
+                <strong>
+                  New project
+                  <br />
+                  enquiry<span>_</span>
+                </strong>
+                <div className="real-case-screen-lines">
+                  <i />
+                  <i />
+                  <i />
                 </div>
-                <div className="concept-info">
-                  <div>
-                    <span className="eyebrow">{project.sector}</span>
-                    <h3>{project.title}</h3>
-                  </div>
-                  <span className="concept-label">{project.label}</span>
-                  <p>{project.text}</p>
+                <div className="real-case-screen-footer">
+                  <span>API · DATABASE · NOTIFICATIONS</span>
+                  <span>INTERNAL WORKFLOW</span>
                 </div>
-              </article>
-            ))}
-          </div>
-          <Link href="/proyectos" className="underlined-link">
-            Explorar las ideas <Arrow />
-          </Link>
+              </div>
+              <div className="real-case-visual-bottom">
+                <span>BUILT IN-HOUSE</span>
+                <span>WE ARE NEXT.</span>
+              </div>
+            </div>
+            <div className="real-case-copy">
+              <span className="eyebrow">
+                IN-HOUSE PLATFORM · INTERNAL WORKFLOW
+              </span>
+              <h3>One streamlined way to receive new opportunities.</h3>
+              <p>
+                We built a form connected to an API that validates submissions,
+                stores each enquiry in PostgreSQL, and notifies the team
+                through Telegram. This lets us review each request and
+                prepare a considered response.
+              </p>
+              <ul className="real-case-features">
+                <li>
+                  <span>01</span> Enquiry capture and validation
+                </li>
+                <li>
+                  <span>02</span> Persistent PostgreSQL storage
+                </li>
+                <li>
+                  <span>03</span> Team notifications through Telegram
+                </li>
+              </ul>
+              <div className="real-case-tags">
+                <span>NEXT.JS</span>
+                <span>NESTJS</span>
+                <span>PRISMA</span>
+                <span>POSTGRESQL</span>
+                <span>TELEGRAM API</span>
+              </div>
+              <Link href="/proyectos" className="underlined-link">
+                View the project overview <Arrow />
+              </Link>
+            </div>
+          </article>
+          <p className="portfolio-honesty-note">
+            An in-house NEXARIS case study. This was not a client project.
+          </p>
         </div>
       </section>
       <section className="about-section section-pad" id="nosotros">
@@ -208,42 +240,41 @@ export default function HomePage() {
             />
           </div>
           <div className="about-copy">
-            <span className="eyebrow">UNA COMPAÑÍA INDEPENDIENTE</span>
+            <span className="eyebrow">AN INDEPENDENT COMPANY</span>
             <h2>
-              La tecnología
+              Technology
               <br />
-              importa cuando
+              matters when it
               <br />
-              <em>mueve algo.</em>
+              <em>moves things forward.</em>
             </h2>
             <p>
-              NEXARIS es una compañía independiente de soluciones digitales.
-              Conectamos estrategia, diseño y tecnología para crear
-              experiencias, software y automatizaciones que responden a
-              necesidades concretas. El equipo fundador participa directamente
-              en cada proyecto, desde la primera conversación hasta su
-              evolución.
+              NEXARIS is an independent digital solutions company.
+              We bring strategy, design, and technology together to create
+              experiences, software, and automations that address real needs.
+              Our founding team is directly involved in every project, from
+              the first conversation through ongoing evolution.
             </p>
             <Link href="/nosotros" className="underlined-link">
-              Conoce nuestro enfoque <Arrow />
+              Discover our approach <Arrow />
             </Link>
-            <span className="about-note">EQUIPO FUNDADOR · 02 PERSONAS</span>
+            <span className="about-note">FOUNDING TEAM · 02 PEOPLE</span>
           </div>
         </div>
       </section>
       <section className="capabilities section-pad">
         <div className="container capabilities-inner">
-          <span className="eyebrow">UNA BASE, MUCHAS POSIBILIDADES</span>
+          <span className="eyebrow">ONE FOUNDATION, MANY POSSIBILITIES</span>
           <h2>
-            La herramienta correcta
+            The right tool
             <br />
-            <span>para la pregunta correcta.</span>
+            <span>for the right question.</span>
           </h2>
           <div className="capability-stamps">
-            <span>DISEÑO</span>
-            <span>DESARROLLO</span>
-            <span>INTEGRACIÓN</span>
-            <span>EVOLUCIÓN</span>
+            <span>DESIGN</span>
+            <span>DEVELOPMENT</span>
+            <span>INTEGRATION</span>
+            <span>EVOLUTION</span>
           </div>
         </div>
       </section>
