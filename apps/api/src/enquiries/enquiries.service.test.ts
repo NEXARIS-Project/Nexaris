@@ -37,6 +37,7 @@ const telegram = {
 const service = new EnquiriesService(database as never, telegram as never);
 
 beforeEach(() => {
+  process.env.PUBLIC_ENQUIRIES_ENABLED = "true";
   callCount = 0;
   notificationCount = 0;
   notificationImplementation = async () => {};
@@ -48,6 +49,18 @@ beforeEach(() => {
 });
 
 test("EnquiriesService", async (t) => {
+  await t.test("rejects public enquiries when the feature flag is disabled", async () => {
+    process.env.PUBLIC_ENQUIRIES_ENABLED = "false";
+    await assert.rejects(
+      service.create(valid),
+      (error: unknown) =>
+        error instanceof Error && "getStatus" in error &&
+        (error as { getStatus: () => number }).getStatus() === 503,
+    );
+    assert.equal(callCount, 0);
+    assert.equal(notificationCount, 0);
+  });
+
   await t.test("persists a valid enquiry and returns a receipt", async () => {
     const result = await service.create(valid);
     assert.deepEqual(result, {
