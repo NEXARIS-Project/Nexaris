@@ -48,12 +48,13 @@ export default function ContactPage() {
               </ol>
             </div>
             <p className="contact-privacy-note">
-              Al enviar tu solicitud, aceptas nuestro{" "}
+              By submitting your enquiry, you agree to our{" "}
               <a href="/privacidad">privacy notice</a>.
             </p>
             <p className="contact-privacy-note">
-              This version stores enquiries in the database connected to
-              this environment. Email and automatic notifications are not sent.
+              Enquiries are stored in the connected database. If Telegram notifications
+              are configured, project details are also sent to the team’s private
+              Telegram group. No automated email is sent.
             </p>
           </aside>
           <ContactForm />
