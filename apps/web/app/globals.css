@@ -3373,3 +3373,11 @@ textarea {
     padding: 18px;
   }
 }
+
+
+/* Honor reduced-motion preferences for the in-house case-study cursor. */
+@media (prefers-reduced-motion: reduce) {
+  .real-case-screen strong span {
+    animation: none !important;
+  }
+}
