@@ -724,7 +724,7 @@ test("reduced-motion preference bypasses the brand intro and preserves the workf
   ).toBe(true);
 });
 
-test("desktop navigation and the six-capability signature hero remain functional", async ({
+test("desktop navigation and the four-step signature hero remain functional", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -733,7 +733,7 @@ test("desktop navigation and the six-capability signature hero remain functional
   await expect(page.locator(".main-nav a[aria-current='page']")).toHaveCount(0);
   await expect(
     page.getByRole("heading", {
-      name: /convertimos retos reales en soluciones/i,
+      name: /we turn real challenges into solutions/i,
     }),
   ).toBeVisible();
   await expect(page.locator(".hero-actions a.button")).toHaveAttribute(
