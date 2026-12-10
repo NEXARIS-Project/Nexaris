@@ -16,27 +16,27 @@ export function SiteFooter() {
               sizes="220px"
             />
             <p>
-              Ideas que toman forma.
+              Ideas taking shape.
               <br />
-              Tecnología que te mueve.
+              Technology that moves you.
             </p>
           </div>
           <div className="footer-phrase">
-            <span className="eyebrow">SIGUIENTE, LO CONSTRUIMOS JUNTOS</span>
+            <span className="eyebrow">WHAT'S NEXT, WE BUILD IT TOGETHER</span>
             <Link href="/contacto">
-              Hablemos de tu proyecto <span aria-hidden="true">↗</span>
+              Let's discuss your project <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </div>
         <div className="footer-links">
           <div>
-            <span className="eyebrow">EXPLORAR</span>
-            <Link href="/#servicios">Servicios</Link>
-            <Link href="/proyectos">Proyectos conceptuales</Link>
-            <Link href="/nosotros">Nosotros</Link>
+            <span className="eyebrow">EXPLORE</span>
+            <Link href="/#servicios">Services</Link>
+            <Link href="/proyectos">In-house projects</Link>
+            <Link href="/nosotros">About</Link>
           </div>
           <div>
-            <span className="eyebrow">SERVICIOS</span>
+            <span className="eyebrow">SERVICES</span>
             {services.slice(0, 4).map((service) => (
               <Link href={`/#${service.slug}`} key={service.slug}>
                 {service.title}
@@ -44,15 +44,15 @@ export function SiteFooter() {
             ))}
           </div>
           <div>
-            <span className="eyebrow">INFORMACIÓN</span>
-            <Link href="/contacto">Contacto</Link>
-            <Link href="/privacidad">Privacidad</Link>
+            <span className="eyebrow">INFORMATION</span>
+            <Link href="/contacto">Contact</Link>
+            <Link href="/privacidad">Privacy</Link>
           </div>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} NEXARIS</span>
           <span>WE ARE NEXT.</span>
-          <span>Soluciones digitales, con intención.</span>
+          <span>Digital solutions, built with purpose.</span>
         </div>
       </div>
     </footer>
