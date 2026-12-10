@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { services, processSteps, projectConcepts } from "@nexaris/content";
+import { services, processSteps } from "@nexaris/content";
 import { Arrow, ServiceIcons } from "@/components/icons";
 import { ProjectCta, SectionIntro } from "@/components/sections";
 import { CapabilitySystem } from "@/components/capability-system";
@@ -13,29 +13,30 @@ export default function HomePage() {
           <div className="hero-copy">
             <div className="hero-kicker">
               <span className="hero-kicker-index">N / 01</span>
-              ESTRATEGIA / DISEÑO / TECNOLOGÍA
+              ESTRATEGIA / DISEÑO / DESARROLLO
             </div>
             <h1>
-              El futuro
+              Convertimos
               <br />
-              no se improvisa.
+              retos reales
               <br />
-              <em>Se construye.</em>
+              en <em>soluciones.</em>
             </h1>
             <p className="hero-description">
-              Conectamos estrategia, diseño y tecnología para crear
-              experiencias, software y procesos digitales útiles.
+              Diseñamos y desarrollamos sitios web, software a medida y
+              automatizaciones para que las ideas se conviertan en herramientas
+              que sí funcionan.
             </p>
             <div className="hero-actions">
               <Link href="/contacto" className="button button-dark">
-                Iniciar un proyecto <Arrow />
+                Cuéntanos tu proyecto <Arrow />
               </Link>
               <Link href="#servicios" className="text-link">
-                Explorar capacidades <span aria-hidden="true">↓</span>
+                Ver qué podemos construir <span aria-hidden="true">↓</span>
               </Link>
             </div>
             <p className="hero-signature-note">
-              Una compañía independiente de soluciones digitales.
+              Equipo fundador involucrado. Proceso claro. Tecnología útil.
             </p>
           </div>
           <CapabilitySystem />
@@ -43,15 +44,11 @@ export default function HomePage() {
       </section>
       <section className="manifesto section-pad">
         <div className="container manifesto-grid">
-          <span className="eyebrow">
-            UNA IDEA
-            <br />
-            EN MOVIMIENTO
-          </span>
+          <span className="eyebrow">NUESTRO ENFOQUE</span>
           <p>
-            Las buenas ideas merecen <em>tomar forma.</em> Combinamos diseño,
-            estrategia y tecnología para convertir retos reales en soluciones
-            digitales que avanzan.
+            No vendemos tecnología por acumular herramientas. Construimos
+            <em> lo que resuelve el problema</em>, con decisiones claras desde
+            el primer paso.
           </p>
           <Link
             href="/nosotros"
@@ -66,17 +63,17 @@ export default function HomePage() {
         <div className="container">
           <SectionIntro
             index="01"
-            label="LO QUE HACEMOS"
+            label="LO QUE PODEMOS CONSTRUIR"
             title={
               <>
-                Construido para
+                Capacidades reales.
                 <br />
-                lo que viene.
+                Soluciones concretas.
               </>
             }
           >
-            Cada reto necesita la combinación adecuada. Empezamos por escuchar;
-            después diseñamos y construimos lo que tiene sentido para ti.
+            Estas son las áreas en las que trabaja NEXARIS. Definimos el alcance
+            según el reto, el contexto y lo que necesita cada proyecto.
           </SectionIntro>
           <div className="service-list">
             {services.map((service) => (
@@ -105,9 +102,9 @@ export default function HomePage() {
             ))}
           </div>
           <div className="service-bottom">
-            <span>IDEAS GRANDES. PRIMEROS PASOS CLAROS.</span>
+            <span>DEL RETO AL PRIMER PLAN DE TRABAJO.</span>
             <Link href="/contacto">
-              Cuéntanos qué tienes en mente <Arrow />
+              Hablemos de tu proyecto <Arrow />
             </Link>
           </div>
         </div>
@@ -119,14 +116,14 @@ export default function HomePage() {
             label="CÓMO TRABAJAMOS"
             title={
               <>
-                Claridad en cada
+                Un proceso claro.
                 <br />
-                paso del camino.
+                Avances visibles.
               </>
             }
           >
-            Un proceso compartido, con decisiones visibles y espacio para
-            aprender a medida que avanzamos.
+            Trabajamos en etapas cortas para que sepas qué estamos resolviendo,
+            qué sigue y por qué tomamos cada decisión.
           </SectionIntro>
           <div className="process-track">
             {processSteps.map((step) => (
@@ -139,10 +136,10 @@ export default function HomePage() {
             ))}
           </div>
           <div className="process-note">
-            <span className="eyebrow">SIEMPRE EN CONVERSACIÓN</span>
+            <span className="eyebrow">TRABAJO EN EQUIPO</span>
             <p>
-              Trabajamos contigo desde la primera pregunta hasta el siguiente
-              paso.
+              Hablas directamente con las personas que diseñan y construyen tu
+              solución.
             </p>
           </div>
         </div>
@@ -151,48 +148,85 @@ export default function HomePage() {
         <div className="container">
           <SectionIntro
             index="03"
-            label="POSIBILIDADES EN CONTEXTO"
+            label="PRODUCTO PROPIO · NEXARIS"
             title={
               <>
-                Lo que podríamos
+                Tecnología que
                 <br />
-                imaginar juntos.
+                <span className="outline-word">ya está funcionando.</span>
               </>
             }
           >
-            Exploraciones conceptuales para mostrar cómo abordamos problemas
-            digitales. No representan proyectos de clientes.
+            No vamos a presentar conceptos como si fueran trabajos de clientes.
+            Este es un desarrollo interno real: el sistema que recibe y organiza
+            las solicitudes que llegan a nuestra propia web.
           </SectionIntro>
-          <div className="concept-grid">
-            {projectConcepts.map((project) => (
-              <article className="concept-card" key={project.index}>
-                <div
-                  className={`concept-art concept-art-${project.index.toLowerCase()}`}
-                >
-                  <span className="concept-index">{project.index} / 03</span>
-                  <div className="concept-orbit" />
-                  <span className="concept-bars">
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span className="concept-chip">N / X</span>
+          <article className="real-case-card">
+            <div className="real-case-visual">
+              <div className="real-case-visual-top">
+                <span>N / X</span>
+                <span>INTERNAL PRODUCT · 001</span>
+              </div>
+              <div className="real-case-screen">
+                <span className="eyebrow">NEXARIS / ENQUIRY SYSTEM</span>
+                <strong>
+                  New project
+                  <br />
+                  enquiry<span>_</span>
+                </strong>
+                <div className="real-case-screen-lines">
+                  <i />
+                  <i />
+                  <i />
                 </div>
-                <div className="concept-info">
-                  <div>
-                    <span className="eyebrow">{project.sector}</span>
-                    <h3>{project.title}</h3>
-                  </div>
-                  <span className="concept-label">{project.label}</span>
-                  <p>{project.text}</p>
+                <div className="real-case-screen-footer">
+                  <span>API · DATABASE · NOTIFICATIONS</span>
+                  <span>LIVE</span>
                 </div>
-              </article>
-            ))}
-          </div>
-          <Link href="/proyectos" className="underlined-link">
-            Explorar las ideas <Arrow />
-          </Link>
+              </div>
+              <div className="real-case-visual-bottom">
+                <span>BUILT IN-HOUSE</span>
+                <span>WE ARE NEXT.</span>
+              </div>
+            </div>
+            <div className="real-case-copy">
+              <span className="eyebrow">
+                PLATAFORMA INTERNA · EN PRODUCCIÓN
+              </span>
+              <h3>Un solo flujo para recibir nuevas oportunidades.</h3>
+              <p>
+                Construimos un formulario conectado a una API que valida los
+                datos, registra cada solicitud en PostgreSQL y notifica al
+                equipo por Telegram. Así podemos revisar cada requerimiento y
+                preparar una respuesta con criterio.
+              </p>
+              <ul className="real-case-features">
+                <li>
+                  <span>01</span> Captura y validación de solicitudes
+                </li>
+                <li>
+                  <span>02</span> Persistencia en PostgreSQL
+                </li>
+                <li>
+                  <span>03</span> Notificaciones al equipo por Telegram
+                </li>
+              </ul>
+              <div className="real-case-tags">
+                <span>NEXT.JS</span>
+                <span>NESTJS</span>
+                <span>PRISMA</span>
+                <span>POSTGRESQL</span>
+                <span>TELEGRAM API</span>
+              </div>
+              <Link href="/proyectos" className="underlined-link">
+                Ver ficha del desarrollo <Arrow />
+              </Link>
+            </div>
+          </article>
+          <p className="portfolio-honesty-note">
+            Caso de uso propio de NEXARIS. No es un proyecto realizado para un
+            cliente.
+          </p>
         </div>
       </section>
       <section className="about-section section-pad" id="nosotros">
