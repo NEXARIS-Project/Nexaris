@@ -44,7 +44,7 @@ export default function ProjectsPage() {
                 <span>TELEGRAM ALERT</span>
               </div>
               <div className="project-detail-status">
-                <i /> PRODUCTION WORKFLOW
+                <i /> IN-HOUSE WORKFLOW
               </div>
             </div>
             <div className="project-detail-copy">
