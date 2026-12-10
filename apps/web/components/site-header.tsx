@@ -198,7 +198,7 @@ export function SiteHeader() {
             </h2>
           </div>
 
-          <nav className="mobile-nav-links" aria-label="Navegación móvil">
+          <nav className="mobile-nav-links" aria-label="Mobile navigation">
             {navigation.map((item) => (
               <Link
                 href={item.href}
