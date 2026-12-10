@@ -606,7 +606,7 @@ test("choosing a mobile menu link navigates and closes the modal", async ({
   await openSite(page);
   await page.getByRole("button", { name: "Open navigation menu" }).click();
   const dialog = page.locator("#mobile-navigation");
-  await dialog.getByRole("link", { name: /nosotros/i }).click();
+  await dialog.getByRole("link", { name: /about/i }).click();
   await expect(page).toHaveURL(/\/nosotros$/);
   await expect(dialog).toBeHidden();
   await expect(page.locator(".menu-button")).toHaveAttribute(
