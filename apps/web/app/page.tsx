@@ -16,27 +16,26 @@ export default function HomePage() {
               STRATEGY / DESIGN / DEVELOPMENT
             </div>
             <h1>
-              Convertimos
+              We turn
               <br />
-              retos reales
+              real challenges
               <br />
-              en <em>soluciones.</em>
+              into <em>solutions.</em>
             </h1>
             <p className="hero-description">
-              Diseñamos y desarrollamos sitios web, software a medida y
-              automatizaciones para que las ideas se conviertan en herramientas
-              que sí funcionan.
+              We design and build websites, custom software, and automations that turn
+              ideas into practical tools that work.
             </p>
             <div className="hero-actions">
               <Link href="/contacto" className="button button-dark">
-                Cuéntanos tu proyecto <Arrow />
+                Tell us about your project <Arrow />
               </Link>
               <Link href="#servicios" className="text-link">
-                Ver qué podemos construir <span aria-hidden="true">↓</span>
+                Explore what we can build <span aria-hidden="true">↓</span>
               </Link>
             </div>
             <p className="hero-signature-note">
-              Equipo fundador involucrado. Proceso claro. Tecnología útil.
+              Founder-led. Clear process. Useful technology.
             </p>
           </div>
           <CapabilitySystem />
@@ -44,16 +43,16 @@ export default function HomePage() {
       </section>
       <section className="manifesto section-pad">
         <div className="container manifesto-grid">
-          <span className="eyebrow">NUESTRO ENFOQUE</span>
+          <span className="eyebrow">OUR APPROACH</span>
           <p>
-            No vendemos tecnología por acumular herramientas. Construimos
-            <em> lo que resuelve el problema</em>, con decisiones claras desde
-            el primer paso.
+            We do not use technology for its own sake. We build
+            <em> what solves the problem</em>, making clear decisions from
+            the very first step.
           </p>
           <Link
             href="/nosotros"
             className="round-arrow"
-            aria-label="Conoce nuestra forma de trabajar"
+            aria-label="Discover how we work"
           >
             <Arrow />
           </Link>
@@ -63,17 +62,17 @@ export default function HomePage() {
         <div className="container">
           <SectionIntro
             index="01"
-            label="LO QUE PODEMOS CONSTRUIR"
+            label="WHAT WE CAN BUILD"
             title={
               <>
-                Capacidades reales.
+                Real capabilities.
                 <br />
-                Soluciones concretas.
+                Practical solutions.
               </>
             }
           >
-            Estas son las áreas en las que trabaja NEXARIS. Definimos el alcance
-            según el reto, el contexto y lo que necesita cada proyecto.
+            These are the areas NEXARIS works across. We define the scope
+            around each project's challenge, context, and needs.
           </SectionIntro>
           <div className="service-list">
             {services.map((service) => (
@@ -102,9 +101,9 @@ export default function HomePage() {
             ))}
           </div>
           <div className="service-bottom">
-            <span>DEL RETO AL PRIMER PLAN DE TRABAJO.</span>
+            <span>FROM CHALLENGE TO A CLEAR PLAN.</span>
             <Link href="/contacto">
-              Hablemos de tu proyecto <Arrow />
+              Let's discuss your project <Arrow />
             </Link>
           </div>
         </div>
@@ -113,17 +112,17 @@ export default function HomePage() {
         <div className="container">
           <SectionIntro
             index="02"
-            label="CÓMO TRABAJAMOS"
+            label="HOW WE WORK"
             title={
               <>
-                Un proceso claro.
+                A clear process.
                 <br />
-                Avances visibles.
+                Visible progress.
               </>
             }
           >
-            Trabajamos en etapas cortas para que sepas qué estamos resolviendo,
-            qué sigue y por qué tomamos cada decisión.
+            We work in focused stages so you always know what we are solving,
+            what comes next, and why each decision is made.
           </SectionIntro>
           <div className="process-track">
             {processSteps.map((step) => (
@@ -136,10 +135,10 @@ export default function HomePage() {
             ))}
           </div>
           <div className="process-note">
-            <span className="eyebrow">TRABAJO EN EQUIPO</span>
+            <span className="eyebrow">COLLABORATION</span>
             <p>
-              Hablas directamente con las personas que diseñan y construyen tu
-              solución.
+              You work directly with the people designing and building your
+              solution.
             </p>
           </div>
         </div>
@@ -148,24 +147,24 @@ export default function HomePage() {
         <div className="container">
           <SectionIntro
             index="03"
-            label="PRODUCTO PROPIO · NEXARIS"
+            label="NEXARIS IN-HOUSE PRODUCT"
             title={
               <>
-                Tecnología que
+                Technology that
                 <br />
-                <span className="outline-word">ya está funcionando.</span>
+                <span className="outline-word">is already at work.</span>
               </>
             }
           >
-            No vamos a presentar conceptos como si fueran trabajos de clientes.
-            Este es un desarrollo interno real: el sistema que recibe y organiza
-            las solicitudes que llegan a nuestra propia web.
+            We do not present concepts as client work. This is a real in-house
+            development: the system that receives and organizes enquiries
+            submitted through our own website.
           </SectionIntro>
           <article className="real-case-card">
             <div className="real-case-visual">
               <div className="real-case-visual-top">
                 <span>N / X</span>
-                <span>INTERNAL PRODUCT · 001</span>
+                <span>IN-HOUSE PRODUCT · 001</span>
               </div>
               <div className="real-case-screen">
                 <span className="eyebrow">NEXARIS / ENQUIRY SYSTEM</span>
@@ -181,7 +180,7 @@ export default function HomePage() {
                 </div>
                 <div className="real-case-screen-footer">
                   <span>API · DATABASE · NOTIFICATIONS</span>
-                  <span>LIVE</span>
+                  <span>INTERNAL WORKFLOW</span>
                 </div>
               </div>
               <div className="real-case-visual-bottom">
@@ -191,24 +190,24 @@ export default function HomePage() {
             </div>
             <div className="real-case-copy">
               <span className="eyebrow">
-                PLATAFORMA INTERNA · EN PRODUCCIÓN
+                IN-HOUSE PLATFORM · INTERNAL WORKFLOW
               </span>
-              <h3>Un solo flujo para recibir nuevas oportunidades.</h3>
+              <h3>One streamlined way to receive new opportunities.</h3>
               <p>
-                Construimos un formulario conectado a una API que valida los
-                datos, registra cada solicitud en PostgreSQL y notifica al
-                equipo por Telegram. Así podemos revisar cada requerimiento y
-                preparar una respuesta con criterio.
+                We built a form connected to an API that validates submissions,
+                stores each enquiry in PostgreSQL, and notifies the team
+                through Telegram. This lets us review each request and
+                prepare a considered response.
               </p>
               <ul className="real-case-features">
                 <li>
-                  <span>01</span> Captura y validación de solicitudes
+                  <span>01</span> Enquiry capture and validation
                 </li>
                 <li>
-                  <span>02</span> Persistencia en PostgreSQL
+                  <span>02</span> Persistent PostgreSQL storage
                 </li>
                 <li>
-                  <span>03</span> Notificaciones al equipo por Telegram
+                  <span>03</span> Team notifications through Telegram
                 </li>
               </ul>
               <div className="real-case-tags">
@@ -219,13 +218,12 @@ export default function HomePage() {
                 <span>TELEGRAM API</span>
               </div>
               <Link href="/proyectos" className="underlined-link">
-                Ver ficha del desarrollo <Arrow />
+                View the project overview <Arrow />
               </Link>
             </div>
           </article>
           <p className="portfolio-honesty-note">
-            Caso de uso propio de NEXARIS. No es un proyecto realizado para un
-            cliente.
+            An in-house NEXARIS case study. This was not a client project.
           </p>
         </div>
       </section>
@@ -242,42 +240,41 @@ export default function HomePage() {
             />
           </div>
           <div className="about-copy">
-            <span className="eyebrow">UNA COMPAÑÍA INDEPENDIENTE</span>
+            <span className="eyebrow">AN INDEPENDENT COMPANY</span>
             <h2>
-              La tecnología
+              Technology
               <br />
-              importa cuando
+              matters when it
               <br />
-              <em>mueve algo.</em>
+              <em>moves things forward.</em>
             </h2>
             <p>
-              NEXARIS es una compañía independiente de soluciones digitales.
-              Conectamos estrategia, diseño y tecnología para crear
-              experiencias, software y automatizaciones que responden a
-              necesidades concretas. El equipo fundador participa directamente
-              en cada proyecto, desde la primera conversación hasta su
-              evolución.
+              NEXARIS is an independent digital solutions company.
+              We bring strategy, design, and technology together to create
+              experiences, software, and automations that address real needs.
+              Our founding team is directly involved in every project, from
+              the first conversation through ongoing evolution.
             </p>
             <Link href="/nosotros" className="underlined-link">
-              Conoce nuestro enfoque <Arrow />
+              Discover our approach <Arrow />
             </Link>
-            <span className="about-note">EQUIPO FUNDADOR · 02 PERSONAS</span>
+            <span className="about-note">FOUNDING TEAM · 02 PEOPLE</span>
           </div>
         </div>
       </section>
       <section className="capabilities section-pad">
         <div className="container capabilities-inner">
-          <span className="eyebrow">UNA BASE, MUCHAS POSIBILIDADES</span>
+          <span className="eyebrow">ONE FOUNDATION, MANY POSSIBILITIES</span>
           <h2>
-            La herramienta correcta
+            The right tool
             <br />
-            <span>para la pregunta correcta.</span>
+            <span>for the right question.</span>
           </h2>
           <div className="capability-stamps">
-            <span>DISEÑO</span>
-            <span>DESARROLLO</span>
-            <span>INTEGRACIÓN</span>
-            <span>EVOLUCIÓN</span>
+            <span>DESIGN</span>
+            <span>DEVELOPMENT</span>
+            <span>INTEGRATION</span>
+            <span>EVOLUTION</span>
           </div>
         </div>
       </section>
