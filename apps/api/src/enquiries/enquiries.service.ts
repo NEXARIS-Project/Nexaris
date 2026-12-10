@@ -1,4 +1,9 @@
-import { BadRequestException, Injectable, Logger } from "@nestjs/common";
+import {
+  BadRequestException,
+  Injectable,
+  Logger,
+  ServiceUnavailableException,
+} from "@nestjs/common";
 import { DatabaseService } from "../database/database.service.js";
 import { CreateEnquiryDto } from "./create-enquiry.dto.js";
 import { TelegramNotificationsService } from "../notifications/telegram-notifications.service.js";
@@ -13,6 +18,12 @@ export class EnquiriesService {
   ) {}
 
   async create(input: CreateEnquiryDto) {
+    if (process.env.PUBLIC_ENQUIRIES_ENABLED !== "true") {
+      throw new ServiceUnavailableException({
+        message: "Public enquiries are temporarily disabled.",
+        code: "ENQUIRIES_DISABLED",
+      });
+    }
     if (!input.privacyAccepted)
       throw new BadRequestException({
         message: "Debes aceptar el aviso de privacidad para continuar.",
