@@ -13,17 +13,17 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://127.0.0.1:3000",
   ),
   title: {
-    default: "NEXARIS — Transformamos ideas en soluciones digitales",
+    default: "NEXARIS — Digital solutions, built with purpose",
     template: "%s — NEXARIS",
   },
   description:
-    "Diseñamos y desarrollamos experiencias digitales, software y tecnología para impulsar empresas y proyectos.",
+    "We design and build digital experiences, software, and technology that move businesses and projects forward.",
   openGraph: {
     type: "website",
-    locale: "es_CO",
+    locale: "en_US",
     siteName: "NEXARIS",
     title: "NEXARIS — WE ARE NEXT.",
-    description: "Transformamos ideas en soluciones digitales.",
+    description: "We turn ideas into practical digital solutions.",
     images: [
       {
         url: "/brand/social/nexaris-open-graph-1200x630.png",
@@ -51,11 +51,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es">
+    <html lang="en">
       <body>
         <div id="site-shell">
           <a className="skip-link" href="#contenido">
-            Saltar al contenido
+            Skip to content
           </a>
           <SiteHeader />
           <main id="contenido">{children}</main>
