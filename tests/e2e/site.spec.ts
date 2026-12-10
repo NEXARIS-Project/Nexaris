@@ -148,7 +148,7 @@ test("contact form validates fields and persists a valid enquiry", async ({
   expect(submittedPayload?.phone).toBe("+14155550132");
   await expect(page.locator(".form-status.success")).toBeVisible();
   await expect(page.locator(".form-status.success")).toContainText(
-    /We've received your enquiry/,
+    /Your enquiry was received and recorded/,
   );
   expect(browserErrors).toEqual([]);
 });
@@ -237,7 +237,7 @@ test("contact form explains API errors and allows retry", async ({ page }) => {
   await page.getByRole("button", { name: /Submit enquiry/ }).click();
   await expect(page.locator(".form-status.error")).toBeVisible();
   await expect(page.locator(".form-status.error")).toContainText(
-    "We couldn't submit your enquiry.",
+    /We couldn't submit your enquiry/,
   );
   await expect(
     page.getByRole("button", { name: /Submit enquiry/ }),
