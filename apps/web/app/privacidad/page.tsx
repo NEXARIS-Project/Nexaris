@@ -17,7 +17,7 @@ export default function PrivacyPage() {
             </h1>
             <p>
               Working template pending legal review and company details
-              before collecting enquiries on a public website.
+              before enabling public enquiry submissions.
             </p>
           </div>
         </div>
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
           <div className="review-notice">
             <strong>Informational draft, not legal advice.</strong> The company's legal identity, jurisdiction, address, and official
             privacy contact are missing. The founders and legal counsel must
-            review and complete this content before production.
+            review and complete this content before public enquiry submissions are enabled.
           </div>
           <h2>Information the form may collect</h2>
           <p>
@@ -38,19 +38,19 @@ export default function PrivacyPage() {
           </p>
           <h2>Purpose and storage</h2>
           <p>
-            In this local version, information is stored in the project's
-            database so enquiries can be reviewed and answered. If the
-            Telegram integration is configured, contact and project details
-            are sent to the team's private group and processed through that
-            platform. No automated emails are sent, and a data-retention
-            process has not yet been configured for a public environment.
+            Enquiries submitted through the website are stored in the connected
+            project database so the team can review and respond. If the Telegram
+            integration is configured, contact and project details are also sent
+            to the team's private group and processed through that platform.
+            No automated emails are sent. A documented data-retention process
+            must be established before public enquiry submissions are enabled.
           </p>
           <h2>Outstanding decisions</h2>
           <p>
-            Before publication, define the responsible entity, applicable legal
-            basis, jurisdiction, retention period, process for handling access
-            or deletion requests, security measures and providers, privacy
-            contact, and approved legal wording.
+            Before enabling public enquiry submissions, define the responsible entity,
+            applicable legal basis, jurisdiction, retention period, process for
+            handling access or deletion requests, security measures and providers,
+            privacy contact, and approved legal wording.
           </p>
           <h2>Privacy requests</h2>
           <p>
