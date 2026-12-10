@@ -15,7 +15,7 @@ test("homepage uses the official brand kit and links to the real internal produc
   await openSite(page);
   await expect(
     page.getByRole("heading", {
-      name: /convertimos retos reales en soluciones/i,
+      name: /we turn real challenges into solutions/i,
     }),
   ).toBeVisible();
   await expect(page.locator(".hero-actions a.button").first()).toHaveAttribute(
@@ -90,11 +90,11 @@ test("homepage uses the official brand kit and links to the real internal produc
   await page.goto("/proyectos");
   await expect(
     page.getByRole("heading", {
-      name: /plataforma de recepci.n de solicitudes/i,
+      name: /project enquiry platform/i,
     }),
   ).toBeVisible();
   await expect(page.locator(".project-detail-disclaimer")).toContainText(
-    /producto interno/i,
+    /internal NEXARIS product/i,
   );
 });
 
